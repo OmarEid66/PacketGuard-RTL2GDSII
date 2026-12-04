@@ -1,0 +1,35 @@
+# MATLAB
+*.asv
+*.m~
+
+# Simulation
+*.vcd
+*.vvp
+*.wdb
+*.jou
+*.log
+xsim.dir/
+work/
+
+# Synthesis
+*.ddc
+*.sdf
+*.spef
+*.db
+
+# Physical Design
+*.def
+*.gds
+*.odb
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Vivado
+*.str
+*.cache/
+*.hw/
+*.ip_user_files/
