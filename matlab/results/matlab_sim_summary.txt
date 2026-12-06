@@ -1,0 +1,35 @@
+=================================================================
+ PacketGuard-RTL2GDSII : MATLAB Golden Reference Simulation
+=================================================================
+[PHASE 1] Codec & Bit-Ordering Verification...
+  Known HDR input     : 11'h7EB (11111101011)
+  MATLAB encode() raw : [1110 | 11111101011] (Parity first)
+  RTL Spec reordered  : 15'h7EBE  (P=4'hE, {DATA[10:0], P[3:0]})
+  All 2048 codewords  : Built-in encode() == Spec XOR (0 mismatches)
+  Clean codewords     : 2048 / 2048 zero-syndrome pass
+  1-bit error sweep   : 30720 / 30720 detected (100.00%)
+  2-bit error sweep   : 215040 / 215040 detected (100.00% across 105 bit-pairs)
+  3-bit note (info)   : Mask {bit4,bit3,bit0} aliases syndrome=4'h0 (err=0, d_min=3)
+
+[PHASE 2A] Cycle-Accurate Directed System Scenarios...
+  Directed Scenarios A-F: 36 cycles verified (0 mismatches)
+    - Clean frames RX ok   : 4 / 4 (incl. 11'h7EB payload & burst)
+    - HDR errors detected  : 4 / 4 (2x 1-bit, 2x 2-bit)
+    - PAYLOAD errors det.  : 3 / 3 (2x 1-bit, 1x 2-bit)
+
+[PHASE 2B] Randomized 200-Packet Stress Simulation...
+  Total cycles simulated : 616 (200 packets)
+  Clean random packets   : 54 / 54 valid
+  Clean 11'h7EB payloads : 31 / 31 valid (0 false triggers)
+  1-bit HDR errors       : 25 / 25 detected
+  1-bit PAYLOAD errors   : 41 / 41 detected
+  2-bit HDR errors       : 21 / 21 detected
+  2-bit PAYLOAD errors   : 28 / 28 detected
+  Cycle-by-cycle check   : 0 mismatches
+
+[PHASE 3] Exporting Hex Vectors & Generating Report Plots...
+  Exported vectors (654 cycles) to matlab/vectors/
+  Saved plots to matlab/results/
+=================================================================
+ STATUS : ALL MATLAB GOLDEN REFERENCE CHECKS PASSED
+=================================================================
