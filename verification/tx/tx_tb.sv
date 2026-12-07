@@ -1,7 +1,7 @@
 //==============================================================================
 // Testbench   : tx_tb
 // Project     : PacketGuard-RTL2GDSII
-// Description : Self-checking testbench for the TX module (tx.sv).
+// Description : Self-checking testbench for the TX module (tx.v).
 //               Uses only top-level DUT ports so it remains compatible with
 //               both RTL simulation and post-synthesis gate-level simulation.
 //==============================================================================
