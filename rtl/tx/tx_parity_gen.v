@@ -8,18 +8,18 @@
 //==============================================================================
 
 module tx_parity_gen (
-    input  logic        enable_i,
-    input  logic [10:0] data_i,
-    output logic [3:0]  parity_o,
-    output logic        done_o
+    input  wire        enable_i,
+    input  wire [10:0] data_i,
+    output reg  [3:0]  parity_o,
+    output reg         done_o
 );
 
-    logic [10:0] gated_data;
+    wire [10:0] gated_data;
 
     // Gate data lines when idle to suppress unnecessary XOR toggling
     assign gated_data = enable_i ? data_i : 11'h000;
 
-    always_comb begin
+    always @(*) begin
         parity_o[3] = gated_data[0] ^ gated_data[1] ^ gated_data[2] ^ gated_data[4] ^
                       gated_data[6] ^ gated_data[7] ^ gated_data[10];
         parity_o[2] = gated_data[2] ^ gated_data[3] ^ gated_data[4] ^ gated_data[5] ^

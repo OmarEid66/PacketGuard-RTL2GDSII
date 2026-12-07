@@ -7,17 +7,17 @@
 //==============================================================================
 
 module tx (
-    input  logic        clk,
-    input  logic        rst_n,
-    input  logic        tx_start,
-    input  logic [10:0] tx_data_i,
-    output logic        tx_busy,
-    output logic [14:0] tx_link_out
+    input  wire        clk,
+    input  wire        rst_n,
+    input  wire        tx_start,
+    input  wire [10:0] tx_data_i,
+    output wire        tx_busy,
+    output wire [14:0] tx_link_out
 );
 
-    logic       parity_enable;
-    logic       parity_done;
-    logic [3:0] parity_output;
+    wire       parity_enable;
+    wire       parity_done;
+    wire [3:0] parity_output;
 
     tx_parity_gen u_tx_parity_gen (
         .enable_i (parity_enable),

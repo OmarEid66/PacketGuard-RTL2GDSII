@@ -7,39 +7,37 @@
 //==============================================================================
 
 module tx_ctrl (
-    input  logic        clk,
-    input  logic        rst_n,
-    input  logic        tx_start,
-    input  logic [10:0] tx_data_i,
-    input  logic        parity_done_i,
-    input  logic [3:0]  parity_i,
-    output logic        parity_enable_o,
-    output logic        tx_busy,
-    output logic [14:0] tx_link_out
+    input  wire        clk,
+    input  wire        rst_n,
+    input  wire        tx_start,
+    input  wire [10:0] tx_data_i,
+    input  wire        parity_done_i,
+    input  wire [3:0]  parity_i,
+    output reg         parity_enable_o,
+    output reg         tx_busy,
+    output reg  [14:0] tx_link_out
 );
 
     // Frame constants per PacketGuard specification:
     // Codeword[14:0] = {DATA[10:0], P[3:0]}
     // HDR data = 11'h7EB => P(11'h7EB) = 4'b1110 (4'hE) => HDR_WORD = 15'h7EBE
-    localparam logic [14:0] IDLE_WORD = 15'h0000;
-    localparam logic [10:0] HDR_DATA  = 11'h7EB;
-    localparam logic [3:0]  HDR_PAR   = 4'hE;
-    localparam logic [14:0] HDR_WORD  = {HDR_DATA, HDR_PAR};
+    localparam [14:0] IDLE_WORD = 15'h0000;
+    localparam [10:0] HDR_DATA  = 11'h7EB;
+    localparam [3:0]  HDR_PAR   = 4'hE;
+    localparam [14:0] HDR_WORD  = {HDR_DATA, HDR_PAR};
 
-    typedef enum logic [1:0] {
-        TX_IDLE    = 2'b00,
-        TX_HEADER  = 2'b01,
-        TX_PAYLOAD = 2'b10
-    } tx_state_t;
+    localparam [1:0] TX_IDLE    = 2'b00,
+                     TX_HEADER  = 2'b01,
+                     TX_PAYLOAD = 2'b10;
 
-    tx_state_t   state;
-    tx_state_t   next_state;
-    logic        capture_en;
-    logic [10:0] tx_data_reg;
-    logic [3:0]  tx_parity_reg;
+    reg  [1:0]  state;
+    reg  [1:0]  next_state;
+    reg         capture_en;
+    reg  [10:0] tx_data_reg;
+    reg  [3:0]  tx_parity_reg;
 
     // Next-state logic and parity generator handshake
-    always_comb begin
+    always @(*) begin
         next_state      = state;
         parity_enable_o = 1'b0;
         capture_en      = 1'b0;
@@ -80,7 +78,7 @@ module tx_ctrl (
     end
 
     // State, payload latch, and registered outputs for glitch-free timing
-    always_ff @(posedge clk or negedge rst_n) begin
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state         <= TX_IDLE;
             tx_data_reg   <= 11'h000;
