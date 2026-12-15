@@ -24,11 +24,11 @@ vlog -lint \
     rtl/RX/RX.v \
     rtl/top/transceiver_top.v
 
-# Compile SystemVerilog testbenches
-vlog -sv -lint \
-    verification/tx/tx_tb.sv \
-    verification/rx/tb.sv \
-    verification/top/top_tb.sv
+# Compile Verilog-2001 testbenches
+vlog -lint \
+    verification/tx/tx_tb.v \
+    verification/rx/tb.v \
+    verification/top/top_tb.v
 
 # Run TX testbench (includes Test 9 against matlab/vectors/tx_vectors.hex)
 vsim -onfinish stop -voptargs="+acc" +VEC_FILE=matlab/vectors/tx_vectors.hex work.tx_tb

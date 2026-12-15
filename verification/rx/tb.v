@@ -1,16 +1,8 @@
-//==============================================================================
-// Testbench   : tb_rx
-// Project     : PacketGuard-RTL2GDSII
-// Description : Verification testbench for the RX module (RX.v), combining
-//               directed sanity checks with automated cycle-by-cycle
-//               verification against MATLAB golden vectors (rx_vectors.hex).
-//==============================================================================
-
 `timescale 1ns/1ps
 
 module tb_rx;
 
-    reg         clk = 0;
+    reg         clk;
     reg         rst_n;
     reg  [14:0] rx_link_in;
     wire [10:0] rx_data;
@@ -19,8 +11,15 @@ module tb_rx;
 
     reg [14:0] hdr, pay;
 
-    int unsigned matlab_cycles;
-    int unsigned matlab_errors;
+    integer         fd;
+    integer         n_read;
+    integer         matlab_cycles;
+    integer         errors;
+    reg [8*128-1:0] vec_path;
+    reg [14:0]      v_link_in;
+    reg             v_exp_valid;
+    reg             v_exp_error;
+    reg [10:0]      v_exp_data;
 
     rx dut (
         .clk        (clk),
@@ -31,6 +30,7 @@ module tb_rx;
         .rx_error   (rx_error)
     );
 
+    initial clk = 1'b0;
     always #5 clk = ~clk;
 
     function [14:0] encode;
@@ -45,19 +45,11 @@ module tb_rx;
     endfunction
 
     initial begin
-        string       vec_path;
-        int          fd;
-        int          n_read;
-        logic [14:0] v_link_in;
-        logic        v_exp_valid;
-        logic        v_exp_error;
-        logic [10:0] v_exp_data;
-
         rx_link_in    = 15'h0000;
-        rst_n         = 0;
+        rst_n         = 1'b0;
         matlab_cycles = 0;
-        matlab_errors = 0;
-        #22 rst_n = 1;
+        errors        = 0;
+        #22 rst_n = 1'b1;
 
         hdr = encode(11'h7EB);
         pay = encode(11'h123);
@@ -118,41 +110,36 @@ module tb_rx;
         end
 
         if (fd == 0) begin
-            $fatal(1, "Could not open MATLAB RX vector file (tried matlab/vectors/rx_vectors.hex and ../../matlab/vectors/rx_vectors.hex).");
-        end
-
-        @(negedge clk);
-        while (!$feof(fd)) begin
-            n_read = $fscanf(fd, "%h %h %h %h\n", v_link_in, v_exp_valid, v_exp_error, v_exp_data);
-            if (n_read == 4) begin
-                matlab_cycles++;
-                rx_link_in = v_link_in;
-                @(negedge clk);
-                if (rx_valid !== v_exp_valid || rx_error !== v_exp_error || rx_data !== v_exp_data) begin
-                    matlab_errors++;
-                    $error("[%0t] MATLAB_RX[%0d] FAIL (in=15'h%04h): exp valid=%b err=%b data=11'h%03h, got valid=%b err=%b data=11'h%03h",
-                           $time, matlab_cycles, v_link_in,
-                           v_exp_valid, v_exp_error, v_exp_data,
-                           rx_valid, rx_error, rx_data);
+            $display("ERROR: Could not open rx_vectors.hex");
+            errors = errors + 1;
+        end else begin
+            @(negedge clk);
+            while (!$feof(fd)) begin
+                n_read = $fscanf(fd, "%h %h %h %h\n", v_link_in, v_exp_valid, v_exp_error, v_exp_data);
+                if (n_read == 4) begin
+                    matlab_cycles = matlab_cycles + 1;
+                    rx_link_in = v_link_in;
+                    @(negedge clk);
+                    if (rx_valid !== v_exp_valid || rx_error !== v_exp_error || rx_data !== v_exp_data) begin
+                        errors = errors + 1;
+                        $display("FAIL MATLAB[%0d] in=%h: exp v=%b e=%b d=%h, got v=%b e=%b d=%h",
+                                 matlab_cycles, v_link_in,
+                                 v_exp_valid, v_exp_error, v_exp_data,
+                                 rx_valid, rx_error, rx_data);
+                    end
                 end
             end
+            $fclose(fd);
         end
-        $fclose(fd);
 
-        $display("=================================================================");
-        $display(" MATLAB RX Vector File : %s", vec_path);
-        $display(" Cycles Verified       : %0d", matlab_cycles);
-        $display(" Errors                : %0d", matlab_errors);
-        if (matlab_errors == 0) begin
-            $display(" STATUS                : TEST PASSED");
-        end else begin
-            $display(" STATUS                : TEST FAILED");
-        end
-        $display("=================================================================");
-
-        if (matlab_errors != 0) begin
-            $fatal(1, "RX testbench MATLAB comparison failed with %0d error(s).", matlab_errors);
-        end
+        $display("======================================");
+        $display(" MATLAB Cycles : %0d", matlab_cycles);
+        $display(" Errors        : %0d", errors);
+        if (errors == 0)
+            $display(" STATUS : TEST PASSED");
+        else
+            $display(" STATUS : TEST FAILED");
+        $display("======================================");
 
         #20 $finish;
     end
