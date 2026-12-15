@@ -329,6 +329,53 @@ module tx_tb;
         end
 
         // ----------------------------------------------------------------------
+        // Test 9: Automated MATLAB golden vector comparison (tx_vectors.hex)
+        // ----------------------------------------------------------------------
+        $display("[TEST 9] Automated MATLAB golden vector comparison (tx_vectors.hex)...");
+        begin
+            string       vec_path;
+            int          fd;
+            int          n_read;
+            int unsigned matlab_cyc;
+            logic        v_start;
+            logic [10:0] v_data;
+            logic        v_exp_busy;
+            logic [14:0] v_exp_link;
+
+            apply_reset();
+            matlab_cyc = 0;
+
+            if ($value$plusargs("VEC_FILE=%s", vec_path)) begin
+                fd = $fopen(vec_path, "r");
+            end else begin
+                vec_path = "matlab/vectors/tx_vectors.hex";
+                fd = $fopen(vec_path, "r");
+                if (fd == 0) begin
+                    vec_path = "../../matlab/vectors/tx_vectors.hex";
+                    fd = $fopen(vec_path, "r");
+                end
+            end
+
+            if (fd == 0) begin
+                $fatal(1, "Could not open MATLAB TX vector file (tried matlab/vectors/tx_vectors.hex and ../../matlab/vectors/tx_vectors.hex).");
+            end
+
+            @(negedge clk);
+            while (!$feof(fd)) begin
+                n_read = $fscanf(fd, "%h %h %h %h\n", v_start, v_data, v_exp_busy, v_exp_link);
+                if (n_read == 4) begin
+                    matlab_cyc++;
+                    tx_start  = v_start;
+                    tx_data_i = v_data;
+                    @(negedge clk);
+                    check_outputs($sformatf("Test9_MATLAB[%0d]", matlab_cyc), v_exp_busy, v_exp_link);
+                end
+            end
+            $fclose(fd);
+            $display("  Verified %0d cycles from %s", matlab_cyc, vec_path);
+        end
+
+        // ----------------------------------------------------------------------
         // Summary
         // ----------------------------------------------------------------------
         $display("=================================================================");
