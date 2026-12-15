@@ -116,13 +116,15 @@ exp_rx_data_dir  = zeros(n_dir, 1, 'uint16');
 % Scenario A (Cyc 3-4): Clean packet 11'h2A5 (change data during HDR to test latch)
 dir_tx_start(3) = true;  dir_tx_data(3) = uint16(hex2dec('2A5'));
 dir_tx_data(4)  = uint16(hex2dec('555')); % ignored by TX during TX_HEADER
-exp_rx_valid_dir(4)   = true;
+exp_rx_valid_dir(3)   = true; % Clean header accepted
+exp_rx_valid_dir(4)   = true; % Clean payload accepted
 exp_rx_data_dir(4:6)  = uint16(hex2dec('2A5'));
 
 % Scenario B (Cyc 6-7): Payload equals header (11'h7EB) without false trigger
 dir_tx_start(6) = true;  dir_tx_data(6) = uint16(hex2dec('7EB'));
-exp_rx_valid_dir(7)   = true;
-exp_rx_data_dir(7:24) = uint16(hex2dec('7EB'));
+exp_rx_valid_dir(6)   = true; % Clean header accepted
+exp_rx_valid_dir(7)   = true; % Clean payload 11'h7EB accepted
+exp_rx_data_dir(7:15) = uint16(hex2dec('7EB'));
 
 % Scenario C1 (Cyc 9-10): 1-bit error in HDR parity (bit 1)
 dir_tx_start(9)  = true; dir_tx_data(9)  = uint16(hex2dec('3C9'));
@@ -132,23 +134,27 @@ exp_rx_error_dir(9)   = true;
 dir_tx_start(12) = true; dir_tx_data(12) = uint16(hex2dec('1F4'));
 exp_rx_error_dir(12)  = true;
 
-% Scenario D (Cyc 15-16): 1-bit error in PAYLOAD data (bit 8)
+% Scenario D (Cyc 15-16): 1-bit error in PAYLOAD data (bit 8 -> 11'h55A ^ 0x10 = 11'h54A)
 dir_tx_start(15) = true; dir_tx_data(15) = uint16(hex2dec('55A'));
+exp_rx_valid_dir(15)  = true;
 exp_rx_error_dir(16)  = true;
+exp_rx_data_dir(16:21)= uint16(hex2dec('54A')); % RX_DATA captures corrupted link_data
 
 % Scenario E1 (Cyc 18-19): 2-bit error in HDR (bits 14, 2)
 dir_tx_start(18) = true; dir_tx_data(18) = uint16(hex2dec('4B1'));
 exp_rx_error_dir(18)  = true;
 
-% Scenario E2 (Cyc 21-22): 2-bit error in PAYLOAD (bits 5, 0)
+% Scenario E2 (Cyc 21-22): 2-bit error in PAYLOAD (bits 5, 0 -> 11'h60D ^ 0x02 = 11'h60F)
 dir_tx_start(21) = true; dir_tx_data(21) = uint16(hex2dec('60D'));
+exp_rx_valid_dir(21)  = true;
 exp_rx_error_dir(22)  = true;
+exp_rx_data_dir(22:24)= uint16(hex2dec('60F'));
 
 % Scenario F (Cyc 24-33): Back-to-back burst (5 consecutive frames)
 %   24-25: 11'h111 clean
-%   26-27: 11'h222 2-bit HDR error (bits 12, 7) -> cyc 27 skipped
+%   26-27: 11'h222 2-bit HDR error (bits 12, 7) -> cyc 27 ignored silently
 %   28-29: 11'h7EB clean (proves instant re-sync!)
-%   30-31: 11'h333 1-bit PAYLOAD error (bit 0) -> holds 11'h7EB
+%   30-31: 11'h333 1-bit PAYLOAD error (bit 0)
 %   32-33: 11'h444 clean
 dir_tx_start(24) = true; dir_tx_data(24) = uint16(hex2dec('111'));
 dir_tx_start(26) = true; dir_tx_data(26) = uint16(hex2dec('222'));
@@ -156,12 +162,17 @@ dir_tx_start(28) = true; dir_tx_data(28) = uint16(hex2dec('7EB'));
 dir_tx_start(30) = true; dir_tx_data(30) = uint16(hex2dec('333'));
 dir_tx_start(32) = true; dir_tx_data(32) = uint16(hex2dec('444'));
 
+exp_rx_valid_dir(24)    = true;
 exp_rx_valid_dir(25)    = true;
 exp_rx_data_dir(25:28)  = uint16(hex2dec('111'));
 exp_rx_error_dir(26)    = true;
+exp_rx_valid_dir(28)    = true;
 exp_rx_valid_dir(29)    = true;
-exp_rx_data_dir(29:32)  = uint16(hex2dec('7EB'));
+exp_rx_data_dir(29:30)  = uint16(hex2dec('7EB'));
+exp_rx_valid_dir(30)    = true;
 exp_rx_error_dir(31)    = true;
+exp_rx_data_dir(31:32)  = uint16(hex2dec('333')); % bit 0 flipped in parity only
+exp_rx_valid_dir(32)    = true;
 exp_rx_valid_dir(33)    = true;
 exp_rx_data_dir(33:end) = uint16(hex2dec('444'));
 
@@ -221,6 +232,9 @@ for p = 1:n_pkts
     cat = randi([1 6]);
     if cat == 2
         pkt_data(p) = hdr_data;
+    elseif (cat == 3 || cat == 5) && (pkt_data(p) == hdr_data)
+        % Avoid rare coincidence of HDR error followed by uncorrupted 11'h7EB payload
+        pkt_data(p) = uint16(0);
     end
     pkt_types(p) = cat;
     cat_counts(cat) = cat_counts(cat) + 1;
@@ -247,7 +261,7 @@ for p = 1:n_pkts
 
     switch cat
         case {1, 2} % Clean
-            exp_v_rand(hdr_cyc, 1) = false; exp_e_rand(hdr_cyc, 1) = false; exp_d_rand(hdr_cyc, 1) = cur_held_data;
+            exp_v_rand(hdr_cyc, 1) = true;  exp_e_rand(hdr_cyc, 1) = false; exp_d_rand(hdr_cyc, 1) = cur_held_data;
             cur_held_data = pkt_data(p);
             exp_v_rand(pay_cyc, 1) = true;  exp_e_rand(pay_cyc, 1) = false; exp_d_rand(pay_cyc, 1) = cur_held_data;
 
@@ -262,7 +276,10 @@ for p = 1:n_pkts
             b = randperm(15, 1) - 1;
             rand_err_cyc(end+1)  = pay_cyc;
             rand_err_bits{end+1} = b;
-            exp_v_rand(hdr_cyc, 1) = false; exp_e_rand(hdr_cyc, 1) = false; exp_d_rand(hdr_cyc, 1) = cur_held_data;
+            exp_v_rand(hdr_cyc, 1) = true;  exp_e_rand(hdr_cyc, 1) = false; exp_d_rand(hdr_cyc, 1) = cur_held_data;
+            % RX_DATA captures corrupted link_data slice DATA[10:0]
+            data_flip = bitshift(bitshift(uint16(1), b), -4);
+            cur_held_data = bitxor(pkt_data(p), data_flip);
             exp_v_rand(pay_cyc, 1) = false; exp_e_rand(pay_cyc, 1) = true;  exp_d_rand(pay_cyc, 1) = cur_held_data;
 
         case 5 % 2-bit HDR
@@ -276,7 +293,9 @@ for p = 1:n_pkts
             b = randperm(15, 2) - 1;
             rand_err_cyc(end+1)  = pay_cyc;
             rand_err_bits{end+1} = b;
-            exp_v_rand(hdr_cyc, 1) = false; exp_e_rand(hdr_cyc, 1) = false; exp_d_rand(hdr_cyc, 1) = cur_held_data;
+            exp_v_rand(hdr_cyc, 1) = true;  exp_e_rand(hdr_cyc, 1) = false; exp_d_rand(hdr_cyc, 1) = cur_held_data;
+            mask2 = bitor(bitshift(uint16(1), b(1)), bitshift(uint16(1), b(2)));
+            cur_held_data = bitxor(pkt_data(p), bitshift(mask2, -4));
             exp_v_rand(pay_cyc, 1) = false; exp_e_rand(pay_cyc, 1) = true;  exp_d_rand(pay_cyc, 1) = cur_held_data;
     end
 end
@@ -299,11 +318,11 @@ assert(isequal(rand_rx_error, exp_e_rand), 'Randomized rx_error mismatch!');
 assert(isequal(rand_rx_data,  exp_d_rand), 'Randomized rx_data mismatch!');
 assert(~any(rand_rx_valid & rand_rx_error), 'Randomized valid & error overlap!');
 
-% Summarize per-category results
-clean_pkts_exp = cat_counts(1) + cat_counts(2);
-err_pkts_exp   = sum(cat_counts(3:6));
-assert(sum(rand_rx_valid) == clean_pkts_exp, 'Clean packet count mismatch!');
-assert(sum(rand_rx_error) == err_pkts_exp,   'Error packet count mismatch!');
+% Summarize per-category results (clean header + clean payload each pulse rx_valid)
+valid_cycles_exp = 2 * (cat_counts(1) + cat_counts(2)) + cat_counts(4) + cat_counts(6);
+err_pkts_exp     = sum(cat_counts(3:6));
+assert(sum(rand_rx_valid) == valid_cycles_exp, 'Valid cycle count mismatch!');
+assert(sum(rand_rx_error) == err_pkts_exp,     'Error packet count mismatch!');
 
 log_msg('  Total cycles simulated : %d (%d packets)\n', numel(rand_tx_start), n_pkts);
 log_msg('  Clean random packets   : %d / %d valid\n', cat_counts(1), cat_counts(1));
