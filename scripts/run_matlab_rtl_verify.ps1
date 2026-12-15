@@ -76,14 +76,14 @@ try {
     & vlog -lint @rtlFiles
     if ($LASTEXITCODE -ne 0) { throw "RTL vlog -lint failed" }
 
-    Write-Host "[3/4] Compiling SystemVerilog testbenches..."
+    Write-Host "[3/4] Compiling Verilog-2001 testbenches..."
     $tbFiles = @(
-        (Join-Path $RepoRoot "verification\tx\tx_tb.sv"),
-        (Join-Path $RepoRoot "verification\rx\tb.sv"),
-        (Join-Path $RepoRoot "verification\top\top_tb.sv")
+        (Join-Path $RepoRoot "verification\tx\tx_tb.v"),
+        (Join-Path $RepoRoot "verification\rx\tb.v"),
+        (Join-Path $RepoRoot "verification\top\top_tb.v")
     )
-    & vlog -sv -lint @tbFiles
-    if ($LASTEXITCODE -ne 0) { throw "TB vlog -sv -lint failed" }
+    & vlog -lint @tbFiles
+    if ($LASTEXITCODE -ne 0) { throw "TB vlog -lint failed" }
 
     Write-Host "[4/4] Running TX, RX, and Top-Level simulations against MATLAB vectors..."
     $runs = @(
