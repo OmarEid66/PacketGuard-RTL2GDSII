@@ -61,6 +61,7 @@ check_design > [file join $RPT_DIR "check_design.rpt"]
 #-------------------------------------------------------------------------------
 # 3. Apply Constraints (SDC) & Mode-Specific Optimization Directives
 #-------------------------------------------------------------------------------
+set ::CLK_PERIOD $CLK_PERIOD
 source $CONSTR_FILE
 
 if {$SYNTH_MODE eq "low_power"} {
@@ -74,8 +75,7 @@ if {$SYNTH_MODE eq "low_power"} {
     set_max_leakage_power 0
     set_max_area 0
 } elseif {$SYNTH_MODE eq "fmax"} {
-    # Push maximum clock frequency
-    set_max_area 0
+    # Push maximum clock frequency without area constraint fighting speed
 } else {
     # Balanced area/power/timing signoff
     set_max_area 0

@@ -79,7 +79,6 @@ proc run_trial {period mode corner_db} {
         set_max_area 0
         compile_ultra -gate_clock -no_autoungroup
     } else {
-        set_max_area 0
         compile_ultra
     }
 

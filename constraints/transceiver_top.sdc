@@ -7,7 +7,9 @@
 # Technology  : Nangate OpenCellLibrary 45nm (FreePDK45)
 #===============================================================================
 
-if {![info exists CLK_PERIOD]} {
+if {[info exists ::CLK_PERIOD]} {
+    set CLK_PERIOD $::CLK_PERIOD
+} elseif {![info exists CLK_PERIOD]} {
     set CLK_PERIOD 10.0
 }
 
