@@ -1,23 +1,20 @@
-# MATLAB
+# MATLAB temporary files
 *.asv
 *.m~
 
-# Simulation
+# Simulation temporary files
 *.vcd
 *.vvp
 *.wdb
 *.jou
-*.log
 xsim.dir/
-work/
 
-# Synthesis
+# Synthesis temporary files
 *.ddc
-*.sdf
 *.spef
 *.db
 
-# Physical Design
+# Physical Design temporary files
 *.def
 *.gds
 *.odb
@@ -28,8 +25,20 @@ work/
 .DS_Store
 Thumbs.db
 
-# Vivado
+# Vivado temporary files
 *.str
 *.cache/
 *.hw/
 *.ip_user_files/
+
+# Synopsys generated cache
+alib-*/
+
+# Editor backup files
+*~
+*.save
+
+# Questa temporary files
+work/
+transcript
+vsim.wlf

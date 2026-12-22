@@ -1,0 +1,48 @@
+Information: Propagating switching activity (high effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort high
+Design : transceiver_top
+Version: K-2015.06
+Date   : Tue Dec 22 03:40:05 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary_tt1p1v25c (File: /home/IC/ASIC_Project/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db)
+
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary_tt1p1v25c
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+transceiver_top        5K_hvratio_1_1    NangateOpenCellLibrary_tt1p1v25c
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+transceiver_top                           3.609   16.489 6.45e+03   26.547 100.0
+  u_rx (rx)                               0.739    2.901 2.18e+03    5.821  21.9
+    u_rx_controller (rx_controller)       0.195    2.064 1.53e+03    3.786  14.3
+    u_parity_gen (parity_gen)             0.544    0.837  654.685    2.035   7.7
+  u_tx (tx)                               2.870   13.588 4.27e+03   20.726  78.1
+    u_tx_ctrl (tx_ctrl)                   2.296   12.823 3.41e+03   18.532  69.8
+    u_tx_parity_gen (tx_parity_gen)       0.574    0.765  855.603    2.194   8.3
+1

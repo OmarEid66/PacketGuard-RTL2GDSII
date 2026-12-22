@@ -1,0 +1,15 @@
+ 
+****************************************
+check_design summary:
+Version:     K-2015.06
+Date:        Wed Dec 23 03:00:24 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                      1
+    Feedthrough (LINT-29)                                           1
+--------------------------------------------------------------------------------
+
+Warning: In design 'tx_parity_gen', input port 'enable_i' is connected directly to output port 'done_o'. (LINT-29)
+1

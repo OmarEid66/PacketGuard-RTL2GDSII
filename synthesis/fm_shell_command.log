@@ -1,0 +1,206 @@
+#@ # 
+#@ # Running fm_shell Version L-2016.03-SP1 for linux64 -- Apr 13, 2016
+#@ # Date:   Wed Dec 23 04:23:50 2026
+#@ # Run by: IC@IC
+#@ 
+
+source /opt/Synopsys/Formality2016/admin/setup/.synopsys_fm.setup
+#@ # -- Starting source /opt/Synopsys/Formality2016/admin/setup/.synopsys_fm.setup
+
+#@ #
+#@ # .synopsys_fm.setup: Initialization File for Formality
+#@ #
+#@ 
+#@ 
+#@ #
+#@ # Enable stack trace output on fatal.  Not available for all architectures.
+#@ #
+#@ if { $sh_arch == "sparc" || $sh_arch == "sparcOS5" ||      $sh_arch == "hp700" || $sh_arch == "hpux10" } {
+#@   set_unix_variable SYNOPSYS_TRACE ""
+#@ }
+#@ 
+#@ #
+#@ # Variable settings
+#@ #
+#@ set sh_new_variable_message true
+#@ 
+#@ #
+#@ # Synopsys strongly recommends that you uncomment the following command
+#@ # in order to set sh_command_abbrev_mode to the value "Command-Line-Only".
+#@ # Command abbreviation is intended as an interactive convenience.  Using
+#@ # abbreviations in scripts can cause commands to fail in subsequent releases.
+#@ # 
+#@ #set sh_command_abbrev_mode "Command-Line-Only"
+#@ 
+#@ #
+#@ # Some useful aliases
+#@ #
+#@ alias list_commands		help
+#@ 
+#@ #
+#@ # The alias of q to quit is commented out.  Remove the comment 
+#@ # character if you want this alias.  Some users find that having 
+#@ # this particular alias causes problems when mixed with page-mode
+#@ # for reports - an accidental repeated 'q' not only cancels the
+#@ # output but exits the tool.
+#@ #
+#@ #alias q quit
+#@ # -- End source /opt/Synopsys/Formality2016/admin/setup/.synopsys_fm.setup
+
+source -echo -verbose scripts/formal_fm_gui.tcl
+#@ # -- Starting source scripts/formal_fm_gui.tcl
+
+#@ #===============================================================================
+#@ # File        : formal_fm.tcl
+#@ # Project     : PacketGuard-RTL2GDSII
+#@ # Description : Synopsys Formality RTL-vs-Gate-Level equivalence verification
+#@ #               for transceiver_top.
+#@ #
+#@ # Usage on VM (from repo root):
+#@ #   fm_shell -f scripts/formal_fm.tcl | tee synthesis/reports/formality.log
+#@ #===============================================================================
+#@ 
+#@ set FM_SCRIPT_DIR [file dirname [file normalize [info script]]]
+#@ source [file join $FM_SCRIPT_DIR "common_setup.tcl"]
+#@ # -- Starting source /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/scripts/common_setup.tcl
+
+#@ #===============================================================================
+#@ # File        : common_setup.tcl
+#@ # Project     : PacketGuard-RTL2GDSII
+#@ # Description : Shared path, RTL file list, and Nangate 45nm library setup
+#@ #               used by Design Compiler, Formality, and PrimeTime scripts.
+#@ #===============================================================================
+#@ 
+#@ # Resolve repository root regardless of working directory
+#@ set SCRIPT_DIR [file dirname [file normalize [info script]]]
+#@ set REPO_ROOT  [file normalize [file join $SCRIPT_DIR ".."]]
+#@ 
+#@ set TOP_MODULE "transceiver_top"
+#@ 
+#@ #-------------------------------------------------------------------------------
+#@ # Locate NangateOpenCellLibrary_PDKv1_3_v2010_12
+#@ #   Priority:
+#@ #     1) $env(NANGATE_ROOT)
+#@ #     2) <REPO_ROOT>/../standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+#@ #     3) <REPO_ROOT>/../standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+#@ #-------------------------------------------------------------------------------
+#@ if {[info exists ::env(NANGATE_ROOT)] && [file isdirectory $::env(NANGATE_ROOT)]} {
+#@     set NANGATE_ROOT [file normalize $::env(NANGATE_ROOT)]
+#@ } else {
+#@     set cand1 [file normalize [file join $REPO_ROOT ".." "standard_cell_libraries" "standard_cell_libraries" "NangateOpenCellLibrary_PDKv1_3_v2010_12"]]
+#@     set cand2 [file normalize [file join $REPO_ROOT ".." "standard_cell_libraries" "NangateOpenCellLibrary_PDKv1_3_v2010_12"]]
+#@     if {[file isdirectory $cand1]} {
+#@         set NANGATE_ROOT $cand1
+#@     } elseif {[file isdirectory $cand2]} {
+#@         set NANGATE_ROOT $cand2
+#@     } else {
+#@         error "Could not locate NangateOpenCellLibrary_PDKv1_3_v2010_12. Set NANGATE_ROOT environment variable."
+#@     }
+#@ }
+#@ 
+#@ set LIB_NLDM_DIR [file join $NANGATE_ROOT "lib" "Front_End" "Liberty" "NLDM"]
+#@ set SIM_VERILOG  [file join $NANGATE_ROOT "lib" "Front_End" "Verilog" "NangateOpenCellLibrary.v"]
+#@ 
+#@ # Nangate 45nm NLDM corner databases
+#@ set DB_TYP       [file join $LIB_NLDM_DIR "NangateOpenCellLibrary_tt1p1v25c.db"]
+#@ set DB_SLOW      [file join $LIB_NLDM_DIR "NangateOpenCellLibrary_ss0p95v125c.db"]
+#@ set DB_WORST_LOW [file join $LIB_NLDM_DIR "NangateOpenCellLibrary_ss0p95vn40c.db"]
+#@ set DB_FAST      [file join $LIB_NLDM_DIR "NangateOpenCellLibrary_ff1p25v0c.db"]
+#@ set DB_LOW_TEMP  [file join $LIB_NLDM_DIR "NangateOpenCellLibrary_ff1p25vn40c.db"]
+#@ 
+#@ foreach db_f [list $DB_TYP $DB_SLOW $DB_WORST_LOW $DB_FAST $DB_LOW_TEMP] {
+#@     if {![file exists $db_f]} {
+#@         error "Missing Nangate DB file: $db_f"
+#@     }
+#@ }
+#@ 
+#@ #-------------------------------------------------------------------------------
+#@ # Project Directories & Bottom-Up Verilog-2001 RTL File List
+#@ #-------------------------------------------------------------------------------
+#@ set RTL_DIR      [file join $REPO_ROOT "rtl"]
+#@ set CONSTR_FILE  [file join $REPO_ROOT "constraints" "transceiver_top.sdc"]
+#@ set SYNTH_DIR    [file join $REPO_ROOT "synthesis"]
+#@ set SYNTH_OUT    [file join $SYNTH_DIR "outputs"]
+#@ set SYNTH_RPT    [file join $SYNTH_DIR "reports"]
+#@ set SYNTH_WORK   [file join $SYNTH_DIR "work"]
+#@ 
+#@ file mkdir $SYNTH_OUT
+#@ file mkdir $SYNTH_RPT
+#@ file mkdir $SYNTH_WORK
+#@ 
+#@ set RTL_FILES [list     [file join $RTL_DIR "tx"  "tx_parity_gen.v"]     [file join $RTL_DIR "tx"  "tx_ctrl.v"]     [file join $RTL_DIR "tx"  "tx.v"]     [file join $RTL_DIR "RX"  "parity_calc.v"]     [file join $RTL_DIR "RX"  "RX_controller.v"]     [file join $RTL_DIR "RX"  "RX.v"]     [file join $RTL_DIR "top" "transceiver_top.v"] ]
+#@ # -- End source /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/scripts/common_setup.tcl
+
+#@ 
+#@ # Select FMAX synthesis implementation
+#@ set FORMAL_VARIANT "fmax"
+#@ 
+#@ if {![info exists NETLIST_FILE]} {
+#@     set NETLIST_FILE [file join $SYNTH_OUT $FORMAL_VARIANT "${TOP_MODULE}_syn.v"]
+#@ }
+#@ 
+#@ if {![info exists SVF_FILE]} {
+#@     set SVF_FILE [file join $SYNTH_OUT $FORMAL_VARIANT "${TOP_MODULE}.svf"]
+#@ }
+#@ 
+#@ puts "=========================================="
+#@ puts " Formality Configuration: FMAX"
+#@ puts " Netlist: $NETLIST_FILE"
+#@ puts " SVF:     $SVF_FILE"
+#@ puts "=========================================="
+#@ 
+#@ if {![file exists $NETLIST_FILE]} {
+#@     error "Synthesized netlist not found: $NETLIST_FILE"
+#@ }
+#@ 
+#@ # Handle integrated clock gating cells cleanly during equivalence checking
+#@ set_app_var verification_clock_gate_hold_mode any
+#@ 
+#@ # Load Formality SVF guidance if present
+#@ if {[file exists $SVF_FILE]} {
+#@     set_svf $SVF_FILE
+#@ }
+#@ 
+#@ #-------------------------------------------------------------------------------
+#@ # 1. Reference Design (RTL)
+#@ #-------------------------------------------------------------------------------
+#@ read_db $DB_SLOW
+#@ read_verilog -r $RTL_FILES -work_library WORK
+#@ set_top r:/WORK/$TOP_MODULE
+#@ 
+#@ #-------------------------------------------------------------------------------
+#@ # 2. Implementation Design (Synthesized Netlist)
+#@ #-------------------------------------------------------------------------------
+#@ read_verilog -i $NETLIST_FILE -work_library WORK
+#@ set_top i:/WORK/$TOP_MODULE
+#@ 
+#@ #-------------------------------------------------------------------------------
+#@ # 3. Match & Verify
+#@ #-------------------------------------------------------------------------------
+#@ match
+#@ report_matched_points   > [file join $SYNTH_RPT "formality_matched.rpt"]
+#@ report_unmatched_points > [file join $SYNTH_RPT "formality_unmatched.rpt"]
+#@ 
+#@ set status [verify]
+#@ 
+#@ report_failing_points   > [file join $SYNTH_RPT "formality_failing.rpt"]
+#@ report_passing_points   > [file join $SYNTH_RPT "formality_passing.rpt"]
+#@ report_aborted_points   > [file join $SYNTH_RPT "formality_aborted.rpt"]
+#@ 
+#@ set rpt_fp [open [file join $SYNTH_RPT "formality_status.rpt"] "w"]
+#@ if {$status} {
+#@     puts $rpt_fp "FORMALITY VERIFICATION: SUCCEEDED (RTL == Gate-Level Netlist)"
+#@     puts "FORMALITY VERIFICATION: SUCCEEDED"
+#@ } else {
+#@     puts $rpt_fp "FORMALITY VERIFICATION: FAILED (see formality_failing.rpt)"
+#@     puts "FORMALITY VERIFICATION: FAILED"
+#@ }
+#@ close $rpt_fp
+#@ 
+#@ if {!$status} {
+#@     exit 1
+#@ }
+#@ #quit
+#@ # -- End source scripts/formal_fm_gui.tcl
+
+quit

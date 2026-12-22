@@ -1,0 +1,12 @@
+=========================================================================
+ PacketGuard-RTL2GDSII : Multi-Corner Timing Summary (CLK = 1.39 ns)
+ Netlist : /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v
+=========================================================================
+Corner                   Setup_WNS(ns)  Hold_WNS(ns)   Status    
+-------------------------------------------------------------------------
+slow_ss0p95v125c         0.0008         0.0731         PASS      
+worst_low_ss0p95vn40c    0.5907         0.0400         PASS      
+typical_tt1p1v25c        0.5539         0.0511         PASS      
+fast_ff1p25v0c           0.6459         0.0186         PASS      
+low_temp_ff1p25vn40c     0.6757         0.0076         PASS      
+=========================================================================
