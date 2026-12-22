@@ -17,8 +17,8 @@
 set SYNTH_SCRIPT_DIR [file dirname [file normalize [info script]]]
 source [file join $SYNTH_SCRIPT_DIR ".." "scripts" "common_setup.tcl"]
 
-if {![info exists CLK_PERIOD]} { set CLK_PERIOD 10.0 }
-if {![info exists SYNTH_MODE]} { set SYNTH_MODE "balanced" }
+if {![info exists CLK_PERIOD]} { set CLK_PERIOD 1.39 }
+if {![info exists SYNTH_MODE]} { set SYNTH_MODE "fmax" }
 if {![info exists SYNTH_DB]}   { set SYNTH_DB   $DB_SLOW }
 if {![info exists OUT_SUBDIR]} { set OUT_SUBDIR "" }
 
@@ -75,7 +75,7 @@ if {$SYNTH_MODE eq "low_power"} {
     set_max_leakage_power 0
     set_max_area 0
 } elseif {$SYNTH_MODE eq "fmax"} {
-    # Push maximum clock frequency without area constraint fighting speed
+    # Push maximum clock frequency
 } else {
     # Balanced area/power/timing signoff
     set_max_area 0

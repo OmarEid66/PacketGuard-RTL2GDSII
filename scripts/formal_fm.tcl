@@ -11,12 +11,22 @@
 set FM_SCRIPT_DIR [file dirname [file normalize [info script]]]
 source [file join $FM_SCRIPT_DIR "common_setup.tcl"]
 
+# Select FMAX synthesis implementation
+set FORMAL_VARIANT "fmax"
+
 if {![info exists NETLIST_FILE]} {
-    set NETLIST_FILE [file join $SYNTH_OUT "${TOP_MODULE}_syn.v"]
+    set NETLIST_FILE [file join $SYNTH_OUT $FORMAL_VARIANT "${TOP_MODULE}_syn.v"]
 }
+
 if {![info exists SVF_FILE]} {
-    set SVF_FILE [file join $SYNTH_OUT "${TOP_MODULE}.svf"]
+    set SVF_FILE [file join $SYNTH_OUT $FORMAL_VARIANT "${TOP_MODULE}.svf"]
 }
+
+puts "=========================================="
+puts " Formality Configuration: FMAX"
+puts " Netlist: $NETLIST_FILE"
+puts " SVF:     $SVF_FILE"
+puts "=========================================="
 
 if {![file exists $NETLIST_FILE]} {
     error "Synthesized netlist not found: $NETLIST_FILE"

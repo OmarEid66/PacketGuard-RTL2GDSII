@@ -1,0 +1,618 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 10
+        -transition_time
+Design : transceiver_top
+Version: K-2015.06
+Date   : Tue Dec 22 03:40:05 2026
+****************************************
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary_tt1p1v25c
+Wire Load Model Mode: top
+
+  Startpoint: rx_link_in[5]
+              (input port clocked by clk)
+  Endpoint: u_rx/u_rx_controller/state_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  rx_link_in[5] (in)                                      0.01      0.00       4.10 r
+  rx_link_in[5] (net)                           3                   0.00       4.10 r
+  u_rx/rx_link_in[5] (rx)                                           0.00       4.10 r
+  u_rx/rx_link_in[5] (net)                                          0.00       4.10 r
+  u_rx/u_parity_gen/data[1] (parity_gen)                            0.00       4.10 r
+  u_rx/u_parity_gen/data[1] (net)                                   0.00       4.10 r
+  u_rx/u_parity_gen/U9/ZN (XNOR2_X1)                      0.04      0.07       4.17 r
+  u_rx/u_parity_gen/n11 (net)                   2                   0.00       4.17 r
+  u_rx/u_parity_gen/U10/ZN (XNOR2_X1)                     0.04      0.08       4.25 r
+  u_rx/u_parity_gen/n7 (net)                    2                   0.00       4.25 r
+  u_rx/u_parity_gen/U13/Z (XOR2_X1)                       0.03      0.07       4.32 r
+  u_rx/u_parity_gen/n9 (net)                    1                   0.00       4.32 r
+  u_rx/u_parity_gen/U15/ZN (XNOR2_X1)                     0.02      0.06       4.39 r
+  u_rx/u_parity_gen/parity[1] (net)             1                   0.00       4.39 r
+  u_rx/u_parity_gen/parity[1] (parity_gen)                          0.00       4.39 r
+  u_rx/calc_par[1] (net)                                            0.00       4.39 r
+  u_rx/u_rx_controller/calc_par[1] (rx_controller)                  0.00       4.39 r
+  u_rx/u_rx_controller/calc_par[1] (net)                            0.00       4.39 r
+  u_rx/u_rx_controller/U6/ZN (XNOR2_X1)                   0.02      0.06       4.44 r
+  u_rx/u_rx_controller/n2 (net)                 1                   0.00       4.44 r
+  u_rx/u_rx_controller/U8/ZN (NAND4_X1)                   0.03      0.06       4.50 f
+  u_rx/u_rx_controller/rx_error_nxt (net)       3                   0.00       4.50 f
+  u_rx/u_rx_controller/U15/ZN (NOR3_X1)                   0.03      0.07       4.57 r
+  u_rx/u_rx_controller/n12 (net)                1                   0.00       4.57 r
+  u_rx/u_rx_controller/state_reg/D (DFFR_X1)              0.03      0.01       4.58 r
+  data arrival time                                                            4.58
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_rx/u_rx_controller/state_reg/CK (DFFR_X1)                       0.00      19.95 r
+  library setup time                                               -0.04      19.91
+  data required time                                                          19.91
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.91
+  data arrival time                                                           -4.58
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.34
+
+
+  Startpoint: rx_link_in[5]
+              (input port clocked by clk)
+  Endpoint: u_rx/u_rx_controller/rx_valid_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  rx_link_in[5] (in)                                      0.01      0.00       4.10 r
+  rx_link_in[5] (net)                           3                   0.00       4.10 r
+  u_rx/rx_link_in[5] (rx)                                           0.00       4.10 r
+  u_rx/rx_link_in[5] (net)                                          0.00       4.10 r
+  u_rx/u_parity_gen/data[1] (parity_gen)                            0.00       4.10 r
+  u_rx/u_parity_gen/data[1] (net)                                   0.00       4.10 r
+  u_rx/u_parity_gen/U9/ZN (XNOR2_X1)                      0.04      0.07       4.17 r
+  u_rx/u_parity_gen/n11 (net)                   2                   0.00       4.17 r
+  u_rx/u_parity_gen/U10/ZN (XNOR2_X1)                     0.04      0.08       4.25 r
+  u_rx/u_parity_gen/n7 (net)                    2                   0.00       4.25 r
+  u_rx/u_parity_gen/U13/Z (XOR2_X1)                       0.03      0.07       4.32 r
+  u_rx/u_parity_gen/n9 (net)                    1                   0.00       4.32 r
+  u_rx/u_parity_gen/U15/ZN (XNOR2_X1)                     0.02      0.06       4.39 r
+  u_rx/u_parity_gen/parity[1] (net)             1                   0.00       4.39 r
+  u_rx/u_parity_gen/parity[1] (parity_gen)                          0.00       4.39 r
+  u_rx/calc_par[1] (net)                                            0.00       4.39 r
+  u_rx/u_rx_controller/calc_par[1] (rx_controller)                  0.00       4.39 r
+  u_rx/u_rx_controller/calc_par[1] (net)                            0.00       4.39 r
+  u_rx/u_rx_controller/U6/ZN (XNOR2_X1)                   0.02      0.06       4.44 r
+  u_rx/u_rx_controller/n2 (net)                 1                   0.00       4.44 r
+  u_rx/u_rx_controller/U8/ZN (NAND4_X1)                   0.03      0.06       4.50 f
+  u_rx/u_rx_controller/rx_error_nxt (net)       3                   0.00       4.50 f
+  u_rx/u_rx_controller/U14/ZN (AOI21_X1)                  0.02      0.06       4.56 r
+  u_rx/u_rx_controller/rx_valid_nxt (net)       1                   0.00       4.56 r
+  u_rx/u_rx_controller/rx_valid_reg/D (DFFR_X1)           0.02      0.01       4.57 r
+  data arrival time                                                            4.57
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_rx/u_rx_controller/rx_valid_reg/CK (DFFR_X1)                    0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.57
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.34
+
+
+  Startpoint: tx_start (input port clocked by clk)
+  Endpoint: u_tx/u_tx_ctrl/tx_parity_reg_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  tx_start (in)                                           0.00      0.00       4.10 r
+  tx_start (net)                                1                   0.00       4.10 r
+  u_tx/tx_start (tx)                                                0.00       4.10 r
+  u_tx/tx_start (net)                                               0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (tx_ctrl)                                 0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (net)                                     0.00       4.10 r
+  u_tx/u_tx_ctrl/U7/ZN (AND2_X1)                          0.08      0.12       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (net)         16                   0.00       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (tx_ctrl)                          0.00       4.22 r
+  u_tx/parity_enable (net)                                          0.00       4.22 r
+  u_tx/u_tx_parity_gen/enable_i (tx_parity_gen)                     0.00       4.22 r
+  u_tx/u_tx_parity_gen/enable_i (net)                               0.00       4.22 r
+  u_tx/u_tx_parity_gen/U9/ZN (OAI221_X1)                  0.03      0.09       4.31 f
+  u_tx/u_tx_parity_gen/n18 (net)                2                   0.00       4.31 f
+  u_tx/u_tx_parity_gen/U26/Z (XOR2_X1)                    0.02      0.08       4.39 f
+  u_tx/u_tx_parity_gen/n25 (net)                2                   0.00       4.39 f
+  u_tx/u_tx_parity_gen/U31/ZN (XNOR2_X1)                  0.02      0.06       4.45 f
+  u_tx/u_tx_parity_gen/n27 (net)                1                   0.00       4.45 f
+  u_tx/u_tx_parity_gen/U32/ZN (XNOR2_X1)                  0.02      0.06       4.51 f
+  u_tx/u_tx_parity_gen/parity_o[0] (net)        1                   0.00       4.51 f
+  u_tx/u_tx_parity_gen/parity_o[0] (tx_parity_gen)                  0.00       4.51 f
+  u_tx/parity_output[0] (net)                                       0.00       4.51 f
+  u_tx/u_tx_ctrl/parity_i[0] (tx_ctrl)                              0.00       4.51 f
+  u_tx/u_tx_ctrl/parity_i[0] (net)                                  0.00       4.51 f
+  u_tx/u_tx_ctrl/tx_parity_reg_reg_0_/D (DFFR_X1)         0.02      0.01       4.52 f
+  data arrival time                                                            4.52
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_tx/u_tx_ctrl/tx_parity_reg_reg_0_/CK (DFFR_X1)                  0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.52
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.40
+
+
+  Startpoint: tx_start (input port clocked by clk)
+  Endpoint: u_tx/u_tx_ctrl/tx_parity_reg_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  tx_start (in)                                           0.00      0.00       4.10 r
+  tx_start (net)                                1                   0.00       4.10 r
+  u_tx/tx_start (tx)                                                0.00       4.10 r
+  u_tx/tx_start (net)                                               0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (tx_ctrl)                                 0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (net)                                     0.00       4.10 r
+  u_tx/u_tx_ctrl/U7/ZN (AND2_X1)                          0.08      0.12       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (net)         16                   0.00       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (tx_ctrl)                          0.00       4.22 r
+  u_tx/parity_enable (net)                                          0.00       4.22 r
+  u_tx/u_tx_parity_gen/enable_i (tx_parity_gen)                     0.00       4.22 r
+  u_tx/u_tx_parity_gen/enable_i (net)                               0.00       4.22 r
+  u_tx/u_tx_parity_gen/U9/ZN (OAI221_X1)                  0.03      0.09       4.31 f
+  u_tx/u_tx_parity_gen/n18 (net)                2                   0.00       4.31 f
+  u_tx/u_tx_parity_gen/U26/Z (XOR2_X1)                    0.02      0.08       4.39 f
+  u_tx/u_tx_parity_gen/n25 (net)                2                   0.00       4.39 f
+  u_tx/u_tx_parity_gen/U27/ZN (XNOR2_X1)                  0.02      0.06       4.45 f
+  u_tx/u_tx_parity_gen/n23 (net)                1                   0.00       4.45 f
+  u_tx/u_tx_parity_gen/U30/ZN (XNOR2_X1)                  0.01      0.06       4.51 f
+  u_tx/u_tx_parity_gen/parity_o[1] (net)        1                   0.00       4.51 f
+  u_tx/u_tx_parity_gen/parity_o[1] (tx_parity_gen)                  0.00       4.51 f
+  u_tx/parity_output[1] (net)                                       0.00       4.51 f
+  u_tx/u_tx_ctrl/parity_i[1] (tx_ctrl)                              0.00       4.51 f
+  u_tx/u_tx_ctrl/parity_i[1] (net)                                  0.00       4.51 f
+  u_tx/u_tx_ctrl/tx_parity_reg_reg_1_/D (DFFR_X1)         0.01      0.01       4.52 f
+  data arrival time                                                            4.52
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_tx/u_tx_ctrl/tx_parity_reg_reg_1_/CK (DFFR_X1)                  0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.52
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.40
+
+
+  Startpoint: rx_link_in[5]
+              (input port clocked by clk)
+  Endpoint: u_rx/u_rx_controller/rx_error_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  rx_link_in[5] (in)                                      0.01      0.00       4.10 r
+  rx_link_in[5] (net)                           3                   0.00       4.10 r
+  u_rx/rx_link_in[5] (rx)                                           0.00       4.10 r
+  u_rx/rx_link_in[5] (net)                                          0.00       4.10 r
+  u_rx/u_parity_gen/data[1] (parity_gen)                            0.00       4.10 r
+  u_rx/u_parity_gen/data[1] (net)                                   0.00       4.10 r
+  u_rx/u_parity_gen/U9/ZN (XNOR2_X1)                      0.04      0.07       4.17 r
+  u_rx/u_parity_gen/n11 (net)                   2                   0.00       4.17 r
+  u_rx/u_parity_gen/U10/ZN (XNOR2_X1)                     0.04      0.08       4.25 r
+  u_rx/u_parity_gen/n7 (net)                    2                   0.00       4.25 r
+  u_rx/u_parity_gen/U13/Z (XOR2_X1)                       0.03      0.07       4.32 r
+  u_rx/u_parity_gen/n9 (net)                    1                   0.00       4.32 r
+  u_rx/u_parity_gen/U15/ZN (XNOR2_X1)                     0.02      0.06       4.39 r
+  u_rx/u_parity_gen/parity[1] (net)             1                   0.00       4.39 r
+  u_rx/u_parity_gen/parity[1] (parity_gen)                          0.00       4.39 r
+  u_rx/calc_par[1] (net)                                            0.00       4.39 r
+  u_rx/u_rx_controller/calc_par[1] (rx_controller)                  0.00       4.39 r
+  u_rx/u_rx_controller/calc_par[1] (net)                            0.00       4.39 r
+  u_rx/u_rx_controller/U6/ZN (XNOR2_X1)                   0.02      0.06       4.44 r
+  u_rx/u_rx_controller/n2 (net)                 1                   0.00       4.44 r
+  u_rx/u_rx_controller/U8/ZN (NAND4_X1)                   0.03      0.06       4.50 f
+  u_rx/u_rx_controller/rx_error_nxt (net)       3                   0.00       4.50 f
+  u_rx/u_rx_controller/rx_error_reg/D (DFFR_X1)           0.03      0.01       4.51 f
+  data arrival time                                                            4.51
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_rx/u_rx_controller/rx_error_reg/CK (DFFR_X1)                    0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.51
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.40
+
+
+  Startpoint: tx_start (input port clocked by clk)
+  Endpoint: u_tx/u_tx_ctrl/tx_parity_reg_reg_3_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  tx_start (in)                                           0.00      0.00       4.10 r
+  tx_start (net)                                1                   0.00       4.10 r
+  u_tx/tx_start (tx)                                                0.00       4.10 r
+  u_tx/tx_start (net)                                               0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (tx_ctrl)                                 0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (net)                                     0.00       4.10 r
+  u_tx/u_tx_ctrl/U7/ZN (AND2_X1)                          0.08      0.12       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (net)         16                   0.00       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (tx_ctrl)                          0.00       4.22 r
+  u_tx/parity_enable (net)                                          0.00       4.22 r
+  u_tx/u_tx_parity_gen/enable_i (tx_parity_gen)                     0.00       4.22 r
+  u_tx/u_tx_parity_gen/enable_i (net)                               0.00       4.22 r
+  u_tx/u_tx_parity_gen/U4/ZN (OAI221_X1)                  0.03      0.09       4.31 f
+  u_tx/u_tx_parity_gen/n19 (net)                2                   0.00       4.31 f
+  u_tx/u_tx_parity_gen/U6/Z (XOR2_X1)                     0.02      0.08       4.39 f
+  u_tx/u_tx_parity_gen/n4 (net)                 1                   0.00       4.39 f
+  u_tx/u_tx_parity_gen/U10/ZN (XNOR2_X1)                  0.02      0.06       4.45 f
+  u_tx/u_tx_parity_gen/n6 (net)                 1                   0.00       4.45 f
+  u_tx/u_tx_parity_gen/U14/ZN (XNOR2_X1)                  0.02      0.06       4.50 f
+  u_tx/u_tx_parity_gen/parity_o[3] (net)        1                   0.00       4.50 f
+  u_tx/u_tx_parity_gen/parity_o[3] (tx_parity_gen)                  0.00       4.50 f
+  u_tx/parity_output[3] (net)                                       0.00       4.50 f
+  u_tx/u_tx_ctrl/parity_i[3] (tx_ctrl)                              0.00       4.50 f
+  u_tx/u_tx_ctrl/parity_i[3] (net)                                  0.00       4.50 f
+  u_tx/u_tx_ctrl/tx_parity_reg_reg_3_/D (DFFR_X1)         0.02      0.01       4.51 f
+  data arrival time                                                            4.51
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_tx/u_tx_ctrl/tx_parity_reg_reg_3_/CK (DFFR_X1)                  0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.51
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.41
+
+
+  Startpoint: tx_data_i[2]
+              (input port clocked by clk)
+  Endpoint: u_tx/u_tx_ctrl/tx_parity_reg_reg_2_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  tx_data_i[2] (in)                                       0.01      0.01       4.11 r
+  tx_data_i[2] (net)                            4                   0.00       4.11 r
+  u_tx/tx_data_i[2] (tx)                                            0.00       4.11 r
+  u_tx/tx_data_i[2] (net)                                           0.00       4.11 r
+  u_tx/u_tx_parity_gen/data_i[2] (tx_parity_gen)                    0.00       4.11 r
+  u_tx/u_tx_parity_gen/data_i[2] (net)                              0.00       4.11 r
+  u_tx/u_tx_parity_gen/U8/ZN (INV_X1)                     0.01      0.03       4.13 f
+  u_tx/u_tx_parity_gen/n10 (net)                2                   0.00       4.13 f
+  u_tx/u_tx_parity_gen/U20/ZN (AOI22_X1)                  0.03      0.06       4.20 r
+  u_tx/u_tx_parity_gen/n12 (net)                1                   0.00       4.20 r
+  u_tx/u_tx_parity_gen/U21/Z (XOR2_X1)                    0.03      0.08       4.27 r
+  u_tx/u_tx_parity_gen/n15 (net)                2                   0.00       4.27 r
+  u_tx/u_tx_parity_gen/U22/ZN (NAND2_X1)                  0.01      0.03       4.30 f
+  u_tx/u_tx_parity_gen/n14 (net)                1                   0.00       4.30 f
+  u_tx/u_tx_parity_gen/U23/ZN (OAI211_X1)                 0.03      0.04       4.34 r
+  u_tx/u_tx_parity_gen/n16 (net)                1                   0.00       4.34 r
+  u_tx/u_tx_parity_gen/U24/Z (XOR2_X1)                    0.02      0.06       4.41 r
+  u_tx/u_tx_parity_gen/parity_o[2] (net)        1                   0.00       4.41 r
+  u_tx/u_tx_parity_gen/parity_o[2] (tx_parity_gen)                  0.00       4.41 r
+  u_tx/parity_output[2] (net)                                       0.00       4.41 r
+  u_tx/u_tx_ctrl/parity_i[2] (tx_ctrl)                              0.00       4.41 r
+  u_tx/u_tx_ctrl/parity_i[2] (net)                                  0.00       4.41 r
+  u_tx/u_tx_ctrl/tx_parity_reg_reg_2_/D (DFFR_X1)         0.02      0.01       4.41 r
+  data arrival time                                                            4.41
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_tx/u_tx_ctrl/tx_parity_reg_reg_2_/CK (DFFR_X1)                  0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.41
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.50
+
+
+  Startpoint: tx_start (input port clocked by clk)
+  Endpoint: u_tx/u_tx_ctrl/tx_link_out_reg_4_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  tx_start (in)                                           0.00      0.00       4.10 r
+  tx_start (net)                                1                   0.00       4.10 r
+  u_tx/tx_start (tx)                                                0.00       4.10 r
+  u_tx/tx_start (net)                                               0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (tx_ctrl)                                 0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (net)                                     0.00       4.10 r
+  u_tx/u_tx_ctrl/U7/ZN (AND2_X1)                          0.08      0.12       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (net)         16                   0.00       4.22 r
+  u_tx/u_tx_ctrl/U6/Z (CLKBUF_X1)                         0.04      0.10       4.32 r
+  u_tx/u_tx_ctrl/n4 (net)                       8                   0.00       4.32 r
+  u_tx/u_tx_ctrl/U28/ZN (AOI21_X1)                        0.01      0.04       4.36 f
+  u_tx/u_tx_ctrl/n13 (net)                      1                   0.00       4.36 f
+  u_tx/u_tx_ctrl/U29/ZN (INV_X1)                          0.01      0.03       4.39 r
+  u_tx/u_tx_ctrl/N44 (net)                      1                   0.00       4.39 r
+  u_tx/u_tx_ctrl/tx_link_out_reg_4_/D (DFFR_X1)           0.01      0.01       4.39 r
+  data arrival time                                                            4.39
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_tx/u_tx_ctrl/tx_link_out_reg_4_/CK (DFFR_X1)                    0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.39
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.52
+
+
+  Startpoint: tx_start (input port clocked by clk)
+  Endpoint: u_tx/u_tx_ctrl/tx_link_out_reg_2_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  tx_start (in)                                           0.00      0.00       4.10 r
+  tx_start (net)                                1                   0.00       4.10 r
+  u_tx/tx_start (tx)                                                0.00       4.10 r
+  u_tx/tx_start (net)                                               0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (tx_ctrl)                                 0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (net)                                     0.00       4.10 r
+  u_tx/u_tx_ctrl/U7/ZN (AND2_X1)                          0.08      0.12       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (net)         16                   0.00       4.22 r
+  u_tx/u_tx_ctrl/U6/Z (CLKBUF_X1)                         0.04      0.10       4.32 r
+  u_tx/u_tx_ctrl/n4 (net)                       8                   0.00       4.32 r
+  u_tx/u_tx_ctrl/U32/ZN (AOI21_X1)                        0.01      0.04       4.36 f
+  u_tx/u_tx_ctrl/n15 (net)                      1                   0.00       4.36 f
+  u_tx/u_tx_ctrl/U33/ZN (INV_X1)                          0.01      0.03       4.39 r
+  u_tx/u_tx_ctrl/N42 (net)                      1                   0.00       4.39 r
+  u_tx/u_tx_ctrl/tx_link_out_reg_2_/D (DFFR_X1)           0.01      0.01       4.39 r
+  data arrival time                                                            4.39
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_tx/u_tx_ctrl/tx_link_out_reg_2_/CK (DFFR_X1)                    0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.39
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.52
+
+
+  Startpoint: tx_start (input port clocked by clk)
+  Endpoint: u_tx/u_tx_ctrl/tx_link_out_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  transceiver_top    5K_hvratio_1_1        NangateOpenCellLibrary_tt1p1v25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.10       0.10
+  input external delay                                              4.00       4.10 r
+  tx_start (in)                                           0.00      0.00       4.10 r
+  tx_start (net)                                1                   0.00       4.10 r
+  u_tx/tx_start (tx)                                                0.00       4.10 r
+  u_tx/tx_start (net)                                               0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (tx_ctrl)                                 0.00       4.10 r
+  u_tx/u_tx_ctrl/tx_start (net)                                     0.00       4.10 r
+  u_tx/u_tx_ctrl/U7/ZN (AND2_X1)                          0.08      0.12       4.22 r
+  u_tx/u_tx_ctrl/parity_enable_o (net)         16                   0.00       4.22 r
+  u_tx/u_tx_ctrl/U6/Z (CLKBUF_X1)                         0.04      0.10       4.32 r
+  u_tx/u_tx_ctrl/n4 (net)                       8                   0.00       4.32 r
+  u_tx/u_tx_ctrl/U34/ZN (AOI21_X1)                        0.01      0.04       4.36 f
+  u_tx/u_tx_ctrl/n16 (net)                      1                   0.00       4.36 f
+  u_tx/u_tx_ctrl/U35/ZN (INV_X1)                          0.01      0.03       4.38 r
+  u_tx/u_tx_ctrl/N41 (net)                      1                   0.00       4.38 r
+  u_tx/u_tx_ctrl/tx_link_out_reg_1_/D (DFFR_X1)           0.01      0.01       4.39 r
+  data arrival time                                                            4.39
+
+  clock clk (rise edge)                                            20.00      20.00
+  clock network delay (ideal)                                       0.10      20.10
+  clock uncertainty                                                -0.15      19.95
+  u_tx/u_tx_ctrl/tx_link_out_reg_1_/CK (DFFR_X1)                    0.00      19.95 r
+  library setup time                                               -0.03      19.92
+  data required time                                                          19.92
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                          19.92
+  data arrival time                                                           -4.39
+  ---------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                 15.52
+
+
+1

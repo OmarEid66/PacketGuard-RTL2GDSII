@@ -1,0 +1,222 @@
+
+                                 Formality (R)
+
+               Version L-2016.03-SP1 for linux64 - Apr 13, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+  ** Highlights of Formality (R) Version L-2016.03 **
+   - New alternate verification strategies for resolving inconclusive verifications
+   - Automation for deploying alternate strategies
+   - New command to export the mapping of reference to implementation registers
+   - New capability to combine PG and low power information from db libraries with Verilog functional models
+
+   * Please refer to the Formality Release Notes for details and additional enhancements
+
+Build: 4031317
+Hostname: IC (RHEL64)
+Current time: Wed Dec 23 03:49:09 2026
+
+Loading db file '/opt/Synopsys/Formality2016/libraries/syn/gtech.db'
+#===============================================================================
+# File        : formal_fm.tcl
+# Project     : PacketGuard-RTL2GDSII
+# Description : Synopsys Formality RTL-vs-Gate-Level equivalence verification
+#               for transceiver_top.
+#
+# Usage on VM (from repo root):
+#   fm_shell -f scripts/formal_fm.tcl | tee synthesis/reports/formality.log
+#===============================================================================
+set FM_SCRIPT_DIR [file dirname [file normalize [info script]]]
+/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/scripts
+source [file join $FM_SCRIPT_DIR "common_setup.tcl"]
+/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/tx/tx_parity_gen.v /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/tx/tx_ctrl.v /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/tx/tx.v /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/RX/parity_calc.v /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/RX/RX_controller.v /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/RX/RX.v /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/top/transceiver_top.v
+# Select FMAX synthesis implementation
+set FORMAL_VARIANT "fmax"
+fmax
+if {![info exists NETLIST_FILE]} {
+    set NETLIST_FILE [file join $SYNTH_OUT $FORMAL_VARIANT "${TOP_MODULE}_syn.v"]
+}
+/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v
+if {![info exists SVF_FILE]} {
+    set SVF_FILE [file join $SYNTH_OUT $FORMAL_VARIANT "${TOP_MODULE}.svf"]
+}
+/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top.svf
+puts "=========================================="
+==========================================
+puts " Formality Configuration: FMAX"
+ Formality Configuration: FMAX
+puts " Netlist: $NETLIST_FILE"
+ Netlist: /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v
+puts " SVF:     $SVF_FILE"
+ SVF:     /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top.svf
+puts "=========================================="
+==========================================
+if {![file exists $NETLIST_FILE]} {
+    error "Synthesized netlist not found: $NETLIST_FILE"
+}
+# Handle integrated clock gating cells cleanly during equivalence checking
+set_app_var verification_clock_gate_hold_mode any
+any
+# Load Formality SVF guidance if present
+if {[file exists $SVF_FILE]} {
+    set_svf $SVF_FILE
+}
+SVF set to '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top.svf'.
+1
+#-------------------------------------------------------------------------------
+# 1. Reference Design (RTL)
+#-------------------------------------------------------------------------------
+read_db $DB_SLOW
+Loading db file '/home/IC/ASIC_Project/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+1
+read_verilog -r $RTL_FILES -work_library WORK
+Loading verilog file '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/tx/tx_parity_gen.v'
+Loading verilog file '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/tx/tx_ctrl.v'
+Loading verilog file '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/tx/tx.v'
+Loading verilog file '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/RX/parity_calc.v'
+Loading verilog file '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/RX/RX_controller.v'
+Loading verilog file '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/RX/RX.v'
+Loading verilog file '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/rtl/top/transceiver_top.v'
+Current container set to 'r'
+1
+set_top r:/WORK/$TOP_MODULE
+Setting top design to 'r:/WORK/transceiver_top'
+Status:   Elaborating design transceiver_top   ...  
+Status:   Elaborating design tx   ...  
+Status:   Elaborating design tx_parity_gen   ...  
+Status:   Elaborating design tx_ctrl   ...  
+Status:   Elaborating design rx   ...  
+Status:   Elaborating design parity_gen   ...  
+Status:   Elaborating design rx_controller   ...  
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  127 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'r:/WORK/transceiver_top'
+Reference design set to 'r:/WORK/transceiver_top'
+1
+#-------------------------------------------------------------------------------
+# 2. Implementation Design (Synthesized Netlist)
+#-------------------------------------------------------------------------------
+read_verilog -i $NETLIST_FILE -work_library WORK
+Loading verilog file '/home/IC/ASIC_Project/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v'
+Current container set to 'i'
+1
+set_top i:/WORK/$TOP_MODULE
+Setting top design to 'i:/WORK/transceiver_top'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  127 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'i:/WORK/transceiver_top'
+Implementation design set to 'i:/WORK/transceiver_top'
+1
+#-------------------------------------------------------------------------------
+# 3. Match & Verify
+#-------------------------------------------------------------------------------
+match
+Reference design is 'r:/WORK/transceiver_top'
+Implementation design is 'i:/WORK/transceiver_top'
+Status:  Checking designs...
+Status:  Building verification models...
+Status:  Processing Guide Commands...
+
+***************************** Guidance Summary *****************************
+                                         Status
+Command                 Accepted   Rejected  Unsupported  Unprocessed  Total
+----------------------------------------------------------------------------
+change_names        :          1          0          0          0          1
+environment         :          5          0          0          0          5
+instance_map        :          6          0          0          0          6
+inv_push            :          2          0          0          0          2
+mark                :          2          0          0          0          2
+ungroup             :          6          0          0          0          6
+
+SVF files read:
+      /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top.svf
+
+SVF files produced:
+  /home/IC/ASIC_Project/PacketGuard-RTL2GDSII/formality_svf/
+    svf.txt
+****************************************************************************
+
+Status:  Matching...
+    
+*********************************** Matching Results ***********************************    
+ 76 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+****************************************************************************************
+
+1
+report_matched_points   > [file join $SYNTH_RPT "formality_matched.rpt"]
+report_unmatched_points > [file join $SYNTH_RPT "formality_unmatched.rpt"]
+set status [verify]
+Reference design is 'r:/WORK/transceiver_top'
+Implementation design is 'i:/WORK/transceiver_top'
+    
+*********************************** Matching Results ***********************************    
+ 76 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+****************************************************************************************
+
+Status:  Verifying...
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+----------------------
+ Reference design: r:/WORK/transceiver_top
+ Implementation design: i:/WORK/transceiver_top
+ 76 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      29      47       0      76
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1
+report_failing_points   > [file join $SYNTH_RPT "formality_failing.rpt"]
+report_passing_points   > [file join $SYNTH_RPT "formality_passing.rpt"]
+report_aborted_points   > [file join $SYNTH_RPT "formality_aborted.rpt"]
+set rpt_fp [open [file join $SYNTH_RPT "formality_status.rpt"] "w"]
+file12
+if {$status} {
+    puts $rpt_fp "FORMALITY VERIFICATION: SUCCEEDED (RTL == Gate-Level Netlist)"
+    puts "FORMALITY VERIFICATION: SUCCEEDED"
+} else {
+    puts $rpt_fp "FORMALITY VERIFICATION: FAILED (see formality_failing.rpt)"
+    puts "FORMALITY VERIFICATION: FAILED"
+}
+FORMALITY VERIFICATION: SUCCEEDED
+close $rpt_fp
+if {!$status} {
+    exit 1
+}
+quit
+
+Maximum memory usage for this session: 382972 KB
+CPU usage for this session: 1.24 seconds
+Current time: Wed Dec 23 03:49:10 2026
+Elapsed time: 11 seconds
+
+Thank you for using Formality (R)!

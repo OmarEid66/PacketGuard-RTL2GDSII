@@ -18,14 +18,27 @@
 set SYNTH_SCRIPT_DIR [file dirname [file normalize [info script]]]
 source [file join $SYNTH_SCRIPT_DIR ".." "scripts" "common_setup.tcl"]
 
-if {![info exists CLK_PERIOD]} { set CLK_PERIOD 10.0 }
+if {![info exists CLK_PERIOD]} { set CLK_PERIOD 1.39 }
+# Select synthesis configuration for STA
+# Options: fmax or low_power
+
+if {![info exists STA_VARIANT]} {
+    set STA_VARIANT "fmax"
+}
+
+# Locate the corresponding synthesized netlist
 if {![info exists NETLIST_FILE]} {
-    set NETLIST_FILE [file join $SYNTH_OUT "${TOP_MODULE}_syn.v"]
+    set NETLIST_FILE [file join $SYNTH_OUT $STA_VARIANT "${TOP_MODULE}_syn.v"]
 }
 
 if {![file exists $NETLIST_FILE]} {
-    error "Synthesized netlist not found: $NETLIST_FILE. Run synthesis first."
+    error "Synthesized netlist not found: $NETLIST_FILE"
 }
+
+puts "================================================="
+puts " STA Configuration : $STA_VARIANT"
+puts " Netlist            : $NETLIST_FILE"
+puts "================================================="
 
 set STA_RPT_DIR [file join $SYNTH_RPT "multicorner"]
 file mkdir $STA_RPT_DIR

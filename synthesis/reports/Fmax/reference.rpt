@@ -1,0 +1,50 @@
+ 
+****************************************
+Report : reference
+Design : transceiver_top
+Version: K-2015.06
+Date   : Wed Dec 23 03:00:32 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2_X1            NangateOpenCellLibrary_ss0p95v125c     1.064000       4     4.256000
+AND3_X1            NangateOpenCellLibrary_ss0p95v125c     1.330000       1     1.330000
+AOI21_X1           NangateOpenCellLibrary_ss0p95v125c     1.064000       4     4.256000
+AOI22_X1           NangateOpenCellLibrary_ss0p95v125c     1.330000       4     5.320000
+CLKBUF_X1          NangateOpenCellLibrary_ss0p95v125c     0.798000       2     1.596000
+DFFRS_X1           NangateOpenCellLibrary_ss0p95v125c     6.384000       1     6.384000 n
+DFFR_X1            NangateOpenCellLibrary_ss0p95v125c     5.320000      43   228.760007 n
+DFFR_X2            NangateOpenCellLibrary_ss0p95v125c     5.852000       1     5.852000 n
+DFFS_X1            NangateOpenCellLibrary_ss0p95v125c     5.320000       2    10.640000 n
+INV_X1             NangateOpenCellLibrary_ss0p95v125c     0.532000      20    10.640000
+INV_X2             NangateOpenCellLibrary_ss0p95v125c     0.798000       1     0.798000
+MUX2_X1            NangateOpenCellLibrary_ss0p95v125c     1.862000      19    35.378000
+NAND2_X1           NangateOpenCellLibrary_ss0p95v125c     0.798000      12     9.576000
+NAND3_X1           NangateOpenCellLibrary_ss0p95v125c     1.064000       2     2.128000
+NOR2_X1            NangateOpenCellLibrary_ss0p95v125c     0.798000       4     3.192000
+NOR2_X2            NangateOpenCellLibrary_ss0p95v125c     1.330000       1     1.330000
+NOR2_X4            NangateOpenCellLibrary_ss0p95v125c     2.394000       1     2.394000
+NOR3_X1            NangateOpenCellLibrary_ss0p95v125c     1.064000       1     1.064000
+OAI21_X1           NangateOpenCellLibrary_ss0p95v125c     1.064000      10    10.640000
+OAI22_X1           NangateOpenCellLibrary_ss0p95v125c     1.330000       2     2.660000
+OAI211_X1          NangateOpenCellLibrary_ss0p95v125c     1.330000       1     1.330000
+OR2_X1             NangateOpenCellLibrary_ss0p95v125c     1.064000       1     1.064000
+XNOR2_X1           NangateOpenCellLibrary_ss0p95v125c     1.596000      28    44.687999
+XNOR2_X2           NangateOpenCellLibrary_ss0p95v125c     2.660000       6    15.960001
+XOR2_X1            NangateOpenCellLibrary_ss0p95v125c     1.596000       1     1.596000
+XOR2_X2            NangateOpenCellLibrary_ss0p95v125c     2.394000       1     2.394000
+-----------------------------------------------------------------------------
+Total 26 references                                   415.226007
+1
