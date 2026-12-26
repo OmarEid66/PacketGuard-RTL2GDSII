@@ -22,7 +22,7 @@
 
 ## 📌 Contents
 
-[Overview](#-overview) · [Protocol](#-protocol) · [Architecture](#-architecture) · [Flow](#-design-flow) · [Verification](#-verification) · [Results](#-results) · [Layout](#-physical-design) · [Getting started](#-getting-started) · [Structure](#-repository-structure) · [Limitations](#-known-limitations)
+[Overview](#-overview) · [Protocol](#-protocol) · [Architecture](#-architecture) · [Flow](#-design-flow) · [Verification](#-verification) · [Results](#-results) · [Layout](#-physical-design) · [Getting started](#-getting-started) · [Structure](#-repository-structure) 
 
 ## 🔍 Overview
 
