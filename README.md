@@ -12,7 +12,6 @@
 ![Formal](https://img.shields.io/badge/Formality-passed-2ea043)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-<sub>* Physical verification was run with TAP cells stripped from the GDS. 
 
 <img src="physical_design/docs/Final.png" alt="Final routed layout in IC Compiler" width="800">
 
