@@ -86,27 +86,31 @@ The receiver forms a syndrome `S = P_recomputed ^ P_received`. Any non-zero valu
 | `rx_valid` | out | 1 | Pulses for a clean header and for a clean payload |
 | `rx_error` | out | 1 | Pulses when a parity check fails |
 
-### State machines
+### Transmitter
 
-**Transmitter** (supports back-to-back packets)
+<div align="center">
+<img src="docs/Architecture/Tx/TX%20Module%20Architecture%20Schematic.png" alt="TX module architecture" width="700">
+</div>
 
-```mermaid
-stateDiagram-v2
-    [*] --> TX_IDLE
-    TX_IDLE --> TX_HEADER : tx_start
-    TX_HEADER --> TX_PAYLOAD
-    TX_PAYLOAD --> TX_HEADER : tx_start
-    TX_PAYLOAD --> TX_IDLE : !tx_start
-```
+**TX state machine** (supports back-to-back packets)
 
-**Receiver** (a payload equal to `11'h7EB` cannot re-trigger framing)
+<div align="center">
+<img src="docs/Architecture/Tx/tx_fsm.png" alt="TX state machine" width="590">
+</div>
 
-```mermaid
-stateDiagram-v2
-    [*] --> RX_IDLE
-    RX_IDLE --> RX_DATA : header match and no parity error
-    RX_DATA --> RX_IDLE : always
-```
+> In the RTL, `Header` always moves to `Payload`, even if `tx_start` is low. Only reset interrupts a frame.
+
+### Receiver
+
+<div align="center">
+<img src="docs/Architecture/Rx/Screenshot%202026-12-10%20175659.png" alt="RX module architecture" width="700">
+</div>
+
+**RX state machine** (a payload equal to `11'h7EB` cannot re-trigger framing)
+
+<div align="center">
+<img src="docs/Architecture/Rx/Screenshot%202026-12-10%20183005.png" alt="RX state machine" width="650">
+</div>
 
 ## 🔄 Design flow
 
@@ -271,9 +275,6 @@ PacketGuard-RTL2GDSII/
 - **Clock tree.** CTS inserted no buffers: `clk` drives all 47 flip-flops directly, and PrimeTime reports a max fanout violation on it (limit 16).
 - **Thin margin.** Pre-layout setup slack at the slow, hot corner is under 1 ps.
 
-## 👤 Author
-
-**Omar Mohamed Eid** · [@OmarEid66](https://github.com/OmarEid66)
 
 ## 📄 License
 
