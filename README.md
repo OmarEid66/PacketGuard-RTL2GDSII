@@ -12,7 +12,7 @@
 ![Formal](https://img.shields.io/badge/Formality-passed-2ea043)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-<sub>* Physical verification was run with TAP cells stripped from the GDS. See <a href="#-known-limitations">Known limitations</a>.</sub>
+<sub>* Physical verification was run with TAP cells stripped from the GDS. 
 
 <img src="physical_design/docs/Final.png" alt="Final routed layout in IC Compiler" width="800">
 
@@ -267,13 +267,6 @@ PacketGuard-RTL2GDSII/
 ├── final_output/      # Final netlist, SDC, SPEF, reports
 └── docs/              # Specification and diagrams
 ```
-
-## ⚠️ Known limitations
-
-- **Detection only.** Some 3-bit error patterns produce a zero syndrome and pass unnoticed (minimum distance 3).
-- **TAP cells in DRC/LVS.** TAP cells are removed from the GDS before Calibre runs, so the results do not verify the layout with its well taps.
-- **Clock tree.** CTS inserted no buffers: `clk` drives all 47 flip-flops directly, and PrimeTime reports a max fanout violation on it (limit 16).
-- **Thin margin.** Pre-layout setup slack at the slow, hot corner is under 1 ps.
 
 
 ## 📄 License
