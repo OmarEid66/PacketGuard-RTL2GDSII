@@ -1,0 +1,270 @@
+
+
+
+                  ##################################################
+                  ##                                              ##
+                  ##         C A L I B R E    S Y S T E M         ##
+                  ##                                              ##
+                  ##             L V S   R E P O R T              ##
+                  ##                                              ##
+                  ##################################################
+
+
+
+REPORT FILE NAME:         /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/lvs_hold.rep
+LAYOUT NAME:              layout_hold.sp ('transceiver_top_pg_hold')
+SOURCE NAME:              /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/transceiver_top_pg_hold_lvs.sp ('transceiver_top')
+RULE FILE:                packetguard_lvs_hold.rul
+RULE FILE TITLE:          LVS Rule File for FreePDK45
+CREATION TIME:            Wed Dec 26 14:11:11 2018
+CURRENT DIRECTORY:        /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs
+USER NAME:                ahesham
+CALIBRE VERSION:          v2011.2_34.26    Wed Jul 6 05:20:56 PDT 2011
+
+
+
+                               OVERALL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+
+
+**************************************************************************************************************
+                                      CELL  SUMMARY
+**************************************************************************************************************
+
+  Result         Layout                        Source
+  -----------    -----------                   --------------
+  CORRECT        transceiver_top_pg_hold       transceiver_top
+
+
+
+**************************************************************************************************************
+                                      LVS PARAMETERS
+**************************************************************************************************************
+
+
+o LVS Setup:
+
+   LVS COMPONENT TYPE PROPERTY            element
+   LVS COMPONENT SUBTYPE PROPERTY         model
+   // LVS PIN NAME PROPERTY
+   LVS POWER NAME                         "VDD"
+   LVS GROUND NAME                        "VSS" "GROUND"
+   LVS CELL SUPPLY                        NO
+   LVS RECOGNIZE GATES                    ALL
+   LVS IGNORE PORTS                       NO
+   LVS CHECK PORT NAMES                   NO
+   LVS IGNORE TRIVIAL NAMED PORTS         NO
+   LVS BUILTIN DEVICE PIN SWAP            YES
+   LVS ALL CAPACITOR PINS SWAPPABLE       NO
+   LVS DISCARD PINS BY DEVICE             NO
+   LVS SOFT SUBSTRATE PINS                NO
+   LVS INJECT LOGIC                       YES
+   LVS EXPAND UNBALANCED CELLS            YES
+   LVS FLATTEN INSIDE CELL                NO
+   LVS EXPAND SEED PROMOTIONS             NO
+   LVS PRESERVE PARAMETERIZED CELLS       NO
+   LVS GLOBALS ARE PORTS                  YES
+   LVS REVERSE WL                         NO
+   LVS SPICE PREFER PINS                  NO
+   LVS SPICE SLASH IS SPACE               YES
+   LVS SPICE ALLOW FLOATING PINS          YES
+   // LVS SPICE ALLOW INLINE PARAMETERS     
+   LVS SPICE ALLOW UNQUOTED STRINGS       NO
+   LVS SPICE CONDITIONAL LDD              NO
+   LVS SPICE CULL PRIMITIVE SUBCIRCUITS   NO
+   LVS SPICE IMPLIED MOS AREA             NO
+   // LVS SPICE MULTIPLIER NAME
+   LVS SPICE OVERRIDE GLOBALS             NO
+   LVS SPICE REDEFINE PARAM               NO
+   LVS SPICE REPLICATE DEVICES            NO
+   LVS SPICE SCALE X PARAMETERS           NO
+   LVS SPICE STRICT WL                    NO
+   // LVS SPICE OPTION
+   LVS STRICT SUBTYPES                    NO
+   LVS EXACT SUBTYPES                     NO
+   LAYOUT CASE                            NO
+   SOURCE CASE                            NO
+   LVS COMPARE CASE                       NO
+   LVS DOWNCASE DEVICE                    NO
+   LVS REPORT MAXIMUM                     1000
+   LVS PROPERTY RESOLUTION MAXIMUM        32
+   // LVS SIGNATURE MAXIMUM
+   // LVS FILTER UNUSED OPTION
+   LVS REPORT OPTION                      N
+   LVS REPORT UNITS                       YES
+   // LVS NON USER NAME PORT
+   // LVS NON USER NAME NET
+   // LVS NON USER NAME INSTANCE
+
+   // Reduction
+
+   LVS REDUCE SERIES MOS                  YES
+   LVS REDUCE PARALLEL MOS                YES
+   LVS REDUCE SEMI SERIES MOS             YES
+   LVS REDUCE SPLIT GATES                 YES
+   LVS REDUCE PARALLEL BIPOLAR            YES
+   LVS REDUCE SERIES CAPACITORS           YES
+   LVS REDUCE PARALLEL CAPACITORS         YES
+   LVS REDUCE SERIES RESISTORS            YES
+   LVS REDUCE PARALLEL RESISTORS          YES
+   LVS REDUCE PARALLEL DIODES             YES
+   LVS REDUCTION PRIORITY                 PARALLEL
+   
+   LVS SHORT EQUIVALENT NODES             NO
+
+   // Trace Property
+
+   TRACE PROPERTY  mn(nmos_vtl)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vtl)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vtl)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vtl)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vth)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vth)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vth)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vth)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vtg)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vtg)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vtg)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vtg)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_thkox)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_thkox)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_thkox)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_thkox)  w w 4e-09 ABSOLUTE
+
+
+
+                   CELL COMPARISON RESULTS ( TOP LEVEL )
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+
+LAYOUT CELL NAME:         transceiver_top_pg_hold
+SOURCE CELL NAME:         transceiver_top
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             60        60
+
+ Nets:            1402      1402
+
+ Instances:       1278      1278         MN (4 pins)
+                  1278      1278         MP (4 pins)
+                ------    ------
+ Total Inst:      2556      2556
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             60        60
+
+ Nets:             630       630
+
+ Instances:          7         7         MN (4 pins)
+                    47        47         MP (4 pins)
+                    44        44         SPDW_2_1 (4 pins)
+                     1         1         SPDW_2_1_1 (5 pins)
+                     2         2         SPDW_2_2 (5 pins)
+                    54        54         SPUP_2_1 (4 pins)
+                     4         4         SPUP_2_2 (5 pins)
+                   299       299         _invv (4 pins)
+                    12        12         _invx2v (4 pins)
+                     4         4         _invx4v (4 pins)
+                    99        99         _nand2v (5 pins)
+                     3         3         _nand3v (6 pins)
+                     9         9         _nor2v (5 pins)
+                     1         1         _nor3v (6 pins)
+                   192       192         _smn2v (4 pins)
+                    48        48         _smn3v (5 pins)
+                   227       227         _smp2v (4 pins)
+                ------    ------
+ Total Inst:      1053      1053
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:              60         60            0            0
+
+   Nets:              630        630            0            0
+
+   Instances:           7          7            0            0    MN(NMOS_VTL)
+                       47         47            0            0    MP(PMOS_VTL)
+                       44         44            0            0    SPDW_2_1
+                        1          1            0            0    SPDW_2_1_1
+                        2          2            0            0    SPDW_2_2
+                       54         54            0            0    SPUP_2_1
+                        4          4            0            0    SPUP_2_2
+                      299        299            0            0    _invv
+                       12         12            0            0    _invx2v
+                        4          4            0            0    _invx4v
+                       99         99            0            0    _nand2v
+                        3          3            0            0    _nand3v
+                        9          9            0            0    _nor2v
+                        1          1            0            0    _nor3v
+                      192        192            0            0    _smn2v
+                       48         48            0            0    _smn3v
+                      227        227            0            0    _smp2v
+                  -------    -------    ---------    ---------
+   Total Inst:       1053       1053            0            0
+
+
+o Statistics:
+
+   120 layout mos transistors were reduced to 56.  11 connecting nets were deleted.
+     42 mos transistors were deleted by parallel reduction.
+     22 mos transistors and 11 connecting nets were deleted by split-gate reduction.
+   120 source mos transistors were reduced to 56.  11 connecting nets were deleted.
+     42 mos transistors were deleted by parallel reduction.
+     22 mos transistors and 11 connecting nets were deleted by split-gate reduction.
+
+
+o Initial Correspondence Points:
+
+   Ports:        VDD VSS TX_LINK_OUT[3] RX_DATA[2] RX_DATA[1] TX_LINK_OUT[2] CLK TX_LINK_OUT[1]
+                 RX_DATA[0] RX_ERROR RST_N TX_START RX_DATA[10] RX_DATA[9] TX_LINK_OUT[0]
+                 RX_LINK_IN[14] RX_LINK_IN[13] RX_VALID RX_DATA[5] TX_BUSY RX_DATA[6] RX_DATA[3]
+                 RX_LINK_IN[7] RX_LINK_IN[10] RX_DATA[7] RX_DATA[8] TX_DATA_I[10] RX_LINK_IN[12]
+                 RX_LINK_IN[4] RX_LINK_IN[11] TX_DATA_I[9] RX_LINK_IN[5] RX_LINK_IN[9]
+                 TX_DATA_I[8] RX_LINK_IN[8] RX_LINK_IN[6] TX_DATA_I[7] TX_DATA_I[6] TX_DATA_I[4]
+                 TX_DATA_I[3] TX_DATA_I[5] RX_LINK_IN[2] RX_LINK_IN[0] RX_LINK_IN[3] RX_DATA[4]
+                 TX_DATA_I[2] RX_LINK_IN[1] TX_DATA_I[1] TX_DATA_I[0] TX_LINK_OUT[7]
+                 TX_LINK_OUT[9] TX_LINK_OUT[12] TX_LINK_OUT[11] TX_LINK_OUT[10] TX_LINK_OUT[6]
+                 TX_LINK_OUT[5] TX_LINK_OUT[13] TX_LINK_OUT[8] TX_LINK_OUT[4] TX_LINK_OUT[14]
+
+
+**************************************************************************************************************
+                                         SUMMARY
+**************************************************************************************************************
+
+Total CPU Time:      0 sec
+Total Elapsed Time:  0 sec

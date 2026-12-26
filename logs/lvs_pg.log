@@ -1,0 +1,32 @@
+//  Calibre v2011.2_34.26    Wed Jul 6 05:20:56 PDT 2011
+//  Calibre Utility Library   v0-5_16-2011-1    Thu Jun 16 17:58:58 PDT 2011
+//  Litho Libraries v2011.2_34.26  Wed Jul  6 05:19:14 PDT 2011
+//
+//             Copyright Mentor Graphics Corporation 1996-2011
+//                             All Rights Reserved.
+//         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  Mentor Graphics software executing under i386 Linux
+//
+//  Running on Linux localhost.localdomain 2.6.32-431.29.2.el6.x86_64 #1 SMP Tue Sep 9 21:36:05 UTC 2014 x86_64 glibc 2.12/NPTL 2.12
+//  Running x86_cal_2011.2_34.26/pkgs/icv/pvt/calibre -lvs -hier packetguard_lvs_pg.rul -spice layout_pg.sp
+//  Process ID: 13788
+//
+//  Starting time: Tue Dec 25 22:20:47 2018
+//
+//  Running on 1 CPU (pending licensing) 
+//
+//
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = packetguard_lvs_pg.rul
+
+ERROR: Error OPEN1 - problem with access, file type, or file open of file: packetguard_lvs_pg.rul.
+

@@ -1,0 +1,160 @@
+
+                            Formality (R)
+                Version G-2012.06-SP2 -- Aug 23, 2012
+              Copyright (c) 1988-2018 by Synopsys, Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys, Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+  ** Highlights of Formality 2012.06 **
+   - Faster runtime for RTL-to-gate verifications
+   - GUI enhancements: Loop Highlighting; Viewing Arbitrary Cones
+   - New UPF features: report_upf; load_upf into a black-box
+
+   * Please refer to the Formality Release Notes for details and additional enhancements
+
+
+Build: 2415091
+Hostname: localhost.localdomain (RHEL64)
+Current time: Wed Dec 26 16:02:25 2018
+
+Loading db file '/usr/synopsys/Formality/libraries/syn/gtech.db'
+# =====================================================
+# PacketGuard - Post-PnR Formal Equivalence Checking
+# =====================================================
+set P /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII
+# Reference: Post-synthesis netlist
+set REF $P/synthesis/outputs/fmax/transceiver_top_syn.v
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v
+# Implementation: Post-PnR netlist
+set IMP $P/physical_design/signoff/fm/transceiver_top_pg_hold_fm.v
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/fm/transceiver_top_pg_hold_fm.v
+# Standard cell library
+set DB $P/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db
+# Working directory
+set WORK $P/physical_design/signoff/fm
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/fm
+# =====================================================
+# Read technology library
+# =====================================================
+read_db $DB
+Loading db file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db'
+1
+# =====================================================
+# Read reference design
+# =====================================================
+read_verilog -r $REF
+No target library specified, default is WORK
+Loading verilog file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v'
+Current container set to 'r'
+1
+set_top r:/WORK/transceiver_top
+Setting top design to 'r:/WORK/transceiver_top'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  118 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'r:/WORK/transceiver_top'
+Reference design set to 'r:/WORK/transceiver_top'
+1
+# =====================================================
+# Read implementation design
+# =====================================================
+read_verilog -i $IMP
+No target library specified, default is WORK
+Loading verilog file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/fm/transceiver_top_pg_hold_fm.v'
+Current container set to 'i'
+1
+set_top i:/WORK/transceiver_top
+Setting top design to 'i:/WORK/transceiver_top'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  118 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'i:/WORK/transceiver_top'
+Implementation design set to 'i:/WORK/transceiver_top'
+1
+# =====================================================
+# Match corresponding points
+# =====================================================
+match
+Reference design is 'r:/WORK/transceiver_top'
+Implementation design is 'i:/WORK/transceiver_top'
+    Info:  Detected netlists in reference and implementation designs.
+           Starting fast netlist verification mode.
+Status:  Checking designs...
+Status:  Building verification models...
+Status:  Generating datapath components ...
+Status:  Qualifying datapath components ...
+Status:  Datapath qualification complete.
+Status:  Matching...
+    Info:  Matching results from fast netlist verification mode may
+           change during the verification step.
+    
+*********************************** Matching Results ***********************************    
+ 76 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+ 4(0) Unmatched reference(implementation) unread points    
+****************************************************************************************
+
+1
+redirect -file $WORK/unmatched.rpt {
+    report_unmatched_points
+}
+# =====================================================
+# Verify equivalence
+# =====================================================
+redirect -file $WORK/verification.rpt {
+    verify
+}
+# =====================================================
+# Generate failing points report
+# =====================================================
+redirect -file $WORK/failing.rpt {
+    report_failing_points
+}
+# =====================================================
+# Save session
+# =====================================================
+save_session -replace $WORK/packetguard_postpnr
+Info:  Session being saved in minimal format.
+Info:  Session containers saved as read-only.
+Info:  Wrote file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/fm/packetguard_postpnr.fss'.
+1
+puts "=========================================="
+==========================================
+puts "PacketGuard Post-PnR Formality Completed"
+PacketGuard Post-PnR Formality Completed
+puts "Check verification.rpt and failing.rpt"
+Check verification.rpt and failing.rpt
+puts "=========================================="
+==========================================
+Information: Defining new variable 'IMP'. (CMD-041)
+Information: Defining new variable 'P'. (CMD-041)
+Information: Defining new variable 'REF'. (CMD-041)
+Information: Defining new variable 'DB'. (CMD-041)
+Information: Defining new variable 'WORK'. (CMD-041)
+fm_shell (verify)> exit
+
+Maximum memory usage for this session: 263288 KB
+CPU usage for this session: 1.6 seconds
+Current time: Wed Dec 26 16:02:42 2018
+Elapsed time: 17 seconds
+
+Thank you for using Formality (R)!

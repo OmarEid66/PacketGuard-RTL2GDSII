@@ -1,0 +1,55 @@
+Information: Updating graph... (UID-83)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : transceiver_top
+Version: G-2012.06-ICC-SP2
+Date   : Tue Dec 25 20:40:35 2018
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary_tt1p1v25c
+
+Information: Percent of Arnoldi-based delays =  0.00%
+
+  Startpoint: rx_link_in[9]
+              (input port clocked by clk)
+  Endpoint: u_rx_u_rx_controller_state_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.10       0.10
+  input external delay                                    0.28       0.38 r
+  rx_link_in[9] (in)                                      0.01       0.38 r
+  U169/ZN (INV_X1)                                        0.01 &     0.39 f
+  U156/ZN (XNOR2_X1)                                      0.04 &     0.43 f
+  U155/ZN (XNOR2_X1)                                      0.04 &     0.47 f
+  U149/ZN (XNOR2_X1)                                      0.04 &     0.51 f
+  U196/ZN (NAND2_X1)                                      0.02 &     0.53 r
+  U199/ZN (OAI211_X1)                                     0.03 &     0.56 f
+  U171/ZN (NOR3_X1)                                       0.05 &     0.61 r
+  u_rx_u_rx_controller_state_reg/D (DFFR_X2)              0.00 &     0.61 r
+  data arrival time                                                  0.61
+
+  clock clk (rise edge)                                   1.39       1.39
+  clock network delay (propagated)                        0.00       1.39
+  clock uncertainty                                      -0.15       1.24
+  u_rx_u_rx_controller_state_reg/CK (DFFR_X2)             0.00       1.24 r
+  library setup time                                     -0.04       1.21
+  data required time                                                 1.21
+  --------------------------------------------------------------------------
+  data required time                                                 1.21
+  data arrival time                                                 -0.61
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.59
+
+
+1

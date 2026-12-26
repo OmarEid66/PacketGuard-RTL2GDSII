@@ -1,0 +1,1711 @@
+//  Calibre v2011.2_34.26    Wed Jul 6 05:20:56 PDT 2011
+//  Calibre Utility Library   v0-5_16-2011-1    Thu Jun 16 17:58:58 PDT 2011
+//  Litho Libraries v2011.2_34.26  Wed Jul  6 05:19:14 PDT 2011
+//
+//             Copyright Mentor Graphics Corporation 1996-2011
+//                             All Rights Reserved.
+//         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  Mentor Graphics software executing under i386 Linux
+//
+//  Running on Linux localhost.localdomain 2.6.32-431.29.2.el6.x86_64 #1 SMP Tue Sep 9 21:36:05 UTC 2014 x86_64 glibc 2.12/NPTL 2.12
+//  Running x86_cal_2011.2_34.26/pkgs/icv/pvt/calibre -lvs /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/packetguard_lvs.rul
+//  Process ID: 10504
+//
+//  Starting time: Tue Dec 25 19:29:24 2018
+//
+//  Running on 1 CPU (pending licensing) 
+//
+//
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/packetguard_lvs.rul
+
+TITLE   "LVS Rule File for FreePDK45"
+
+LAYOUT PRIMARY "transceiver_top"
+LAYOUT PATH "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top.gds"
+LAYOUT SYSTEM GDSII 
+
+SOURCE PRIMARY "transceiver_top"
+SOURCE PATH "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/transceiver_top_lvs_test.sp"
+SOURCE SYSTEM SPICE 
+
+MASK SVDB DIRECTORY "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/svdb" QUERY
+
+ERC RESULTS DATABASE "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/erc.rep" ASCII
+ERC SUMMARY REPORT "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/erc_sum.rep"
+LVS REPORT "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/lvs.rep"
+LVS REPORT OPTION N
+LVS REPORT MAXIMUM 1000
+MASK RESULTS DATABASE "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/maskdb"
+
+LVS POWER NAME VDD
+LVS GROUND NAME VSS GROUND
+LVS REDUCE PARALLEL MOS yes
+LVS REDUCE SERIES MOS yes
+LVS REDUCE SEMI SERIES MOS yes
+LVS FILTER UNUSED MOS no
+LVS RECOGNIZE GATES all
+LVS COMPONENT TYPE PROPERTY element
+LVS COMPONENT SUBTYPE PROPERTY model
+LVS IGNORE PORTS no
+
+
+precision 10000
+resolution 250
+
+TEXT LAYER metal1 metal2 metal3 metal4 metal5 metal6 metal7 metal8 metal9 metal10
+PORT LAYER TEXT  metal1 metal2 metal3 metal4 metal5 metal6 metal7 metal8 metal9 metal10
+
+// TEXT DEPTH PRIMARY
+// TEXT LAYER m1text m2text m3text m4text m5text m6text m7text m8text m9text m10text
+// PORT LAYER TEXT  m1text m2text m3text m4text m5text m6text m7text m8text m9text m10text
+// ATTACH m1text  metal1
+// ATTACH m2text  metal2
+// ATTACH m3text  metal3
+// ATTACH m4text  metal4
+// ATTACH m5text  metal5
+// ATTACH m6text  metal6
+// ATTACH m7text  metal7
+// ATTACH m8text  metal8
+// ATTACH m9text  metal9
+// ATTACH m10text metal10
+
+include /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/runset/calibre/layer.inc
+
+connect metal2  metal1 by via1
+connect metal3  metal2 by via2
+connect metal4  metal3 by via3
+connect metal5  metal4 by via4
+connect metal6  metal5 by via5
+connect metal7  metal6 by via6
+connect metal8  metal7 by via7
+connect metal9  metal8 by via8
+connect metal10 metal9 by via9
+
+pdif = active and pimplant 
+ndif = active and nimplant
+
+ngate1 = poly and ndif
+pgate1 = poly and pdif
+
+ngate_dev1 = ngate1 not interact vth
+ngate_dev2 = ngate_dev1 not interact vtg 
+ngate = ngate_dev2 not interact thkox
+
+pgate_dev1 = pgate1 not interact vth
+pgate_dev2 = pgate_dev1 not interact vtg 
+pgate = pgate_dev2 not interact thkox
+
+hvtngate_dev1 = ngate1 not interact vtg
+hvtngate_dev2 = hvtngate_dev1 not interact thkox
+hvtngate = hvtngate_dev2 interact vth
+
+hvtpgate_dev1 = pgate1 not interact vtg
+hvtpgate_dev2 = hvtpgate_dev1 not interact thkox
+hvtpgate = hvtpgate_dev2 interact vth
+
+vtgngate_dev1 = ngate1 not interact vth
+vtgngate_dev2 = vtgngate_dev1 not interact thkox
+vtgngate = vtgngate_dev2 interact vtg
+
+vtgpgate_dev1 = pgate1 not interact vth
+vtgpgate_dev2 = vtgpgate_dev1 not interact thkox
+vtgpgate = vtgpgate_dev2 interact vtg
+
+thkoxngate_dev1 = ngate1 not interact vth
+thkoxngate_dev2 = ngate_dev1 not interact vtg
+thkoxngate = thkoxngate_dev2 interact thkox
+
+thkoxpgate_dev1 = pgate1 not interact vth
+thkoxpgate_dev2 = pgate_dev1 not interact vtg
+thkoxpgate = thkoxpgate_dev2 interact thkox
+
+nsrcdrn = ndif not ngate1
+psrcdrn = pdif not pgate1
+
+pcont = psrcdrn and pwell
+
+ntapcont = active not interact pimplant
+ptapcont = active not interact nimplant 
+
+bulk = extent
+nsub = (bulk not pwell) and nwell
+ncont = nsrcdrn and nsub
+
+connect metal1 poly psrcdrn nsrcdrn by contact mask
+connect psrcdrn pwell by pcont mask
+connect nsrcdrn nsub by ncont mask
+
+ncont1= ntapcont and nsub
+pcont1= ptapcont and pwell
+connect metal1 ncont1 by contact mask
+connect metal1 pcont1 by contact mask
+connect ncont1 nsub
+connect pcont1 pwell
+
+device mp (PMOS_VTL) pgate poly psrcdrn psrcdrn nsub [0]
+device mn (NMOS_VTL) ngate poly nsrcdrn nsrcdrn pwell [0]
+
+device mp (PMOS_VTH) hvtpgate poly psrcdrn psrcdrn nsub [0]
+device mn (NMOS_VTH) hvtngate poly nsrcdrn nsrcdrn pwell [0]
+
+device mp (PMOS_VTG) vtgpgate poly psrcdrn psrcdrn nsub [0]
+device mn (NMOS_VTG) vtgngate poly nsrcdrn nsrcdrn pwell [0]
+
+device mp (PMOS_THKOX) thkoxpgate poly psrcdrn psrcdrn nsub [0]
+device mn (NMOS_THKOX) thkoxngate poly nsrcdrn nsrcdrn pwell [1]
+
+VARIABLE trace_delta 4e-9
+
+DMACRO FET_TRACE device_type device_name {
+TRACE PROPERTY device_type(device_name) l l trace_delta ABSOLUTE
+TRACE PROPERTY device_type(device_name) w w trace_delta ABSOLUTE
+}
+
+CMACRO FET_TRACE MN NMOS_VTL 
+CMACRO FET_TRACE MP PMOS_VTL
+
+CMACRO FET_TRACE MN NMOS_VTH
+CMACRO FET_TRACE MP PMOS_VTH
+
+CMACRO FET_TRACE MN NMOS_VTG
+CMACRO FET_TRACE MP PMOS_VTG
+
+CMACRO FET_TRACE MN NMOS_THKOX
+CMACRO FET_TRACE MP PMOS_THKOX
+
+
+--- STANDARD VERIFICATION RULE FILE COMPILATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/1/1
+
+--- CALIBRE::LVS - Tue Dec 25 19:29:24 2018
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----               CALIBRE::LVS/xRC - INITIALIZATION MODULE               -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+Performing global initialization ... 
+
+Initializing connectivity extraction ... 
+
+Initializing device recognition ... 
+
+Initializing LVS ... 
+
+Initializing database creation ... 
+
+Initializing PHDB database  ... 
+
+--- CALIBRE::LVS/xRC INITIALIZATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 9/11/11  MALLOC = 21/21/21  ELAPSED TIME = 0
+
+//  Applying licensing policy...
+//  mgc_s license acquired.
+
+//  Licensed Products
+//  -----------------
+//  Base products running on 1 core:
+//  - LVS (Flat)
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                   CALIBRE LAYOUT DATA INPUT MODULE                   -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- LAYOUT SYSTEM = GDS
+--- LAYOUT MAGNIFICATION = 1
+
+--------------------------------------------------------------------------------
+-----                     GDS FILE SUMMARY INFORMATION                     -----
+--------------------------------------------------------------------------------
+
+GDS FILENAME:        /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top.gds
+GDS VERSION:         5
+LIBRARY NAME:        /home/ahesham/PacketGuard-RTL2GDSII/PacketGua
+LAST MODIFIED:       ON 2018/12/25 AT 19:3:12
+LAST ACCESSED:       ON 2018/12/25 AT 19:3:12
+DATABASE PRECISION:  0.0001 user units per database unit
+PHYSICAL PRECISION:  1e-10 meters per database unit
+MAGNIFICATION:       1
+
+--------------------------------------------------------------------------------
+-----                 GDS INPUT DATA FOR INDIVIDUAL CELLS                  -----
+--------------------------------------------------------------------------------
+     CELL NAME                  PLACEMENTS   ARRAYS   POLYGONS    PATHS    TEXTS
+--------------------------------------------------------------------------------
+transceiver_top                       1466        0         58     2070      266
+AND2_X1                                  0        0          5        0        5
+AND3_X1                                  0        0          6        0        6
+INV_X1                                   0        0          4        0        4
+INV_X2                                   0        0          4        0        4
+OR2_X1                                   0        0          5        0        5
+DFFR_X1                                  0        0          7        0        7
+DFFS_X1                                  0        0          7        0        7
+DFFR_X2                                  0        0          7        0        7
+AOI21_X1                                 0        0          6        0        6
+AOI22_X1                                 0        0          7        0        7
+NOR2_X1                                  0        0          5        0        5
+NOR2_X2                                  0        0          5        0        5
+NOR3_X1                                  0        0          6        0        6
+NOR2_X4                                  0        0          5        0        5
+MUX2_X1                                  0        0          6        0        6
+DFFRS_X1                                 0        0          8        0        8
+OAI21_X1                                 0        0          6        0        6
+OAI22_X1                                 0        0          7        0        7
+NAND2_X1                                 0        0          5        0        5
+NAND3_X1                                 0        0          6        0        6
+XOR2_X1                                  0        0          5        0        5
+XOR2_X2                                  0        0          5        0        5
+OAI211_X1                                0        0          7        0        7
+CLKBUF_X1                                0        0          4        0        4
+XNOR2_X1                                 0        0          5        0        5
+XNOR2_X2                                 0        0          5        0        5
+$$VIA12                                  0        0          3        0        0
+$$VIA23                                  0        0          3        0        0
+$$VIA34                                  0        0          3        0        0
+$$VIA45                                  0        0          3        0        0
+
+NOTE: UNUSED geometric data is present on the following layer/datatype pairs:
+
+NOTE: The following required simple layers are EMPTY:
+    1
+    2
+    3
+    4
+    5
+    6
+    7
+    8
+    9
+    10
+    20
+    21
+    22
+    23
+    24
+    25
+    26
+    27
+    28
+    29
+
+--- LAYOUT DATABASE CONSTRUCTOR COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer pimplant ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer active ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer nimplant ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer poly ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer vth ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer vtg ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer thkox ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer pwell ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer nwell ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via1 ...
+READ completed - 627 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal2 ...
+READ completed - 2697 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal1 ...
+READ completed - 1720 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via2 ...
+READ completed - 557 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal3 ...
+READ completed - 1057 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via3 ...
+READ completed - 74 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal4 ...
+READ completed - 171 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via4 ...
+READ completed - 35 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal5 ...
+READ completed - 57 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via5 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal6 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via6 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal7 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via7 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal8 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via8 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal9 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer via9 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer metal10 ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+READING original layer contact ...
+READ completed - 0 original geometries.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11
+
+--------------------------------------------------------------------------------
+-----               TEXT OBJECTS FOR CONNECTIVITY EXTRACTION               -----
+--------------------------------------------------------------------------------
+
+tx_link_out[2] (3.385,0.035) 13         tx_link_out[2] (3.42,0.07) 13
+tx_link_out[1] (5.855,0.035) 13         tx_link_out[1] (5.89,0.07) 13
+tx_link_out[0] (8.135,0.035) 13         tx_link_out[0] (8.17,0.07) 13
+tx_data_i[8] (15.355,0.035) 13          tx_data_i[8] (15.39,0.07) 13
+tx_link_out[3] (1.105,0.035) 13         tx_link_out[3] (1.14,0.07) 13
+rx_data[3] (0.035,32.81) 15             rx_data[3] (0.07,32.845) 15
+rx_data[4] (0.035,30.53) 15             rx_data[4] (0.07,30.565) 15
+rx_data[5] (0.035,28.25) 15             rx_data[5] (0.07,28.285) 15
+rx_data[6] (0.035,25.97) 15             rx_data[6] (0.07,26.005) 15
+rx_data[7] (0.035,23.31) 15             rx_data[7] (0.07,23.345) 15
+rx_data[8] (0.035,21.03) 15             rx_data[8] (0.07,21.065) 15
+rx_data[9] (0.035,18.75) 15             rx_data[9] (0.07,18.785) 15
+rx_data[10] (0.035,16.47) 15            rx_data[10] (0.07,16.505) 15
+clk (0.035,14.19) 15                    clk (0.07,14.225) 15
+rst_n (0.035,11.91) 15                  rst_n (0.07,11.945) 15
+tx_busy (0.035,6.97) 15                 tx_busy (0.07,7.005) 15
+rx_valid (0.035,4.69) 15                rx_valid (0.07,4.725) 15
+rx_error (0.035,2.41) 15                rx_error (0.07,2.445) 15
+tx_start (0.035,9.25) 15                tx_start (0.07,9.285) 15
+rx_link_in[9] (19.915,35.165) 13        rx_link_in[9] (19.95,35.2) 13
+rx_data[2] (1.105,35.165) 13            rx_data[2] (1.14,35.2) 13
+rx_link_in[6] (27.135,35.165) 13        rx_link_in[6] (27.17,35.2) 13
+rx_data[1] (3.385,35.165) 13            rx_data[1] (3.42,35.2) 13
+rx_data[0] (5.855,35.165) 13            rx_data[0] (5.89,35.2) 13
+rx_link_in[4] (31.885,35.165) 13        rx_link_in[4] (31.92,35.2) 13
+rx_link_in[14] (8.135,35.165) 13        rx_link_in[14] (8.17,35.2) 13
+rx_link_in[5] (29.415,35.165) 13        rx_link_in[5] (29.45,35.2) 13
+rx_link_in[11] (15.355,35.165) 13       rx_link_in[11] (15.39,35.2) 13
+rx_link_in[10] (17.635,35.165) 13       rx_link_in[10] (17.67,35.2) 13
+rx_link_in[12] (12.885,35.165) 13       rx_link_in[12] (12.92,35.2) 13
+rx_link_in[7] (24.665,35.165) 13        rx_link_in[7] (24.7,35.2) 13
+rx_link_in[8] (22.385,35.165) 13        rx_link_in[8] (22.42,35.2) 13
+rx_link_in[13] (10.605,35.165) 13       rx_link_in[13] (10.64,35.2) 13
+rx_link_in[3] (34.165,35.165) 13        rx_link_in[3] (34.2,35.2) 13
+rx_link_in[2] (35.235,2.41) 15          rx_link_in[2] (35.27,2.445) 15
+tx_link_out[14] (35.235,9.25) 15        tx_link_out[14] (35.27,9.285) 15
+tx_link_out[13] (35.235,11.91) 15       tx_link_out[13] (35.27,11.945) 15
+tx_link_out[12] (35.235,14.19) 15       tx_link_out[12] (35.27,14.225) 15
+tx_link_out[11] (35.235,16.47) 15       tx_link_out[11] (35.27,16.505) 15
+tx_link_out[10] (35.235,18.75) 15       tx_link_out[10] (35.27,18.785) 15
+tx_link_out[9] (35.235,21.03) 15        tx_link_out[9] (35.27,21.065) 15
+tx_link_out[8] (35.235,23.31) 15        tx_link_out[8] (35.27,23.345) 15
+tx_link_out[7] (35.235,25.97) 15        tx_link_out[7] (35.27,26.005) 15
+tx_link_out[6] (35.235,28.25) 15        tx_link_out[6] (35.27,28.285) 15
+tx_link_out[5] (35.235,30.53) 15        tx_link_out[5] (35.27,30.565) 15
+tx_link_out[4] (35.235,32.81) 15        tx_link_out[4] (35.27,32.845) 15
+rx_link_in[0] (35.235,6.97) 15          rx_link_in[0] (35.27,7.005) 15
+rx_link_in[1] (35.235,4.69) 15          rx_link_in[1] (35.27,4.725) 15
+tx_data_i[9] (12.885,0.035) 13          tx_data_i[9] (12.92,0.07) 13
+tx_data_i[4] (24.665,0.035) 13          tx_data_i[4] (24.7,0.07) 13
+tx_data_i[10] (10.605,0.035) 13         tx_data_i[10] (10.64,0.07) 13
+tx_data_i[6] (19.915,0.035) 13          tx_data_i[6] (19.95,0.07) 13
+tx_data_i[0] (34.165,0.035) 13          tx_data_i[0] (34.2,0.07) 13
+tx_data_i[2] (29.415,0.035) 13          tx_data_i[2] (29.45,0.07) 13
+tx_data_i[1] (31.885,0.035) 13          tx_data_i[1] (31.92,0.07) 13
+tx_data_i[5] (22.385,0.035) 13          tx_data_i[5] (22.42,0.07) 13
+tx_data_i[7] (17.635,0.035) 13          tx_data_i[7] (17.67,0.07) 13
+tx_data_i[3] (27.135,0.035) 13          tx_data_i[3] (27.17,0.07) 13
+n187 (9.845,8.87) 13                    n125 (25.96,15.6565) 11
+n218 (10.035,8.49) 13
+u_rx_u_rx_controller_state (9.3875,29.57) 13
+u_tx_u_tx_ctrl_N47 (20.675,17.39) 13    u_tx_u_tx_ctrl_N51 (19.915,15.3625) 13
+n186 (21.245,8.9575) 13                 n180 (16.685,5.45) 13
+n205 (5.475,15.5375) 13                 n159 (13.265,20.27) 13
+n128 (22.575,8.99) 13                   n202 (24.665,16.47) 13
+n140 (14.025,29.99) 13                  n100 (10.035,29.39) 13
+n98 (12.125,26.77) 13                   n97 (12.315,29.9575) 13
+n135 (19.155,20.8575) 13                n134 (16.495,24.0775) 13
+n163 (15.925,19.51) 13                  n162 (15.545,19.5975) 13
+n130 (16.875,22.3975) 13                n132 (18.015,26.77) 13
+n127 (18.775,22.3975) 13                n126 (20.485,21.5575) 13
+n101 (23.335,26.77) 13                  n99 (21.435,29.39) 13
+n165 (13.645,19.35) 11                  n217 (11.745,16.9375) 13
+n105 (8.895,19.5975) 13                 n104 (9.465,21.1375) 13
+n103 (10.035,23.69) 13                  n124 (9.655,25.23) 13
+n102 (10.035,25.7575) 13                n148 (22.7075,25.4775) 13
+n133 (17.445,26.77) 13                  n192 (16.875,6.97) 13
+u_tx_u_tx_ctrl_tx_data_reg[1] (25.805,8.43) 13
+n208 (22.7075,15.57) 13                 n201 (25.615,17.11) 13
+u_tx_u_tx_ctrl_N50 (21.625,17.3575) 13
+u_tx_u_tx_ctrl_tx_data_reg[0] (25.805,13.43) 13
+n199 (22.765,16.47) 13                  n203 (25.805,24.83) 13
+n139 (14.595,30.55) 13                  n106 (8.4675,21.9775) 13
+n169 (16.495,21.03) 13                  n168 (16.685,21.17) 13
+n167 (15.545,21.03) 13                  n161 (17.065,23.55) 13
+n160 (18.015,20.27) 13                  n155 (22.385,21.1375) 13
+n158 (22.195,22.93) 17                  n143 (14.975,24.95) 13
+n142 (15.545,25.23) 13                  n173 (9.465,15.29) 13
+n206 (14.595,22.17) 13                  n144 (13.8875,21.1375) 13
+n131 (13.835,24.3575) 13                n175 (16.495,8.2575) 13
+n174 (17.825,9.69) 13
+u_tx_u_tx_ctrl_tx_data_reg[3] (22.4425,9.9375) 13
+n119 (22.955,10.3575) 13                n182 (22.765,5.5975) 13
+n176 (17.065,8.15) 13
+u_tx_u_tx_ctrl_tx_parity_reg[0] (15.735,8.43) 13
+n183 (25.995,5.35) 13                   n147 (19.345,25.1975) 13
+n129 (20.865,26.8775) 13                n152 (18.965,21.2775) 13
+n146 (21.435,25.0575) 13                n149 (22.005,24.9175) 13
+n164 (13.455,19.51) 13                  n123 (17.445,22.55) 13
+n212 (15.355,15.6775) 13
+u_tx_u_tx_ctrl_state[1] (14.785,16.97) 13
+u_tx_u_tx_ctrl_state[0] (11.365,15.33) 13
+u_tx_u_tx_ctrl_tx_parity_reg[1] (13.835,12.21) 13
+n110 (14.595,10.39) 13
+u_tx_u_tx_ctrl_tx_parity_reg[3] (14.785,5.63) 13
+n213 (10.415,8.43) 13                   u_tx_u_tx_ctrl_N40 (8.135,5.5975) 13
+n210 (8.515,10.77) 13                   u_tx_u_tx_ctrl_N42 (8.515,11.7575) 13
+n112 (18.965,11.4775) 13                n113 (24.855,8.9575) 13
+n114 (18.205,13.1575) 13                n191 (19.155,10.11) 13
+n115 (19.345,13.1575) 13                n190 (17.825,16.83) 13
+n117 (24.475,13.05) 13                  n122 (26.945,5.77) 13
+n181 (16.115,6.05) 13                   n111 (16.115,8.85) 13
+n215 (14.025,7.03) 13                   u_tx_u_tx_ctrl_N43 (5.665,7.1375) 13
+n108 (15.165,6.1575) 13                 n107 (5.665,18.3375) 13
+n178 (17.635,6.0175) 13                 n177 (20.105,6.1575) 13
+n166 (13.645,21.17) 13                  n156 (21.815,21.17) 11
+n157 (21.245,22.55) 13                  n154 (22.195,22.3975) 13
+n153 (21.7825,23.97) 13                 n150 (18.775,26.91) 13
+n151 (20.6175,23.69) 13                 n145 (21.815,22.9575) 13
+n172 (14.975,23.9375) 13                n138 (16.115,29.57) 13
+n136 (18.585,21.17) 13                  n171 (16.115,21.41) 13
+n170 (12.695,20.65) 13                  n141 (15.355,27.75) 11
+n196 (17.065,10.2175) 13                n121 (26.185,8.43) 13
+n195 (20.865,8.29) 13                   n185 (21.055,7.4175) 13
+n184 (20.105,7.2775) 13                 n179 (15.735,5.8775) 13
+u_tx_u_tx_ctrl_tx_data_reg[5] (25.045,14.57) 13
+n198 (26.185,12.7375) 13                n194 (17.635,10.0775) 13
+u_tx_u_tx_ctrl_N55 (7.185,8.9575) 13    n197 (12.885,11.09) 13
+n109 (9.465,9.9375) 13                  u_tx_u_tx_ctrl_N54 (27.135,9.9375) 13
+n193 (19.155,11.09) 13                  n116 (16.685,17.3575) 13
+n189 (22.575,16.27) 13                  n118 (19.725,17.3575) 13
+n188 (23.145,17.61) 13                  n120 (23.335,18.7575) 13
+u_tx_u_tx_ctrl_N44 (27.135,25.7575) 13
+u_tx_u_tx_ctrl_N45 (25.615,25.7575) 13
+u_tx_u_tx_ctrl_tx_data_reg[2] (25.995,18.297) 13
+u_tx_u_tx_ctrl_N46 (26.945,18.7575) 13
+n214 (22.575,14.5575) 13
+u_tx_u_tx_ctrl_tx_data_reg[4] (22.385,16.83) 13
+u_tx_u_tx_ctrl_N48 (27.135,22.3975) 13
+n200 (24.855,17.11) 13                  u_tx_u_tx_ctrl_N49 (24.855,18.7575) 13
+u_tx_u_tx_ctrl_N52 (22.765,15.2575) 13
+n209 (19.155,14.95) 13                  u_tx_u_tx_ctrl_N53 (27.135,12.49) 11
+u_tx_u_tx_ctrl_tx_data_reg[9] (24.475,8.43) 13
+n207 (22.385,11.91) 13                  n211 (16.495,16.83) 13
+n216 (9.275,11.23) 13                   u_tx_u_tx_ctrl_N41 (9.465,11.7575) 13
+n137 (13.0775,23.97) 11
+
+--------------------------------------------------------------------------------
+-----                TEXT OBJECTS FOR WITH TEXT OPERATIONS                 -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----               TEXT OBJECTS FOR EXPAND TEXT OPERATIONS                -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                                PORTS                                 -----
+--------------------------------------------------------------------------------
+
+tx_link_out[2] (3.385,0.035) 13         tx_link_out[2] (3.42,0.07) 13
+tx_link_out[1] (5.855,0.035) 13         tx_link_out[1] (5.89,0.07) 13
+tx_link_out[0] (8.135,0.035) 13         tx_link_out[0] (8.17,0.07) 13
+tx_data_i[8] (15.355,0.035) 13          tx_data_i[8] (15.39,0.07) 13
+tx_link_out[3] (1.105,0.035) 13         tx_link_out[3] (1.14,0.07) 13
+rx_data[3] (0.035,32.81) 15             rx_data[3] (0.07,32.845) 15
+rx_data[4] (0.035,30.53) 15             rx_data[4] (0.07,30.565) 15
+rx_data[5] (0.035,28.25) 15             rx_data[5] (0.07,28.285) 15
+rx_data[6] (0.035,25.97) 15             rx_data[6] (0.07,26.005) 15
+rx_data[7] (0.035,23.31) 15             rx_data[7] (0.07,23.345) 15
+rx_data[8] (0.035,21.03) 15             rx_data[8] (0.07,21.065) 15
+rx_data[9] (0.035,18.75) 15             rx_data[9] (0.07,18.785) 15
+rx_data[10] (0.035,16.47) 15            rx_data[10] (0.07,16.505) 15
+clk (0.035,14.19) 15                    clk (0.07,14.225) 15
+rst_n (0.035,11.91) 15                  rst_n (0.07,11.945) 15
+tx_busy (0.035,6.97) 15                 tx_busy (0.07,7.005) 15
+rx_valid (0.035,4.69) 15                rx_valid (0.07,4.725) 15
+rx_error (0.035,2.41) 15                rx_error (0.07,2.445) 15
+tx_start (0.035,9.25) 15                tx_start (0.07,9.285) 15
+rx_link_in[9] (19.915,35.165) 13        rx_link_in[9] (19.95,35.2) 13
+rx_data[2] (1.105,35.165) 13            rx_data[2] (1.14,35.2) 13
+rx_link_in[6] (27.135,35.165) 13        rx_link_in[6] (27.17,35.2) 13
+rx_data[1] (3.385,35.165) 13            rx_data[1] (3.42,35.2) 13
+rx_data[0] (5.855,35.165) 13            rx_data[0] (5.89,35.2) 13
+rx_link_in[4] (31.885,35.165) 13        rx_link_in[4] (31.92,35.2) 13
+rx_link_in[14] (8.135,35.165) 13        rx_link_in[14] (8.17,35.2) 13
+rx_link_in[5] (29.415,35.165) 13        rx_link_in[5] (29.45,35.2) 13
+rx_link_in[11] (15.355,35.165) 13       rx_link_in[11] (15.39,35.2) 13
+rx_link_in[10] (17.635,35.165) 13       rx_link_in[10] (17.67,35.2) 13
+rx_link_in[12] (12.885,35.165) 13       rx_link_in[12] (12.92,35.2) 13
+rx_link_in[7] (24.665,35.165) 13        rx_link_in[7] (24.7,35.2) 13
+rx_link_in[8] (22.385,35.165) 13        rx_link_in[8] (22.42,35.2) 13
+rx_link_in[13] (10.605,35.165) 13       rx_link_in[13] (10.64,35.2) 13
+rx_link_in[3] (34.165,35.165) 13        rx_link_in[3] (34.2,35.2) 13
+rx_link_in[2] (35.235,2.41) 15          rx_link_in[2] (35.27,2.445) 15
+tx_link_out[14] (35.235,9.25) 15        tx_link_out[14] (35.27,9.285) 15
+tx_link_out[13] (35.235,11.91) 15       tx_link_out[13] (35.27,11.945) 15
+tx_link_out[12] (35.235,14.19) 15       tx_link_out[12] (35.27,14.225) 15
+tx_link_out[11] (35.235,16.47) 15       tx_link_out[11] (35.27,16.505) 15
+tx_link_out[10] (35.235,18.75) 15       tx_link_out[10] (35.27,18.785) 15
+tx_link_out[9] (35.235,21.03) 15        tx_link_out[9] (35.27,21.065) 15
+tx_link_out[8] (35.235,23.31) 15        tx_link_out[8] (35.27,23.345) 15
+tx_link_out[7] (35.235,25.97) 15        tx_link_out[7] (35.27,26.005) 15
+tx_link_out[6] (35.235,28.25) 15        tx_link_out[6] (35.27,28.285) 15
+tx_link_out[5] (35.235,30.53) 15        tx_link_out[5] (35.27,30.565) 15
+tx_link_out[4] (35.235,32.81) 15        tx_link_out[4] (35.27,32.845) 15
+rx_link_in[0] (35.235,6.97) 15          rx_link_in[0] (35.27,7.005) 15
+rx_link_in[1] (35.235,4.69) 15          rx_link_in[1] (35.27,4.725) 15
+tx_data_i[9] (12.885,0.035) 13          tx_data_i[9] (12.92,0.07) 13
+tx_data_i[4] (24.665,0.035) 13          tx_data_i[4] (24.7,0.07) 13
+tx_data_i[10] (10.605,0.035) 13         tx_data_i[10] (10.64,0.07) 13
+tx_data_i[6] (19.915,0.035) 13          tx_data_i[6] (19.95,0.07) 13
+tx_data_i[0] (34.165,0.035) 13          tx_data_i[0] (34.2,0.07) 13
+tx_data_i[2] (29.415,0.035) 13          tx_data_i[2] (29.45,0.07) 13
+tx_data_i[1] (31.885,0.035) 13          tx_data_i[1] (31.92,0.07) 13
+tx_data_i[5] (22.385,0.035) 13          tx_data_i[5] (22.42,0.07) 13
+tx_data_i[7] (17.635,0.035) 13          tx_data_i[7] (17.67,0.07) 13
+tx_data_i[3] (27.135,0.035) 13          tx_data_i[3] (27.17,0.07) 13
+n187 (9.845,8.87) 13                    n125 (25.96,15.6565) 11
+n218 (10.035,8.49) 13
+u_rx_u_rx_controller_state (9.3875,29.57) 13
+u_tx_u_tx_ctrl_N47 (20.675,17.39) 13    u_tx_u_tx_ctrl_N51 (19.915,15.3625) 13
+n186 (21.245,8.9575) 13                 n180 (16.685,5.45) 13
+n205 (5.475,15.5375) 13                 n159 (13.265,20.27) 13
+n128 (22.575,8.99) 13                   n202 (24.665,16.47) 13
+n140 (14.025,29.99) 13                  n100 (10.035,29.39) 13
+n98 (12.125,26.77) 13                   n97 (12.315,29.9575) 13
+n135 (19.155,20.8575) 13                n134 (16.495,24.0775) 13
+n163 (15.925,19.51) 13                  n162 (15.545,19.5975) 13
+n130 (16.875,22.3975) 13                n132 (18.015,26.77) 13
+n127 (18.775,22.3975) 13                n126 (20.485,21.5575) 13
+n101 (23.335,26.77) 13                  n99 (21.435,29.39) 13
+n165 (13.645,19.35) 11                  n217 (11.745,16.9375) 13
+n105 (8.895,19.5975) 13                 n104 (9.465,21.1375) 13
+n103 (10.035,23.69) 13                  n124 (9.655,25.23) 13
+n102 (10.035,25.7575) 13                n148 (22.7075,25.4775) 13
+n133 (17.445,26.77) 13                  n192 (16.875,6.97) 13
+u_tx_u_tx_ctrl_tx_data_reg[1] (25.805,8.43) 13
+n208 (22.7075,15.57) 13                 n201 (25.615,17.11) 13
+u_tx_u_tx_ctrl_N50 (21.625,17.3575) 13
+u_tx_u_tx_ctrl_tx_data_reg[0] (25.805,13.43) 13
+n199 (22.765,16.47) 13                  n203 (25.805,24.83) 13
+n139 (14.595,30.55) 13                  n106 (8.4675,21.9775) 13
+n169 (16.495,21.03) 13                  n168 (16.685,21.17) 13
+n167 (15.545,21.03) 13                  n161 (17.065,23.55) 13
+n160 (18.015,20.27) 13                  n155 (22.385,21.1375) 13
+n158 (22.195,22.93) 17                  n143 (14.975,24.95) 13
+n142 (15.545,25.23) 13                  n173 (9.465,15.29) 13
+n206 (14.595,22.17) 13                  n144 (13.8875,21.1375) 13
+n131 (13.835,24.3575) 13                n175 (16.495,8.2575) 13
+n174 (17.825,9.69) 13
+u_tx_u_tx_ctrl_tx_data_reg[3] (22.4425,9.9375) 13
+n119 (22.955,10.3575) 13                n182 (22.765,5.5975) 13
+n176 (17.065,8.15) 13
+u_tx_u_tx_ctrl_tx_parity_reg[0] (15.735,8.43) 13
+n183 (25.995,5.35) 13                   n147 (19.345,25.1975) 13
+n129 (20.865,26.8775) 13                n152 (18.965,21.2775) 13
+n146 (21.435,25.0575) 13                n149 (22.005,24.9175) 13
+n164 (13.455,19.51) 13                  n123 (17.445,22.55) 13
+n212 (15.355,15.6775) 13
+u_tx_u_tx_ctrl_state[1] (14.785,16.97) 13
+u_tx_u_tx_ctrl_state[0] (11.365,15.33) 13
+u_tx_u_tx_ctrl_tx_parity_reg[1] (13.835,12.21) 13
+n110 (14.595,10.39) 13
+u_tx_u_tx_ctrl_tx_parity_reg[3] (14.785,5.63) 13
+n213 (10.415,8.43) 13                   u_tx_u_tx_ctrl_N40 (8.135,5.5975) 13
+n210 (8.515,10.77) 13                   u_tx_u_tx_ctrl_N42 (8.515,11.7575) 13
+n112 (18.965,11.4775) 13                n113 (24.855,8.9575) 13
+n114 (18.205,13.1575) 13                n191 (19.155,10.11) 13
+n115 (19.345,13.1575) 13                n190 (17.825,16.83) 13
+n117 (24.475,13.05) 13                  n122 (26.945,5.77) 13
+n181 (16.115,6.05) 13                   n111 (16.115,8.85) 13
+n215 (14.025,7.03) 13                   u_tx_u_tx_ctrl_N43 (5.665,7.1375) 13
+n108 (15.165,6.1575) 13                 n107 (5.665,18.3375) 13
+n178 (17.635,6.0175) 13                 n177 (20.105,6.1575) 13
+n166 (13.645,21.17) 13                  n156 (21.815,21.17) 11
+n157 (21.245,22.55) 13                  n154 (22.195,22.3975) 13
+n153 (21.7825,23.97) 13                 n150 (18.775,26.91) 13
+n151 (20.6175,23.69) 13                 n145 (21.815,22.9575) 13
+n172 (14.975,23.9375) 13                n138 (16.115,29.57) 13
+n136 (18.585,21.17) 13                  n171 (16.115,21.41) 13
+n170 (12.695,20.65) 13                  n141 (15.355,27.75) 11
+n196 (17.065,10.2175) 13                n121 (26.185,8.43) 13
+n195 (20.865,8.29) 13                   n185 (21.055,7.4175) 13
+n184 (20.105,7.2775) 13                 n179 (15.735,5.8775) 13
+u_tx_u_tx_ctrl_tx_data_reg[5] (25.045,14.57) 13
+n198 (26.185,12.7375) 13                n194 (17.635,10.0775) 13
+u_tx_u_tx_ctrl_N55 (7.185,8.9575) 13    n197 (12.885,11.09) 13
+n109 (9.465,9.9375) 13                  u_tx_u_tx_ctrl_N54 (27.135,9.9375) 13
+n193 (19.155,11.09) 13                  n116 (16.685,17.3575) 13
+n189 (22.575,16.27) 13                  n118 (19.725,17.3575) 13
+n188 (23.145,17.61) 13                  n120 (23.335,18.7575) 13
+u_tx_u_tx_ctrl_N44 (27.135,25.7575) 13
+u_tx_u_tx_ctrl_N45 (25.615,25.7575) 13
+u_tx_u_tx_ctrl_tx_data_reg[2] (25.995,18.297) 13
+u_tx_u_tx_ctrl_N46 (26.945,18.7575) 13
+n214 (22.575,14.5575) 13
+u_tx_u_tx_ctrl_tx_data_reg[4] (22.385,16.83) 13
+u_tx_u_tx_ctrl_N48 (27.135,22.3975) 13
+n200 (24.855,17.11) 13                  u_tx_u_tx_ctrl_N49 (24.855,18.7575) 13
+u_tx_u_tx_ctrl_N52 (22.765,15.2575) 13
+n209 (19.155,14.95) 13                  u_tx_u_tx_ctrl_N53 (27.135,12.49) 11
+u_tx_u_tx_ctrl_tx_data_reg[9] (24.475,8.43) 13
+n207 (22.385,11.91) 13                  n211 (16.495,16.83) 13
+n216 (9.275,11.23) 13                   u_tx_u_tx_ctrl_N41 (9.465,11.7575) 13
+n137 (13.0775,23.97) 11
+
+--------------------------------------------------------------------------------
+-----                   LAYER READ SUMMARY (GEOMETRIES)                    -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER     GEOMETRIES                  ORIGINAL LAYER           GEOMETRIES
+--------------------------------------------------------------------------------
+
+     1                  0                    pimplant                        0
+     2                  0                    active                          0
+     3                  0                    nimplant                        0
+     4                  0                    poly                            0
+     5                  0                    vth                             0
+     6                  0                    vtg                             0
+     7                  0                    thkox                           0
+     8                  0                    pwell                           0
+     9                  0                    nwell                           0
+     10                 0                    via1                          627
+     11              1720                    metal2                       2697
+     12               627                    metal1                       1720
+     13              2697                    via2                          557
+     14               557                    metal3                       1057
+     15              1057                    via3                           74
+     16                74                    metal4                        171
+     17               171                    via4                           35
+     18                35                    metal5                         57
+     19                57                    via5                            0
+     20                 0                    metal6                          0
+     21                 0                    via6                            0
+     22                 0                    metal7                          0
+     23                 0                    via7                            0
+     24                 0                    metal8                          0
+     25                 0                    via8                            0
+     26                 0                    metal9                          0
+     27                 0                    via9                            0
+     28                 0                    metal10                         0
+     29                 0                    contact                         0
+
+--------------------------------------------------------------------------------
+-----         LAYER READ SUMMARY (TEXT FOR CONNECTIVITY EXTRACTION)        -----
+--------------------------------------------------------------------------------
+LAYER    TEXTS                   LAYER    TEXTS                   LAYER    TEXTS
+--------------------------------------------------------------------------------
+
+13         203                   15          56                   11           6
+17           1
+
+--------------------------------------------------------------------------------
+-----          LAYER READ SUMMARY (TEXT FOR WITH TEXT OPERATIONS)          -----
+--------------------------------------------------------------------------------
+LAYER    TEXTS                   LAYER    TEXTS                   LAYER    TEXTS
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----         LAYER READ SUMMARY (TEXT FOR EXPAND TEXT OPERATIONS)         -----
+--------------------------------------------------------------------------------
+LAYER    TEXTS                   LAYER    TEXTS                   LAYER    TEXTS
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                      LAYER READ SUMMARY (PORTS)                      -----
+--------------------------------------------------------------------------------
+LAYER    PORTS                   LAYER    PORTS                   LAYER    PORTS
+--------------------------------------------------------------------------------
+
+13         203                   15          56                   11           6
+17           1
+
+--------------------------------------------------------------------------------
+-----                   LAYOUT DATA INPUT MODULE SUMMARY                   -----
+--------------------------------------------------------------------------------
+
+--- TOTAL GEOMETRIES READ FROM SIMPLE LAYERS = 6995
+--- TOTAL GEOMETRIES WRITTEN TO ORIGINAL LAYERS = 6995
+--- LVHEAP = 10/11/11
+--- DATABASE EXTENT = [ 0 , 0 ] -> [ 35.2702 , 35.2002 ]
+--- GEOMETRIC DEPTH = ALL
+--- TEXT DEPTH FOR CONNECTIVITY EXTRACTION = PRIMARY
+--- TOTAL TEXT OBJECTS FOR CONNECTIVITY EXTRACTION = 266
+--- TOTAL TEXT OBJECTS FOR WITH TEXT OPERATIONS = 0
+--- TOTAL TEXT OBJECTS FOR EXPAND TEXT OPERATIONS = 0
+--- TOTAL PORT OBJECTS = 266
+--- GEOMETRY FLAGGING = ACUTE (NO)  SKEW (NO)  ANGLED (NO)  OFFGRID (NO)
+                        NONSIMPLE POLYGON (NO)  NONSIMPLE PATH (NO)
+--- PRIMARY CELL = transceiver_top
+--- EXCLUDED CELLS =
+
+--- CALIBRE LAYOUT DATA INPUT MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                 CALIBRE::LVS/xRC - EXECUTIVE MODULE                  -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+via1 = OR via1
+--------------
+via1 (TYP=1 CFG=3 ECT=1254 OCT=627 SRT=1 CMP=F MPN=627)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 1 OF 62  ELAPSED TIME = 0
+
+Original Layer via1 DELETED -- LVHEAP = 10/11/11
+
+metal2 = OR metal2
+------------------
+metal2 (TYP=1 CFG=3 ECT=2817 OCT=2583 SRT=1 CMP=F MPN=549)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 2 OF 62  ELAPSED TIME = 0
+
+Original Layer metal2 DELETED -- LVHEAP = 10/11/11
+
+metal1 = OR metal1
+------------------
+metal1 (TYP=1 CFG=3 ECT=5256 OCT=4399 SRT=1 CMP=F MPN=709)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 3 OF 62  ELAPSED TIME = 0
+
+Original Layer metal1 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal2 metal1 BY via1 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+via2 = OR via2
+--------------
+via2 (TYP=1 CFG=3 ECT=1114 OCT=557 SRT=1 CMP=F MPN=557)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 4 OF 62  ELAPSED TIME = 0
+
+Original Layer via2 DELETED -- LVHEAP = 10/11/11
+
+metal3 = OR metal3
+------------------
+metal3 (TYP=1 CFG=3 ECT=1865 OCT=978 SRT=1 CMP=F MPN=298)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 5 OF 62  ELAPSED TIME = 0
+
+Original Layer metal3 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal3 metal2 BY via2 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+via3 = OR via3
+--------------
+via3 (TYP=1 CFG=3 ECT=148 OCT=74 SRT=1 CMP=F MPN=74)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 6 OF 62  ELAPSED TIME = 0
+
+Original Layer via3 DELETED -- LVHEAP = 10/11/11
+
+metal4 = OR metal4
+------------------
+metal4 (TYP=1 CFG=3 ECT=82 OCT=49 SRT=1 CMP=F MPN=36)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 7 OF 62  ELAPSED TIME = 0
+
+Original Layer metal4 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal4 metal3 BY via3 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+via4 = OR via4
+--------------
+via4 (TYP=1 CFG=3 ECT=70 OCT=35 SRT=1 CMP=F MPN=35)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 8 OF 62  ELAPSED TIME = 0
+
+Original Layer via4 DELETED -- LVHEAP = 10/11/11
+
+metal5 = OR metal5
+------------------
+metal5 (TYP=1 CFG=3 ECT=30 OCT=17 SRT=1 CMP=F MPN=14)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 9 OF 62  ELAPSED TIME = 0
+
+Original Layer metal5 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal5 metal4 BY via4 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+via5 = OR via5
+--------------
+via5 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 10 OF 62  ELAPSED TIME = 0
+
+Original Layer via5 DELETED -- LVHEAP = 10/11/11
+
+metal6 = OR metal6
+------------------
+metal6 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 11 OF 62  ELAPSED TIME = 0
+
+Original Layer metal6 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal6 metal5 BY via5 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+via6 = OR via6
+--------------
+via6 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 12 OF 62  ELAPSED TIME = 0
+
+Original Layer via6 DELETED -- LVHEAP = 10/11/11
+
+metal7 = OR metal7
+------------------
+metal7 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 13 OF 62  ELAPSED TIME = 0
+
+Original Layer metal7 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal7 metal6 BY via6 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+via7 = OR via7
+--------------
+via7 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 14 OF 62  ELAPSED TIME = 0
+
+Original Layer via7 DELETED -- LVHEAP = 10/11/11
+
+metal8 = OR metal8
+------------------
+metal8 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 15 OF 62  ELAPSED TIME = 0
+
+Original Layer metal8 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal8 metal7 BY via7 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+via8 = OR via8
+--------------
+via8 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 16 OF 62  ELAPSED TIME = 0
+
+Original Layer via8 DELETED -- LVHEAP = 10/11/11
+
+metal9 = OR metal9
+------------------
+metal9 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 17 OF 62  ELAPSED TIME = 0
+
+Original Layer metal9 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal9 metal8 BY via8 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+via9 = OR via9
+--------------
+via9 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 18 OF 62  ELAPSED TIME = 0
+
+Original Layer via9 DELETED -- LVHEAP = 10/11/11
+
+metal10 = OR metal10
+--------------------
+metal10 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 19 OF 62  ELAPSED TIME = 0
+
+Original Layer metal10 DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal10 metal9 BY via9 ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+contact = OR contact
+--------------------
+contact (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 20 OF 62  ELAPSED TIME = 0
+
+Original Layer contact DELETED -- LVHEAP = 10/11/11
+
+poly = OR poly
+--------------
+poly (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 21 OF 62  ELAPSED TIME = 0
+
+Original Layer poly DELETED -- LVHEAP = 10/11/11
+
+active = OR active
+------------------
+active (TYP=1 CFG=1 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 22 OF 62  ELAPSED TIME = 0
+
+Original Layer active DELETED -- LVHEAP = 10/11/11
+
+pimplant = OR pimplant
+----------------------
+pimplant (TYP=1 CFG=1 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 23 OF 62  ELAPSED TIME = 0
+
+Original Layer pimplant DELETED -- LVHEAP = 10/11/11
+
+pdif = active AND pimplant
+--------------------------
+pdif (TYP=1 CFG=0 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 24 OF 62  ELAPSED TIME = 0
+
+pgate1 = poly AND pdif
+----------------------
+pgate1 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 25 OF 62  ELAPSED TIME = 0
+
+psrcdrn = pdif NOT pgate1
+-------------------------
+psrcdrn (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 26 OF 62  ELAPSED TIME = 0
+
+Layer pdif DELETED -- LVHEAP = 10/11/11
+
+nimplant = OR nimplant
+----------------------
+nimplant (TYP=1 CFG=1 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 27 OF 62  ELAPSED TIME = 0
+
+Original Layer nimplant DELETED -- LVHEAP = 10/11/11
+
+ndif = active AND nimplant
+--------------------------
+ndif (TYP=1 CFG=0 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 28 OF 62  ELAPSED TIME = 0
+
+ngate1 = poly AND ndif
+----------------------
+ngate1 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 29 OF 62  ELAPSED TIME = 0
+
+nsrcdrn = ndif NOT ngate1
+-------------------------
+nsrcdrn (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 30 OF 62  ELAPSED TIME = 0
+
+Layer ndif DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal1 poly psrcdrn nsrcdrn BY contact ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+pwell = OR pwell
+----------------
+pwell (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 31 OF 62  ELAPSED TIME = 0
+
+Original Layer pwell DELETED -- LVHEAP = 10/11/11
+
+pcont = psrcdrn AND pwell
+-------------------------
+pcont (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 32 OF 62  ELAPSED TIME = 0
+
+CONNECT psrcdrn pwell BY pcont ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+bulk = EXTENT
+-------------
+bulk (TYP=1 CFG=0 ECT=2 OCT=1 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 33 OF 62  ELAPSED TIME = 0
+
+TMP<1> = bulk NOT pwell
+-----------------------
+TMP<1> (TYP=1 CFG=0 ECT=2 OCT=1 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 34 OF 62  ELAPSED TIME = 0
+
+Layer bulk DELETED -- LVHEAP = 10/11/11
+
+nwell = OR nwell
+----------------
+nwell (TYP=1 CFG=0 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 35 OF 62  ELAPSED TIME = 0
+
+Original Layer nwell DELETED -- LVHEAP = 10/11/11
+
+nsub = TMP<1> AND nwell
+-----------------------
+nsub (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 36 OF 62  ELAPSED TIME = 0
+
+Layer TMP<1> DELETED -- LVHEAP = 10/11/11
+
+Layer nwell DELETED -- LVHEAP = 10/11/11
+
+ncont = nsrcdrn AND nsub
+------------------------
+ncont (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 37 OF 62  ELAPSED TIME = 0
+
+CONNECT nsrcdrn nsub BY ncont ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+ntapcont = active NOT INTERACT pimplant
+---------------------------------------
+ntapcont (TYP=1 CFG=0 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 38 OF 62  ELAPSED TIME = 0
+
+Layer pimplant DELETED -- LVHEAP = 10/11/11
+
+ncont1 = ntapcont AND nsub
+--------------------------
+ncont1 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 39 OF 62  ELAPSED TIME = 0
+
+Layer ntapcont DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal1 ncont1 BY contact ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+ptapcont = active NOT INTERACT nimplant
+---------------------------------------
+ptapcont (TYP=1 CFG=0 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 40 OF 62  ELAPSED TIME = 0
+
+Layer active DELETED -- LVHEAP = 10/11/11
+
+Layer nimplant DELETED -- LVHEAP = 10/11/11
+
+pcont1 = ptapcont AND pwell
+---------------------------
+pcont1 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 41 OF 62  ELAPSED TIME = 0
+
+Layer ptapcont DELETED -- LVHEAP = 10/11/11
+
+CONNECT metal1 pcont1 BY contact ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+CONNECT ncont1 nsub ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+CONNECT pcont1 pwell ...
+CONNECT completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+206 NET LOCATIONS computed from layer metal2.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+107 NET LOCATIONS computed from layer metal1.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[2]  rx_data[2]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[1]  rx_data[1]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  clk  clk  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[0]  rx_data[0]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rst_n  rst_n  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[10]  rx_data[10]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[9]  rx_data[9]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[14]  rx_link_in[14]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_error  rx_error  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[13]  rx_link_in[13]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_valid  rx_valid  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[3]  tx_link_out[3]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_busy  tx_busy  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[2]  tx_link_out[2]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[6]  rx_data[6]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[3]  rx_data[3]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[5]  rx_data[5]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_start  tx_start  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[10]  rx_link_in[10]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[7]  rx_link_in[7]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[8]  rx_data[8]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[7]  rx_data[7]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[10]  tx_data_i[10]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[1]  tx_link_out[1]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[12]  rx_link_in[12]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[11]  rx_link_in[11]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[0]  tx_link_out[0]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[4]  rx_link_in[4]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[9]  rx_link_in[9]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[5]  rx_link_in[5]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[8]  rx_link_in[8]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[6]  rx_link_in[6]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[8]  tx_data_i[8]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[6]  tx_data_i[6]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[3]  tx_data_i[3]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[5]  tx_data_i[5]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[4]  tx_data_i[4]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[7]  tx_data_i[7]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[2]  rx_link_in[2]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[0]  rx_link_in[0]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_data[4]  rx_data[4]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[3]  rx_link_in[3]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[2]  tx_data_i[2]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[9]  tx_data_i[9]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  rx_link_in[1]  rx_link_in[1]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[0]  tx_data_i[0]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_data_i[1]  tx_data_i[1]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[7]  tx_link_out[7]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[9]  tx_link_out[9]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[14]  tx_link_out[14]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[11]  tx_link_out[11]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[13]  tx_link_out[13]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[12]  tx_link_out[12]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[10]  tx_link_out[10]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[8]  tx_link_out[8]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[6]  tx_link_out[6]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[5]  tx_link_out[5]  
+
+WARNING:  Direct connection between different ports:
+          Port names:  tx_link_out[4]  tx_link_out[4]  
+
+
+
+
+
+NODE NUMBERS placed on layer via1.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal2.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal1.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer via2.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal3.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer via3.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal4.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer via4.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal5.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer via5.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal6.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer via6.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal7.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer via7.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal8.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer via8.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal9.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer via9.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer metal10.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer contact.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer poly.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer psrcdrn.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer nsrcdrn.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer pcont.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer pwell.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer ncont.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer nsub.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer ncont1.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+NODE NUMBERS placed on layer pcont1.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 11/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+vth = OR vth
+------------
+vth (TYP=1 CFG=1 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 42 OF 62  ELAPSED TIME = 0
+
+Original Layer vth DELETED -- LVHEAP = 10/11/11
+
+pgate_dev1 = pgate1 NOT INTERACT vth
+------------------------------------
+pgate_dev1 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 43 OF 62  ELAPSED TIME = 0
+
+vtg = OR vtg
+------------
+vtg (TYP=1 CFG=1 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 44 OF 62  ELAPSED TIME = 0
+
+Original Layer vtg DELETED -- LVHEAP = 10/11/11
+
+pgate_dev2 = pgate_dev1 NOT INTERACT vtg
+----------------------------------------
+pgate_dev2 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 45 OF 62  ELAPSED TIME = 0
+
+thkox = OR thkox
+----------------
+thkox (TYP=1 CFG=1 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 46 OF 62  ELAPSED TIME = 0
+
+Original Layer thkox DELETED -- LVHEAP = 10/11/11
+
+thkoxpgate = pgate_dev2 INTERACT thkox
+pgate = pgate_dev2 NOT INTERACT thkox
+--------------------------------------
+thkoxpgate (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+pgate (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 48 OF 62  ELAPSED TIME = 0
+
+Layer pgate_dev2 DELETED -- LVHEAP = 10/11/11
+
+EXTRACTING device instances for device layer pgate ...
+Device EXTRACTION for device layer pgate completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+ngate_dev1 = ngate1 NOT INTERACT vth
+------------------------------------
+ngate_dev1 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 49 OF 62  ELAPSED TIME = 0
+
+ngate_dev2 = ngate_dev1 NOT INTERACT vtg
+----------------------------------------
+ngate_dev2 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 50 OF 62  ELAPSED TIME = 0
+
+thkoxngate = ngate_dev2 INTERACT thkox
+ngate = ngate_dev2 NOT INTERACT thkox
+--------------------------------------
+thkoxngate (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+ngate (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 52 OF 62  ELAPSED TIME = 0
+
+Layer ngate_dev2 DELETED -- LVHEAP = 10/11/11
+
+EXTRACTING device instances for device layer ngate ...
+Device EXTRACTION for device layer ngate completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+hvtpgate_dev1 = pgate1 NOT INTERACT vtg
+---------------------------------------
+hvtpgate_dev1 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 53 OF 62  ELAPSED TIME = 0
+
+Layer pgate1 DELETED -- LVHEAP = 10/11/11
+
+hvtpgate_dev2 = hvtpgate_dev1 NOT INTERACT thkox
+------------------------------------------------
+hvtpgate_dev2 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 54 OF 62  ELAPSED TIME = 0
+
+Layer hvtpgate_dev1 DELETED -- LVHEAP = 10/11/11
+
+hvtpgate = hvtpgate_dev2 INTERACT vth
+-------------------------------------
+hvtpgate (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 55 OF 62  ELAPSED TIME = 0
+
+Layer hvtpgate_dev2 DELETED -- LVHEAP = 10/11/11
+
+EXTRACTING device instances for device layer hvtpgate ...
+Device EXTRACTION for device layer hvtpgate completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+hvtngate_dev1 = ngate1 NOT INTERACT vtg
+---------------------------------------
+hvtngate_dev1 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 56 OF 62  ELAPSED TIME = 0
+
+Layer ngate1 DELETED -- LVHEAP = 10/11/11
+
+hvtngate_dev2 = hvtngate_dev1 NOT INTERACT thkox
+------------------------------------------------
+hvtngate_dev2 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 57 OF 62  ELAPSED TIME = 0
+
+Layer hvtngate_dev1 DELETED -- LVHEAP = 10/11/11
+
+hvtngate = hvtngate_dev2 INTERACT vth
+-------------------------------------
+hvtngate (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 58 OF 62  ELAPSED TIME = 0
+
+Layer hvtngate_dev2 DELETED -- LVHEAP = 10/11/11
+
+Layer vth DELETED -- LVHEAP = 10/11/11
+
+EXTRACTING device instances for device layer hvtngate ...
+Device EXTRACTION for device layer hvtngate completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+vtgpgate_dev2 = pgate_dev1 NOT INTERACT thkox
+---------------------------------------------
+vtgpgate_dev2 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 59 OF 62  ELAPSED TIME = 0
+
+Layer pgate_dev1 DELETED -- LVHEAP = 10/11/11
+
+vtgpgate = vtgpgate_dev2 INTERACT vtg
+-------------------------------------
+vtgpgate (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 60 OF 62  ELAPSED TIME = 0
+
+Layer vtgpgate_dev2 DELETED -- LVHEAP = 10/11/11
+
+EXTRACTING device instances for device layer vtgpgate ...
+Device EXTRACTION for device layer vtgpgate completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+vtgngate_dev2 = ngate_dev1 NOT INTERACT thkox
+---------------------------------------------
+vtgngate_dev2 (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 61 OF 62  ELAPSED TIME = 0
+
+Layer ngate_dev1 DELETED -- LVHEAP = 10/11/11
+
+Layer thkox DELETED -- LVHEAP = 10/11/11
+
+vtgngate = vtgngate_dev2 INTERACT vtg
+-------------------------------------
+vtgngate (TYP=1 CFG=3 ECT=0 OCT=0 SRT=1 CMP=F MPN=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  OPS COMPLETE = 62 OF 62  ELAPSED TIME = 0
+
+Layer vtgngate_dev2 DELETED -- LVHEAP = 10/11/11
+
+Layer vtg DELETED -- LVHEAP = 10/11/11
+
+EXTRACTING device instances for device layer vtgngate ...
+Device EXTRACTION for device layer vtgngate completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+EXTRACTING device instances for device layer thkoxpgate ...
+Device EXTRACTION for device layer thkoxpgate completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+EXTRACTING device instances for device layer thkoxngate ...
+Device EXTRACTION for device layer thkoxngate completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+DATABASE geometry creation started ... 
+
+DATABASE geometry creation completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+PHDB database write completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 10/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+Layer via1 DELETED -- LVHEAP = 10/11/11
+
+Layer via2 DELETED -- LVHEAP = 10/11/11
+
+Layer metal2 DELETED -- LVHEAP = 10/11/11
+
+Layer via3 DELETED -- LVHEAP = 10/11/11
+
+Layer metal3 DELETED -- LVHEAP = 10/11/11
+
+Layer via4 DELETED -- LVHEAP = 10/11/11
+
+Layer metal4 DELETED -- LVHEAP = 10/11/11
+
+Layer via5 DELETED -- LVHEAP = 10/11/11
+
+Layer metal5 DELETED -- LVHEAP = 10/11/11
+
+Layer via6 DELETED -- LVHEAP = 10/11/11
+
+Layer metal6 DELETED -- LVHEAP = 10/11/11
+
+Layer via7 DELETED -- LVHEAP = 10/11/11
+
+Layer metal7 DELETED -- LVHEAP = 10/11/11
+
+Layer via8 DELETED -- LVHEAP = 10/11/11
+
+Layer metal8 DELETED -- LVHEAP = 10/11/11
+
+Layer via9 DELETED -- LVHEAP = 10/11/11
+
+Layer metal10 DELETED -- LVHEAP = 10/11/11
+
+Layer metal9 DELETED -- LVHEAP = 10/11/11
+
+Layer pcont DELETED -- LVHEAP = 10/11/11
+
+Layer ncont DELETED -- LVHEAP = 10/11/11
+
+Layer contact DELETED -- LVHEAP = 10/11/11
+
+Layer metal1 DELETED -- LVHEAP = 9/11/11
+
+Layer ncont1 DELETED -- LVHEAP = 9/11/11
+
+Layer pcont1 DELETED -- LVHEAP = 9/11/11
+
+Layer pgate DELETED -- LVHEAP = 9/11/11
+
+Layer ngate DELETED -- LVHEAP = 9/11/11
+
+Layer hvtpgate DELETED -- LVHEAP = 9/11/11
+
+Layer hvtngate DELETED -- LVHEAP = 9/11/11
+
+Layer vtgpgate DELETED -- LVHEAP = 9/11/11
+
+Layer vtgngate DELETED -- LVHEAP = 9/11/11
+
+Layer thkoxpgate DELETED -- LVHEAP = 9/11/11
+
+Layer psrcdrn DELETED -- LVHEAP = 9/11/11
+
+Layer nsub DELETED -- LVHEAP = 9/11/11
+
+Layer thkoxngate DELETED -- LVHEAP = 9/11/11
+
+Layer poly DELETED -- LVHEAP = 9/11/11
+
+Layer nsrcdrn DELETED -- LVHEAP = 9/11/11
+
+Layer pwell DELETED -- LVHEAP = 9/11/11
+
+LVS started ... 
+
+//  Applying licensing policy...
+
+//  Licensed Products
+//  -----------------
+//  Base products running on 1 core:
+//  - LVS (Flat)
+
+READING layout ...
+Layout READ.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/11/11  MALLOC = 22/22/22
+
+READING source ...
+Source READ.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 7/11/11  MALLOC = 22/22/22
+
+Resolving DEEP SHORTS ...
+DEEP SHORTS resolved.  CPU TIME = 0  REAL TIME = 0
+
+TRANSFORMING cells to comparison ready form ...
+
+Reduce Series and Parallel Mosfets.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/11/11
+
+Reduce Semi-Series Mosfets.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/11/11
+
+Reduce Split Gates.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/11/11
+
+Reduce Series Mosfets.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/11/11
+
+Reduce Semi-Series Mosfets.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/11/11
+
+Recognize Gates.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 7/11/11
+
+Assign Initial Net Ids.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 7/11/11
+
+Assign Initial Net Ids.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 7/11/11
+
+Cells TRANSFORMED.  CPU TIME = 0  REAL TIME = 0
+
+COMPARING layout and source flat ...
+
+COMPARISON completed.  CPU TIME = 0  REAL TIME = 0
+
+Writing REPORT ...
+REPORT written.  CPU TIME = 0  REAL TIME = 0
+
+Cumulative READING INPUTS Time:                          CPU =       0,     REAL =       0
+Cumulative IDENTIFYING CORRESPONDING CELLS Time:         CPU =       0,     REAL =       0
+    Cumulative CHECKING PORTS Time:                      CPU =       0,     REAL =       0
+Cumulative REALLOCATING PINS Time:                       CPU =       0,     REAL =       0
+Cumulative WRITING XDB HIERARCHY Time:                   CPU =       0,     REAL =       0
+Cumulative ADDING GLOBALS Time:                          CPU =       0,     REAL =       0
+Cumulative RESOLVING DEEP SHORTS Time:                   CPU =       0,     REAL =       0
+Cumulative RESOLVING HIGH SHORTS Time:                   CPU =       0,     REAL =       0
+Cumulative DELETING TRIVIAL PINS Time:                   CPU =       0,     REAL =       0
+Cumulative EXPANDING UNBALANCED CELLS Time:              CPU =       0,     REAL =       0
+Cumulative TRANSFORMS AND FLATTENING Time:               CPU =       0,     REAL =       0
+    Cumulative FLATTENING Time:                          CPU =       0,     REAL =       0
+    Cumulative TRANSFORMS Time:                          CPU =       0,     REAL =       0
+        Cumulative INJECTION Time:                       CPU =       0,     REAL =       0
+            Cumulative COMPACTION Time:                  CPU =       0,     REAL =       0
+        Cumulative REDUCTION Time:                       CPU =       0,     REAL =       0
+        Cumulative GATES Time:                           CPU =       0,     REAL =       0
+        Cumulative UNUSED Time:                          CPU =       0,     REAL =       0
+Cumulative COMPARISON Time:                              CPU =       0,     REAL =       0
+    Cumulative MERGE PRIMITIVE TEMPLATES Time:           CPU =       0,     REAL =       0
+    Cumulative MERGE SUBGRAPH TEMPLATES Time:            CPU =       0,     REAL =       0
+    Cumulative NBD AND AMBIGUITY Time:                   CPU =       0,     REAL =       0
+        Cumulative NBD Time:                             CPU =       0,     REAL =       0
+            Cumulative INITIAL NBD IDS Time:             CPU =       0,     REAL =       0
+            Cumulative NEW NBD CONVERT Time:             CPU =       0,     REAL =       0
+            Cumulative NEW NBD BACK CONVERT Time:        CPU =       0,     REAL =       0
+            Cumulative NEW NBD ALG RUN Time:             CPU =       0,     REAL =       0
+            Cumulative NEW NBD IDS Time:                 CPU =       0,     REAL =       0
+            Cumulative MATCH NBD NODES Time:             CPU =       0,     REAL =       0
+        Cumulative TPL Time:                             CPU =       0,     REAL =       0
+        Cumulative BIN Time:                             CPU =       0,     REAL =       0
+        Cumulative PRP Time:                             CPU =       0,     REAL =       0
+        Cumulative AMBIGUITY Time:                       CPU =       0,     REAL =       0
+            Cumulative AMBIGUITY BY PROPERTIES Time:     CPU =       0,     REAL =       0
+            Cumulative AMBIGUITY BY SUBTYPES Time:       CPU =       0,     REAL =       0
+            Cumulative AMBIGUITY HIERARCHICAL Time:      CPU =       0,     REAL =       0
+            Cumulative AMBIGUITY ARBITRARY Time:         CPU =       0,     REAL =       0
+    Cumulative REWIRE Time:                              CPU =       0,     REAL =       0
+    Cumulative REPAIR Time:                              CPU =       0,     REAL =       0
+Cumulative REPORT Time:                                  CPU =       0,     REAL =       0
+
+
+LVS completed. NOT COMPARED. See report file: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/lvs.rep
+
+LVS completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+LVS results export started ... 
+
+LVS results export completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 6/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+DATABASE creation started ... 
+
+DATABASE creation completed.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 2/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+--- LVS REPORT FILE = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/lvs.rep
+--- CALIBRE::LVS/xRC EXECUTIVE MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 2/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+
+--- CALIBRE::LVS/xRC COMPLETED - Tue Dec 25 19:29:24 2018
+--- TOTAL CPU TIME = 0  REAL TIME = 0  LVHEAP = 2/11/11  MALLOC = 22/22/22  ELAPSED TIME = 0
+--- RESULTS DATABASE FILE = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/maskdb
+--- XDB CROSS REFERENCE DATABASE = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/svdb/transceiver_top.xdb
+--- PERSISTENT HIERARCHICAL DATABASE(PHDB) = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/svdb/transceiver_top.phdb
+--- QUERY DATABASE = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/lvs/svdb  TOP CELL = transceiver_top
+

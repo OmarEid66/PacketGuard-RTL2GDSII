@@ -1,0 +1,207 @@
+
+
+==================================================================================
+=== CALIBRE::DRC-H SUMMARY REPORT
+===
+Execution Date/Time:       Wed Dec 26 14:14:46 2018
+Calibre Version:           v2011.2_34.26    Wed Jul 6 05:20:56 PDT 2011
+Rule File Pathname:        calibreDRC_hold.rul
+Rule File Title:           
+Layout System:             GDS
+Layout Path(s):            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/submission_hold/transceiver_top_pg_hold_striptap.gds
+                           /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/gds/NangateOpenCellLibrary.gds
+Layout Primary Cell:       transceiver_top_pg_hold
+Current Directory:         /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc
+User Name:                 ahesham
+Maximum Results/RuleCheck: 1000
+Maximum Result Vertices:   4096
+DRC Results Database:      /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_hold.results (ASCII)
+Layout Depth:              ALL
+Text Depth:                PRIMARY
+Summary Report File:       /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final/drc_hold_summary.rpt (REPLACE)
+Geometry Flagging:         ACUTE = NO  SKEW = NO  ANGLED = NO  OFFGRID = NO
+                           NONSIMPLE POLYGON = NO  NONSIMPLE PATH = NO
+Excluded Cells:           
+CheckText Mapping:         COMMENT TEXT + RULE FILE INFORMATION
+Layers:                    MEMORY-BASED
+Keep Empty Checks:         YES
+----------------------------------------------------------------------------------
+--- RUNTIME WARNINGS
+---
+----------------------------------------------------------------------------------
+--- ORIGINAL LAYER STATISTICS
+---
+LAYER active ..... TOTAL Original Geometry Count = 82   (783)
+LAYER poly ....... TOTAL Original Geometry Count = 136  (1124)
+LAYER pwell ...... TOTAL Original Geometry Count = 34   (492)
+LAYER nwell ...... TOTAL Original Geometry Count = 34   (492)
+LAYER pimplant ... TOTAL Original Geometry Count = 33   (438)
+LAYER nimplant ... TOTAL Original Geometry Count = 33   (438)
+LAYER metal1 ..... TOTAL Original Geometry Count = 553  (4599)
+LAYER metal2 ..... TOTAL Original Geometry Count = 1776 (3152)
+LAYER metal3 ..... TOTAL Original Geometry Count = 519  (1303)
+LAYER metal4 ..... TOTAL Original Geometry Count = 85   (279)
+LAYER metal5 ..... TOTAL Original Geometry Count = 26   (132)
+LAYER metal6 ..... TOTAL Original Geometry Count = 2    (76)
+LAYER metal7 ..... TOTAL Original Geometry Count = 6    (88)
+LAYER metal8 ..... TOTAL Original Geometry Count = 7    (52)
+LAYER metal9 ..... TOTAL Original Geometry Count = 0    (0)
+LAYER metal10 .... TOTAL Original Geometry Count = 0    (0)
+LAYER contact .... TOTAL Original Geometry Count = 606  (4943)
+LAYER via1 ....... TOTAL Original Geometry Count = 4    (795)
+LAYER via2 ....... TOTAL Original Geometry Count = 4    (737)
+LAYER via3 ....... TOTAL Original Geometry Count = 4    (203)
+LAYER via4 ....... TOTAL Original Geometry Count = 3    (109)
+LAYER via5 ....... TOTAL Original Geometry Count = 2    (76)
+LAYER via6 ....... TOTAL Original Geometry Count = 1    (38)
+LAYER via7 ....... TOTAL Original Geometry Count = 1    (46)
+LAYER via8 ....... TOTAL Original Geometry Count = 0    (0)
+LAYER via9 ....... TOTAL Original Geometry Count = 0    (0)
+----------------------------------------------------------------------------------
+--- RULECHECK RESULTS STATISTICS
+---
+RULECHECK Well.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Well.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Well.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Poly.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Poly.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Poly.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Poly.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Poly.5 ...... TOTAL Result Count = 0 (0)
+RULECHECK Poly.6 ...... TOTAL Result Count = 0 (0)
+RULECHECK Active.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Active.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Active.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Active.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Implant.1 ... TOTAL Result Count = 0 (0)
+RULECHECK Implant.2 ... TOTAL Result Count = 0 (0)
+RULECHECK Implant.3 ... TOTAL Result Count = 0 (0)
+RULECHECK Implant.4 ... TOTAL Result Count = 0 (0)
+RULECHECK Contact.1 ... TOTAL Result Count = 0 (0)
+RULECHECK Contact.2 ... TOTAL Result Count = 0 (0)
+RULECHECK Contact.3 ... TOTAL Result Count = 0 (0)
+RULECHECK Contact.4 ... TOTAL Result Count = 0 (0)
+RULECHECK Contact.5 ... TOTAL Result Count = 0 (0)
+RULECHECK Contact.6 ... TOTAL Result Count = 0 (0)
+RULECHECK Contact.7 ... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via1.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via1.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via1.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via1.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via2.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via2.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via2.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via2.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via3.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via3.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via3.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via3.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal4.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal4.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal4.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal4.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via4.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via4.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via4.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via4.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal5.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal5.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal5.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal5.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via5.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via5.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via5.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via5.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal6.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal6.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal6.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal6.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via6.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via6.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via6.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via6.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal7.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal7.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal7.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal7.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via7.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via7.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via7.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via7.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal8.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal8.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal8.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal8.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via8.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via8.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via8.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via8.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal9.1 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal9.2 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal9.3 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal9.4 .... TOTAL Result Count = 0 (0)
+RULECHECK Via9.1 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via9.2 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via9.3 ...... TOTAL Result Count = 0 (0)
+RULECHECK Via9.4 ...... TOTAL Result Count = 0 (0)
+RULECHECK Metal10.1 ... TOTAL Result Count = 0 (0)
+RULECHECK Metal10.2 ... TOTAL Result Count = 0 (0)
+RULECHECK Metal10.3 ... TOTAL Result Count = 0 (0)
+RULECHECK Metal10.4 ... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.7 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.8 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal1.9 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.7 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.8 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal2.9 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.7 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.8 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal3.9 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal4.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal4.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal4.7 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal4.8 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal5.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal5.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal5.7 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal5.8 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal6.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal6.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal6.7 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal6.8 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal7.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal7.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal7.7 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal8.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal8.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal8.7 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal9.5 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal9.6 .... TOTAL Result Count = 0 (0)
+RULECHECK Metal10.5 ... TOTAL Result Count = 0 (0)
+RULECHECK Metal10.6 ... TOTAL Result Count = 0 (0)
+----------------------------------------------------------------------------------
+--- SUMMARY
+---
+TOTAL CPU Time:                  0
+TOTAL REAL Time:                 0
+TOTAL Original Layer Geometries: 3951 (20395)
+TOTAL DRC RuleChecks Executed:   137
+TOTAL DRC Results Generated:     0 (0)

@@ -1,0 +1,3 @@
+cd /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/fm
+sed -i '/^exit$/d' run_fm.tcl
+fm_shell -gui -f run_fm.tcl |& tee fm.log

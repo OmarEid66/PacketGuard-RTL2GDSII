@@ -1,0 +1,21 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : transceiver_top
+Version: G-2012.06-SP2
+Date   : Wed Dec 26 13:57:45 2018
+****************************************
+
+
+
+
+   max_fanout
+
+                             Required        Actual
+   Pin                        Fanout         Fanout          Slack
+   -----------------------------------------------------------------
+   clk                         16.00          47.00         -31.00  (VIOLATED)
+
+
+1

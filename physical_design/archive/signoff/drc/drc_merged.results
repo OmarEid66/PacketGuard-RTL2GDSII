@@ -1,0 +1,1218 @@
+transceiver_top_pg 10000
+Well.1
+0 0 2 Dec 26 00:23:13 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Nwell and Pwell must not overlap
+Well.2
+0 0 2 Dec 26 00:23:13 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Min spacing of pwell to nwell = 0.225
+Well.4
+0 0 2 Dec 26 00:23:13 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Min width of well = 0.2
+Poly.1
+0 0 2 Dec 26 00:23:13 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Min width of poly = 0.05
+Poly.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Min spacing of gate poly = 0.14
+Poly.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Min extension of poly past active = 0.05
+Poly.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum active enclosure of gate = 0.07
+Poly.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of poly to active = 0.05
+Poly.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of field poly = 0.075
+Active.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of active = 0.09
+Active.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of active areas =  0.08
+Active.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum well enclosure of active = 0.055
+Active.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Active must be inside well
+Implant.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of implant to gate = 0.07
+Implant.2
+216 216 2 Dec 26 00:23:14 2018                 
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of implant to contact = 0.025
+e 1 2
+99650 51700 99650 52650
+99850 51850 99850 52500
+e 2 2
+99650 53100 99650 54050
+99850 53250 99850 53900
+e 3 2
+99650 59950 99650 60900
+99850 60100 99850 60750
+e 4 2
+99650 61350 99650 62300
+99850 61500 99850 62150
+e 5 2
+99650 65700 99650 66650
+99850 65850 99850 66500
+e 6 2
+99650 67100 99650 68050
+99850 67250 99850 67900
+e 7 2
+99650 73950 99650 74900
+99850 74100 99850 74750
+e 8 2
+99650 75350 99650 76300
+99850 75500 99850 76150
+e 9 2
+99650 79700 99650 80650
+99850 79850 99850 80500
+e 10 2
+99650 81100 99650 82050
+99850 81250 99850 81900
+e 11 2
+99650 87950 99650 88900
+99850 88100 99850 88750
+e 12 2
+99650 89350 99650 90300
+99850 89500 99850 90150
+e 13 2
+99650 93700 99650 94650
+99850 93850 99850 94500
+e 14 2
+99650 95100 99650 96050
+99850 95250 99850 95900
+e 15 2
+99650 101950 99650 102900
+99850 102100 99850 102750
+e 16 2
+99650 103350 99650 104300
+99850 103500 99850 104150
+e 17 2
+99650 107700 99650 108650
+99850 107850 99850 108500
+e 18 2
+99650 109100 99650 110050
+99850 109250 99850 109900
+e 19 2
+99650 115950 99650 116900
+99850 116100 99850 116750
+e 20 2
+99650 117350 99650 118300
+99850 117500 99850 118150
+e 21 2
+99650 121700 99650 122650
+99850 121850 99850 122500
+e 22 2
+99650 123100 99650 124050
+99850 123250 99850 123900
+e 23 2
+99650 129950 99650 130900
+99850 130100 99850 130750
+e 24 2
+99650 131350 99650 132300
+99850 131500 99850 132150
+e 25 2
+99650 135700 99650 136650
+99850 135850 99850 136500
+e 26 2
+99650 137100 99650 138050
+99850 137250 99850 137900
+e 27 2
+99650 143950 99650 144900
+99850 144100 99850 144750
+e 28 2
+99650 145350 99650 146300
+99850 145500 99850 146150
+e 29 2
+99650 149700 99650 150650
+99850 149850 99850 150500
+e 30 2
+99650 151100 99650 152050
+99850 151250 99850 151900
+e 31 2
+99650 157950 99650 158900
+99850 158100 99850 158750
+e 32 2
+99650 159350 99650 160300
+99850 159500 99850 160150
+e 33 2
+99650 163700 99650 164650
+99850 163850 99850 164500
+e 34 2
+99650 165100 99650 166050
+99850 165250 99850 165900
+e 35 2
+99650 171950 99650 172900
+99850 172100 99850 172750
+e 36 2
+99650 173350 99650 174300
+99850 173500 99850 174150
+e 37 2
+99650 177700 99650 178650
+99850 177850 99850 178500
+e 38 2
+99650 179100 99650 180050
+99850 179250 99850 179900
+e 39 2
+99650 185950 99650 186900
+99850 186100 99850 186750
+e 40 2
+99650 187350 99650 188300
+99850 187500 99850 188150
+e 41 2
+99650 191700 99650 192650
+99850 191850 99850 192500
+e 42 2
+99650 193100 99650 194050
+99850 193250 99850 193900
+e 43 2
+99650 199950 99650 200900
+99850 200100 99850 200750
+e 44 2
+99650 201350 99650 202300
+99850 201500 99850 202150
+e 45 2
+99650 205700 99650 206650
+99850 205850 99850 206500
+e 46 2
+99650 207100 99650 208050
+99850 207250 99850 207900
+e 47 2
+99650 213950 99650 214900
+99850 214100 99850 214750
+e 48 2
+99650 215350 99650 216300
+99850 215500 99850 216150
+e 49 2
+99650 219700 99650 220650
+99850 219850 99850 220500
+e 50 2
+99650 221100 99650 222050
+99850 221250 99850 221900
+e 51 2
+99650 227950 99650 228900
+99850 228100 99850 228750
+e 52 2
+99650 229350 99650 230300
+99850 229500 99850 230150
+e 53 2
+99650 233700 99650 234650
+99850 233850 99850 234500
+e 54 2
+99650 235100 99650 236050
+99850 235250 99850 235900
+e 55 2
+99650 241950 99650 242900
+99850 242100 99850 242750
+e 56 2
+99650 243350 99650 244300
+99850 243500 99850 244150
+e 57 2
+99650 247700 99650 248650
+99850 247850 99850 248500
+e 58 2
+99650 249100 99650 250050
+99850 249250 99850 249900
+e 59 2
+99650 255950 99650 256900
+99850 256100 99850 256750
+e 60 2
+99650 257350 99650 258300
+99850 257500 99850 258150
+e 61 2
+99650 261700 99650 262650
+99850 261850 99850 262500
+e 62 2
+99650 263100 99650 264050
+99850 263250 99850 263900
+e 63 2
+99650 269950 99650 270900
+99850 270100 99850 270750
+e 64 2
+99650 271350 99650 272300
+99850 271500 99850 272150
+e 65 2
+99650 275700 99650 276650
+99850 275850 99850 276500
+e 66 2
+99650 277100 99650 278050
+99850 277250 99850 277900
+e 67 2
+99650 283950 99650 284900
+99850 284100 99850 284750
+e 68 2
+99650 285350 99650 286300
+99850 285500 99850 286150
+e 69 2
+99650 289700 99650 290650
+99850 289850 99850 290500
+e 70 2
+99650 291100 99650 292050
+99850 291250 99850 291900
+e 71 2
+99650 297950 99650 298900
+99850 298100 99850 298750
+e 72 2
+99650 299350 99650 300300
+99850 299500 99850 300150
+e 73 2
+198450 51700 198450 52650
+198650 51850 198650 52500
+e 74 2
+198450 53100 198450 54050
+198650 53250 198650 53900
+e 75 2
+198450 59950 198450 60900
+198650 60100 198650 60750
+e 76 2
+198450 61350 198450 62300
+198650 61500 198650 62150
+e 77 2
+198450 65700 198450 66650
+198650 65850 198650 66500
+e 78 2
+198450 67100 198450 68050
+198650 67250 198650 67900
+e 79 2
+198450 73950 198450 74900
+198650 74100 198650 74750
+e 80 2
+198450 75350 198450 76300
+198650 75500 198650 76150
+e 81 2
+198450 79700 198450 80650
+198650 79850 198650 80500
+e 82 2
+198450 81100 198450 82050
+198650 81250 198650 81900
+e 83 2
+198450 87950 198450 88900
+198650 88100 198650 88750
+e 84 2
+198450 89350 198450 90300
+198650 89500 198650 90150
+e 85 2
+198450 93700 198450 94650
+198650 93850 198650 94500
+e 86 2
+198450 95100 198450 96050
+198650 95250 198650 95900
+e 87 2
+198450 101950 198450 102900
+198650 102100 198650 102750
+e 88 2
+198450 103350 198450 104300
+198650 103500 198650 104150
+e 89 2
+198450 107700 198450 108650
+198650 107850 198650 108500
+e 90 2
+198450 109100 198450 110050
+198650 109250 198650 109900
+e 91 2
+198450 115950 198450 116900
+198650 116100 198650 116750
+e 92 2
+198450 117350 198450 118300
+198650 117500 198650 118150
+e 93 2
+198450 121700 198450 122650
+198650 121850 198650 122500
+e 94 2
+198450 123100 198450 124050
+198650 123250 198650 123900
+e 95 2
+198450 129950 198450 130900
+198650 130100 198650 130750
+e 96 2
+198450 131350 198450 132300
+198650 131500 198650 132150
+e 97 2
+198450 135700 198450 136650
+198650 135850 198650 136500
+e 98 2
+198450 137100 198450 138050
+198650 137250 198650 137900
+e 99 2
+198450 143950 198450 144900
+198650 144100 198650 144750
+e 100 2
+198450 145350 198450 146300
+198650 145500 198650 146150
+e 101 2
+198450 149700 198450 150650
+198650 149850 198650 150500
+e 102 2
+198450 151100 198450 152050
+198650 151250 198650 151900
+e 103 2
+198450 157950 198450 158900
+198650 158100 198650 158750
+e 104 2
+198450 159350 198450 160300
+198650 159500 198650 160150
+e 105 2
+198450 163700 198450 164650
+198650 163850 198650 164500
+e 106 2
+198450 165100 198450 166050
+198650 165250 198650 165900
+e 107 2
+198450 171950 198450 172900
+198650 172100 198650 172750
+e 108 2
+198450 173350 198450 174300
+198650 173500 198650 174150
+e 109 2
+198450 177700 198450 178650
+198650 177850 198650 178500
+e 110 2
+198450 179100 198450 180050
+198650 179250 198650 179900
+e 111 2
+198450 185950 198450 186900
+198650 186100 198650 186750
+e 112 2
+198450 187350 198450 188300
+198650 187500 198650 188150
+e 113 2
+198450 191700 198450 192650
+198650 191850 198650 192500
+e 114 2
+198450 193100 198450 194050
+198650 193250 198650 193900
+e 115 2
+198450 199950 198450 200900
+198650 200100 198650 200750
+e 116 2
+198450 201350 198450 202300
+198650 201500 198650 202150
+e 117 2
+198450 205700 198450 206650
+198650 205850 198650 206500
+e 118 2
+198450 207100 198450 208050
+198650 207250 198650 207900
+e 119 2
+198450 213950 198450 214900
+198650 214100 198650 214750
+e 120 2
+198450 215350 198450 216300
+198650 215500 198650 216150
+e 121 2
+198450 219700 198450 220650
+198650 219850 198650 220500
+e 122 2
+198450 221100 198450 222050
+198650 221250 198650 221900
+e 123 2
+198450 227950 198450 228900
+198650 228100 198650 228750
+e 124 2
+198450 229350 198450 230300
+198650 229500 198650 230150
+e 125 2
+198450 233700 198450 234650
+198650 233850 198650 234500
+e 126 2
+198450 235100 198450 236050
+198650 235250 198650 235900
+e 127 2
+198450 241950 198450 242900
+198650 242100 198650 242750
+e 128 2
+198450 243350 198450 244300
+198650 243500 198650 244150
+e 129 2
+198450 247700 198450 248650
+198650 247850 198650 248500
+e 130 2
+198450 249100 198450 250050
+198650 249250 198650 249900
+e 131 2
+198450 255950 198450 256900
+198650 256100 198650 256750
+e 132 2
+198450 257350 198450 258300
+198650 257500 198650 258150
+e 133 2
+198450 261700 198450 262650
+198650 261850 198650 262500
+e 134 2
+198450 263100 198450 264050
+198650 263250 198650 263900
+e 135 2
+198450 269950 198450 270900
+198650 270100 198650 270750
+e 136 2
+198450 271350 198450 272300
+198650 271500 198650 272150
+e 137 2
+198450 275700 198450 276650
+198650 275850 198650 276500
+e 138 2
+198450 277100 198450 278050
+198650 277250 198650 277900
+e 139 2
+198450 283950 198450 284900
+198650 284100 198650 284750
+e 140 2
+198450 285350 198450 286300
+198650 285500 198650 286150
+e 141 2
+198450 289700 198450 290650
+198650 289850 198650 290500
+e 142 2
+198450 291100 198450 292050
+198650 291250 198650 291900
+e 143 2
+198450 297950 198450 298900
+198650 298100 198650 298750
+e 144 2
+198450 299350 198450 300300
+198650 299500 198650 300150
+e 145 2
+297250 51700 297250 52650
+297450 51850 297450 52500
+e 146 2
+297250 53100 297250 54050
+297450 53250 297450 53900
+e 147 2
+297250 59950 297250 60900
+297450 60100 297450 60750
+e 148 2
+297250 61350 297250 62300
+297450 61500 297450 62150
+e 149 2
+297250 65700 297250 66650
+297450 65850 297450 66500
+e 150 2
+297250 67100 297250 68050
+297450 67250 297450 67900
+e 151 2
+297250 73950 297250 74900
+297450 74100 297450 74750
+e 152 2
+297250 75350 297250 76300
+297450 75500 297450 76150
+e 153 2
+297250 79700 297250 80650
+297450 79850 297450 80500
+e 154 2
+297250 81100 297250 82050
+297450 81250 297450 81900
+e 155 2
+297250 87950 297250 88900
+297450 88100 297450 88750
+e 156 2
+297250 89350 297250 90300
+297450 89500 297450 90150
+e 157 2
+297250 93700 297250 94650
+297450 93850 297450 94500
+e 158 2
+297250 95100 297250 96050
+297450 95250 297450 95900
+e 159 2
+297250 101950 297250 102900
+297450 102100 297450 102750
+e 160 2
+297250 103350 297250 104300
+297450 103500 297450 104150
+e 161 2
+297250 107700 297250 108650
+297450 107850 297450 108500
+e 162 2
+297250 109100 297250 110050
+297450 109250 297450 109900
+e 163 2
+297250 115950 297250 116900
+297450 116100 297450 116750
+e 164 2
+297250 117350 297250 118300
+297450 117500 297450 118150
+e 165 2
+297250 121700 297250 122650
+297450 121850 297450 122500
+e 166 2
+297250 123100 297250 124050
+297450 123250 297450 123900
+e 167 2
+297250 129950 297250 130900
+297450 130100 297450 130750
+e 168 2
+297250 131350 297250 132300
+297450 131500 297450 132150
+e 169 2
+297250 135700 297250 136650
+297450 135850 297450 136500
+e 170 2
+297250 137100 297250 138050
+297450 137250 297450 137900
+e 171 2
+297250 143950 297250 144900
+297450 144100 297450 144750
+e 172 2
+297250 145350 297250 146300
+297450 145500 297450 146150
+e 173 2
+297250 149700 297250 150650
+297450 149850 297450 150500
+e 174 2
+297250 151100 297250 152050
+297450 151250 297450 151900
+e 175 2
+297250 157950 297250 158900
+297450 158100 297450 158750
+e 176 2
+297250 159350 297250 160300
+297450 159500 297450 160150
+e 177 2
+297250 163700 297250 164650
+297450 163850 297450 164500
+e 178 2
+297250 165100 297250 166050
+297450 165250 297450 165900
+e 179 2
+297250 171950 297250 172900
+297450 172100 297450 172750
+e 180 2
+297250 173350 297250 174300
+297450 173500 297450 174150
+e 181 2
+297250 177700 297250 178650
+297450 177850 297450 178500
+e 182 2
+297250 179100 297250 180050
+297450 179250 297450 179900
+e 183 2
+297250 185950 297250 186900
+297450 186100 297450 186750
+e 184 2
+297250 187350 297250 188300
+297450 187500 297450 188150
+e 185 2
+297250 191700 297250 192650
+297450 191850 297450 192500
+e 186 2
+297250 193100 297250 194050
+297450 193250 297450 193900
+e 187 2
+297250 199950 297250 200900
+297450 200100 297450 200750
+e 188 2
+297250 201350 297250 202300
+297450 201500 297450 202150
+e 189 2
+297250 205700 297250 206650
+297450 205850 297450 206500
+e 190 2
+297250 207100 297250 208050
+297450 207250 297450 207900
+e 191 2
+297250 213950 297250 214900
+297450 214100 297450 214750
+e 192 2
+297250 215350 297250 216300
+297450 215500 297450 216150
+e 193 2
+297250 219700 297250 220650
+297450 219850 297450 220500
+e 194 2
+297250 221100 297250 222050
+297450 221250 297450 221900
+e 195 2
+297250 227950 297250 228900
+297450 228100 297450 228750
+e 196 2
+297250 229350 297250 230300
+297450 229500 297450 230150
+e 197 2
+297250 233700 297250 234650
+297450 233850 297450 234500
+e 198 2
+297250 235100 297250 236050
+297450 235250 297450 235900
+e 199 2
+297250 241950 297250 242900
+297450 242100 297450 242750
+e 200 2
+297250 243350 297250 244300
+297450 243500 297450 244150
+e 201 2
+297250 247700 297250 248650
+297450 247850 297450 248500
+e 202 2
+297250 249100 297250 250050
+297450 249250 297450 249900
+e 203 2
+297250 255950 297250 256900
+297450 256100 297450 256750
+e 204 2
+297250 257350 297250 258300
+297450 257500 297450 258150
+e 205 2
+297250 261700 297250 262650
+297450 261850 297450 262500
+e 206 2
+297250 263100 297250 264050
+297450 263250 297450 263900
+e 207 2
+297250 269950 297250 270900
+297450 270100 297450 270750
+e 208 2
+297250 271350 297250 272300
+297450 271500 297450 272150
+e 209 2
+297250 275700 297250 276650
+297450 275850 297450 276500
+e 210 2
+297250 277100 297250 278050
+297450 277250 297450 277900
+e 211 2
+297250 283950 297250 284900
+297450 284100 297450 284750
+e 212 2
+297250 285350 297250 286300
+297450 285500 297450 286150
+e 213 2
+297250 289700 297250 290650
+297450 289850 297450 290500
+e 214 2
+297250 291100 297250 292050
+297450 291250 297450 291900
+e 215 2
+297250 297950 297250 298900
+297450 298100 297450 298750
+e 216 2
+297250 299350 297250 300300
+297450 299500 297450 300150
+Implant.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of implant = 0.045
+Implant.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of implant = 0.045
+Contact.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of contact = 0.065
+Contact.2
+4 4 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of contact = 0.075
+e 1 2
+100500 51850 100500 52500
+100850 51850 100850 52500
+e 2 2
+100500 53250 100500 53900
+100850 53250 100850 53900
+e 3 2
+100500 60100 100500 60750
+101135 60100 101135 60750
+e 4 2
+100500 61500 100500 62150
+101135 61500 101135 62150
+Contact.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Contact must be inside active or poly
+Contact.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum active enclosure of contact = 0.005
+Contact.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum poly enclosure of contact = 0.005
+Contact.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of contact to gate = 0.035
+Contact.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of contact to field poly = 0.09
+Metal1.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal1 = 0.065
+Metal1.2
+3 3 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal1 = 0.065
+e 1 2
+100500 50850 100500 54250
+100800 50850 100800 54250
+e 2 2
+100500 59750 100500 63150
+101025 59750 101025 63150
+e 3 2
+199825 292250 200700 292250
+200375 292575 201263 292575
+Metal1.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Contact must be covered by metal1
+Metal1.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal1 = 0.00845
+Via1.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via1 = 0.065
+Via1.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via1 = 0.075
+Via1.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via1 must be inside metal1
+Via1.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via1 must be inside metal2
+Metal2.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal2 = 0.07
+Metal2.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal2 = 0.07
+Metal2.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal2 around via1
+Metal2.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal2 = 0.0098
+Via2.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via2 = 0.07
+Via2.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via2 = 0.085
+Via2.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via2 must be inside metal2
+Via2.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via2 must be inside metal3
+Metal3.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal3 = 0.07
+Metal3.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal3 = 0.07
+Metal3.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal3 around via2
+Metal3.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal3 = 0.0098
+Via3.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via3 = 0.07
+Via3.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via3 = 0.085
+Via3.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via3 must be inside metal3
+Via3.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via3 must be inside metal4
+Metal4.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal4 = 0.14
+Metal4.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal4 = 0.14
+Metal4.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal4 around via3
+Metal4.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal4 = 0.011250
+Via4.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via4 = 0.14
+Via4.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via4 = 0.16
+Via4.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via4 must be inside metal4
+Via4.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via4 must be inside metal5
+Metal5.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal5 = 0.14
+Metal5.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal5 = 0.14
+Metal5.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal5 around via4
+Metal5.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal5 = 0.011250
+Via5.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via5 = 0.14
+Via5.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via5 = 0.16
+Via5.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via5 must be inside metal5
+Via5.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via5 must be inside metal6
+Metal6.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal6 = 0.14
+Metal6.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal6 = 0.14
+Metal6.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal6 around via5
+Metal6.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal6 = 0.0098
+Via6.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via6 = 0.14
+Via6.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via6 = 0.16
+Via6.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via6 must be inside metal6
+Via6.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via6 must be inside metal7
+Metal7.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal7 = 0.4
+Metal7.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal7 = 0.4
+Metal7.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal7 around via6
+Metal7.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal7 = 0.02
+Via7.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via7 = 0.4
+Via7.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via7 = 0.44
+Via7.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via7 must be inside metal7
+Via7.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via7 must be inside metal8
+Metal8.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal8 = 0.4
+Metal8.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal8 = 0.4
+Metal8.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal8 around via7
+Metal8.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal8 = 0.02
+Via8.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via8 = 0.4
+Via8.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via8 = 0.44
+Via8.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via8 must be inside metal8
+Via8.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via8 must be inside metal9
+Metal9.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal9 = 0.8
+Metal9.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal9 = 0.8
+Metal9.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal9 around via8
+Metal9.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal9 = 1.28
+Via9.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of via9 = 0.8
+Via9.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of via9 = 0.88
+Via9.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via9 must be inside metal9
+Via9.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Via9 must be inside metal10
+Metal10.1
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum width of metal10 = 0.8
+Metal10.2
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal10 = 0.8
+Metal10.3
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum enclosure of metal10 around via9
+Metal10.4
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum area of metal10 = 1.28
+Metal1.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal1 wider than 0.09 & longer than 0.3 = 0.09
+Metal1.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal1 wider than 0.27 & longer than 0.9 = 0.27
+Metal1.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal1 wider than 0.5 & longer than 1.8 = 0.5
+Metal1.8
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal1 wider than 0.9 & longer than 2.7 = 0.9
+Metal1.9
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal1 wider than 1.5 & longer than 4.0 = 1.5
+Metal2.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal2 wider than 0.09 & longer than 0.3 = 0.09
+Metal2.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal2 wider than 0.27 & longer than 0.9 = 0.27
+Metal2.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal2 wider than 0.5 & longer than 1.8 = 0.5
+Metal2.8
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal2 wider than 0.9 & longer than 2.7 = 0.9
+Metal2.9
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal2 wider than 1.5 & longer than 4.0 = 1.5
+Metal3.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal3 wider than 0.09 & longer than 0.3 = 0.09
+Metal3.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal3 wider than 0.27 & longer than 0.9 = 0.27
+Metal3.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal3 wider than 0.5 & longer than 1.8 = 0.5
+Metal3.8
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal3 wider than 0.9 & longer than 2.7 = 0.9
+Metal3.9
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal3 wider than 1.5 & longer than 4.0 = 1.5
+Metal4.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal4 wider than 0.27 & longer than 0.9 = 0.27
+Metal4.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal4 wider than 0.5 & longer than 1.8 = 0.5
+Metal4.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal4 wider than 0.9 & longer than 2.7 = 0.9
+Metal4.8
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal4 wider than 1.5 & longer than 4.0 = 1.5
+Metal5.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal5 wider than 0.27 & longer than 0.9 = 0.27
+Metal5.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal5 wider than 0.5 & longer than 1.8 = 0.5
+Metal5.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal5 wider than 0.9 & longer than 2.7 = 0.9
+Metal5.8
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal5 wider than 1.5 & longer than 4.0 = 1.5
+Metal6.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal6 wider than 0.27 & longer than 0.9 = 0.27
+Metal6.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal6 wider than 0.5 & longer than 1.8 = 0.5
+Metal6.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal6 wider than 0.9 & longer than 2.7 = 0.9
+Metal6.8
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal6 wider than 1.5 & longer than 4.0 = 1.5
+Metal7.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal7 wider than 0.5 & longer than 1.8 = 0.5
+Metal7.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal7 wider than 0.9 & longer than 2.7 = 0.9
+Metal7.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal7 wider than 1.5 & longer than 4.0 = 1.5
+Metal8.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal8 wider than 0.5 & longer than 1.8 = 0.5
+Metal8.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal8 wider than 0.9 & longer than 2.7 = 0.9
+Metal8.7
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal8 wider than 1.5 & longer than 4.0 = 1.5
+Metal9.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal9 wider than 0.9 & longer than 2.7 = 0.9
+Metal9.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal9 wider than 1.5 & longer than 4.0 = 1.5
+Metal10.5
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal10 wider than 0.9 & longer than 2.7 = 0.9
+Metal10.6
+0 0 2 Dec 26 00:23:14 2018                     
+Rule File Pathname: physical_design/signoff/drc/calibreDRC_merged.rul
+Minimum spacing of metal10 wider than 1.5 & longer than 4.0 = 1.5

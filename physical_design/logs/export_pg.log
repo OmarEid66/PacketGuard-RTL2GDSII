@@ -1,0 +1,283 @@
+
+                          IC Compiler (TM)
+                         IC Compiler-PC (TM)
+                         IC Compiler-XP (TM)
+                         IC Compiler-DP (TM)
+
+        Version G-2012.06-ICC-SP2 for RHEL64 -- Aug 24, 2012
+
+Zroute is the default router for ICC, ICC-PC and ICC-DP in IC Compiler.
+         Classic router will continue to be fully supported.
+
+               Copyright (c) 1988-2012 Synopsys, Inc.
+
+This software and the associated documentation are confidential and 
+proprietary to Synopsys, Inc. Your use or disclosure of this software 
+is subject to the terms and conditions of a written license agreement 
+between you, or your company, and Synopsys, Inc.
+
+Initializing...
+Initializing gui preferences from file  /home/ahesham/.synopsys_icc_prefs.tcl
+# ============================================================
+# PacketGuard - Post-PNR Export Script
+# Tool: Synopsys IC Compiler G-2012.06-ICC-SP2
+# Top: transceiver_top
+# ============================================================
+puts "\n========== PACKETGUARD POST-PNR EXPORT =========="
+
+========== PACKETGUARD POST-PNR EXPORT ==========
+# ------------------------------------------------------------
+# 1. Load project configuration
+# ------------------------------------------------------------
+source /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/scripts/00_common_setup.tcl
+========== PACKETGUARD PNR SETUP ==========
+TOP: transceiver_top
+NETLIST: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v
+MW_LIB: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/PacketGuard_MW
+========== SETUP COMPLETE ==========
+Error: unknown command 'EOF' (CMD-005)
+set TOP transceiver_top_pg
+transceiver_top_pg
+set OUT_DIR "$PROJECT_ROOT/physical_design/outputs/final"
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final
+set REPORT_DIR "$PROJECT_ROOT/physical_design/reports/final"
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final
+file mkdir $OUT_DIR
+file mkdir $REPORT_DIR
+set LOG "$REPORT_DIR/post_pnr_export.log"
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final/post_pnr_export.log
+# ------------------------------------------------------------
+# 2. Open saved routed Milkyway design
+# ------------------------------------------------------------
+if {[catch {
+    open_mw_lib $MW_LIB
+    open_mw_cel $TOP
+} err]} {
+    puts "ERROR opening routed design: $err"
+    error "Cannot continue without routed design."
+}
+Warning: Reference Library Inconsistent With Main Library
+Reference Library: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_mw (MWLIBP-300)
+Warning: Inconsistent Grid Resolution:
+	5 (Main Library) <==> 50 (Reference Library). (MWLIBP-314)
+Warning: Conflict unit found: MW tech file resistance unit is kOhm; Main Library resistance unit is MOhm. (IFS-007)
+Information: Opened "transceiver_top_pg.CEL;1" from "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/PacketGuard_MW" library. (MWUI-068)
+puts "Current design: [current_design]"
+Current design: transceiver_top
+# ------------------------------------------------------------
+# 3. Export DEF
+# ------------------------------------------------------------
+puts "\n========== EXPORT DEF =========="
+
+========== EXPORT DEF ==========
+if {[catch {
+    write_def "$OUT_DIR/${TOP}.def"
+} err]} {
+    puts "DEF EXPORT FAILED: $err"
+} else {
+    puts "DEF EXPORT COMPLETED"
+}
+Error: extra positional option '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg.def' (CMD-012)
+Error: Required argument '-output' was not found (CMD-007)
+DEF EXPORT FAILED: 
+# ------------------------------------------------------------
+# 4. Extract routed parasitics and export SPEF
+# ------------------------------------------------------------
+puts "\n========== SPEF EXTRACTION =========="
+
+========== SPEF EXTRACTION ==========
+if {[catch {
+    extract_rc
+    write_parasitics -output "$OUT_DIR/${TOP}.spef"
+} err]} {
+    puts "SPEF EXPORT FAILED: $err"
+} else {
+    puts "SPEF EXPORT COMPLETED"
+}
+Loading db file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db'
+Loading db file '/usr/synopsys/IC_Compiler/libraries/syn/gtech.db'
+Loading db file '/usr/synopsys/IC_Compiler/libraries/syn/standard.sldb'
+Information: linking reference library : /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_mw. (PSYN-878)
+Information: linking reference library : /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/Nangate_tap_mw. (PSYN-878)
+Information: Loading local_link_library attribute {/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db}. (MWDC-290)
+
+  Linking design 'transceiver_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  transceiver_top             transceiver_top_pg.CEL
+  NangateOpenCellLibrary_tt1p1v25c (library) /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db
+
+Load global CTS reference options from NID to stack
+# GUI Debug: Building dc from empty. -- Time: 620ms
+Information: The design has horizontal rows, and Y-symmetry has been used for sites. (MWDC-217)
+Floorplan loading succeeded.
+
+  Loading design 'transceiver_top'
+
+
+
+
+Information: The design has 54 physical cells. (PSYN-105)
+Information: Library Manufacturing Grid(GridResolution) : 5
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Warning: Mismatch in the main library and the Milkyway library resistance units. In the main library it is 1000.000 kohm and in the Milkyway design library it is 1.000 kohm. Check and correct the resistance units in the .tf and .db files. (PSYN-476)
+Information: Capacitance Unit from Milkyway design library: 'ff' 
+Information: Design Library and main library capacitance units are matched - 0.001 pf. 
+
+TLU+ File = /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmax.tlup
+TLU+ File = /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmin.tlup
+
+--------- Sanity Check on TLUPlus Files -------------
+1. Checking the conducting layer names in ITF and mapping file ... 
+[ Passed! ]
+2. Checking the via layer names in ITF and mapping file ... 
+[ Passed! ]
+3. Checking the consistency of Min Width and Min Spacing between MW-tech and ITF ... 
+[ Passed! ]
+----------------- Check Ends ------------------
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is detail route TLU+. (RCEX-015)
+Information: Start mixed mode parasitic extraction. (RCEX-023)
+Information: Start rc extraction...
+Memory usage for extraction task 101 Mbytes -- main task 233 Mbytes.
+Information: Parasitic source is LPE. (RCEX-040)
+Information: Parasitic mode is RealRC. (RCEX-041)
+Information: Using virtual shield extraction. (RCEX-081)
+Information: Extraction mode is MIN_MAX. (RCEX-042)
+Information: Extraction derate is 25/25/25. (RCEX-043)
+Information: Coupling capacitances are lumped to ground. (RCEX-044)
+Information: Start back annotation for parasitic extraction. (RCEX-023)
+Information: End back annotation for parasitic extraction. (RCEX-023)
+Information: Start timing update for parasitic extraction. (RCEX-023)
+Information: Postroute Elmore delays will be computed using RC annotations. (TIM-234)
+Information: End timing update for parasitic extraction. (RCEX-023)
+Information: End parasitic extraction. (RCEX-023)
+Information: design is either fully routed or in placement stage.
+Writing SPEF to /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg.spef.max ...
+Writing SPEF to /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg.spef.min ...
+SPEF EXPORT COMPLETED
+# ------------------------------------------------------------
+# 5. Export post-PNR Verilog
+# ------------------------------------------------------------
+puts "\n========== EXPORT POST-PNR VERILOG =========="
+
+========== EXPORT POST-PNR VERILOG ==========
+if {[catch {
+    write_verilog "$OUT_DIR/${TOP}_pnr.v"
+} err]} {
+    puts "VERILOG EXPORT FAILED: $err"
+} else {
+    puts "VERILOG EXPORT COMPLETED"
+}
+Generating description for top level cell.
+Processing module transceiver_top
+Elapsed =    0:00:00, CPU =    0:00:00
+Write verilog completed successfully.
+VERILOG EXPORT COMPLETED
+# ------------------------------------------------------------
+# 6. Export SDC
+# ------------------------------------------------------------
+puts "\n========== EXPORT SDC =========="
+
+========== EXPORT SDC ==========
+if {[catch {
+    write_sdc "$OUT_DIR/${TOP}_pnr.sdc"
+} err]} {
+    puts "SDC EXPORT FAILED: $err"
+} else {
+    puts "SDC EXPORT COMPLETED"
+}
+SDC EXPORT COMPLETED
+# ------------------------------------------------------------
+# 7. Export SDF
+# ------------------------------------------------------------
+puts "\n========== EXPORT SDF =========="
+
+========== EXPORT SDF ==========
+if {[catch {
+    write_sdf "$OUT_DIR/${TOP}_pnr.sdf"
+} err]} {
+    puts "SDF EXPORT FAILED: $err"
+} else {
+    puts "SDF EXPORT COMPLETED"
+}
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg_pnr.sdf'. (WT-3)
+Information: Updating design information... (UID-85)
+Information: Input delay ('rise') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+Information: Input delay ('fall') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+SDF EXPORT COMPLETED
+# ------------------------------------------------------------
+# 8. Generate post-PNR reports
+# ------------------------------------------------------------
+puts "\n========== GENERATE REPORTS =========="
+
+========== GENERATE REPORTS ==========
+if {[catch {
+    redirect -file "$REPORT_DIR/post_pnr_timing.rpt" {
+        report_timing
+    }
+} err]} {
+    puts "TIMING REPORT FAILED: $err"
+}
+if {[catch {
+    redirect -file "$REPORT_DIR/post_pnr_area.rpt" {
+        report_design
+    }
+} err]} {
+    puts "AREA REPORT FAILED: $err"
+}
+if {[catch {
+    redirect -file "$REPORT_DIR/post_pnr_clock_tree.rpt" {
+        report_clock_tree
+    }
+} err]} {
+    puts "CLOCK REPORT FAILED: $err"
+}
+if {[catch {
+    redirect -file "$REPORT_DIR/post_pnr_power.rpt" {
+        report_power
+    }
+} err]} {
+    puts "POWER REPORT FAILED: $err"
+}
+# ------------------------------------------------------------
+# 9. Check output files
+# ------------------------------------------------------------
+puts "\n========== EXPORTED FILES =========="
+
+========== EXPORTED FILES ==========
+foreach f [list     "$OUT_DIR/${TOP}.def"     "$OUT_DIR/${TOP}.spef"     "$OUT_DIR/${TOP}_pnr.v"     "$OUT_DIR/${TOP}_pnr.sdc"     "$OUT_DIR/${TOP}_pnr.sdf"     "$OUT_DIR/${TOP}.gds"     "$REPORT_DIR/post_pnr_timing.rpt"     "$REPORT_DIR/post_pnr_area.rpt"     "$REPORT_DIR/post_pnr_clock_tree.rpt"     "$REPORT_DIR/post_pnr_power.rpt"] {
+
+    if {[file exists $f] && [file size $f] > 0} {
+        puts "FOUND: $f ([file size $f] bytes)"
+    } else {
+        puts "MISSING OR EMPTY: $f"
+    }
+}
+MISSING OR EMPTY: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg.def
+MISSING OR EMPTY: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg.spef
+FOUND: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg_pnr.v (28609 bytes)
+FOUND: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg_pnr.sdc (40945 bytes)
+FOUND: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg_pnr.sdf (147137 bytes)
+FOUND: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg.gds (258048 bytes)
+FOUND: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final/post_pnr_timing.rpt (2715 bytes)
+FOUND: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final/post_pnr_area.rpt (1716 bytes)
+FOUND: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final/post_pnr_clock_tree.rpt (2456 bytes)
+FOUND: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final/post_pnr_power.rpt (2532 bytes)
+puts "\n========== POST-PNR EXPORT FINISHED =========="
+
+========== POST-PNR EXPORT FINISHED ==========
+icc_shell> cd ..
+icc_shell> grep -n -E 'COMPLETED|FAILED|MISSING|^Error' logs/export_pg.log
+Error: unknown command 'grep' (CMD-005)
+icc_shell> exit
+
+Memory usage for main task 233 Mbytes.
+Memory usage for this session 233 Mbytes.
+CPU usage for this session 8 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!

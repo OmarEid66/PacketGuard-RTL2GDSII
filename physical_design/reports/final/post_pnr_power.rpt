@@ -1,0 +1,57 @@
+Warning: The following library cells don't have power description:TAP   (PWR-682)
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : transceiver_top
+Version: G-2012.06-ICC-SP2
+Date   : Wed Dec 26 13:31:34 2018
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary_tt1p1v25c (File: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db)
+
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary_tt1p1v25c
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+transceiver_top        5K_hvratio_1_1    NangateOpenCellLibrary_tt1p1v25c
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+  Cell Internal Power  = 307.2122 uW   (85%)
+  Net Switching Power  =  52.2343 uW   (15%)
+                         ---------
+Total Dynamic Power    = 359.4464 uW  (100%)
+
+Cell Leakage Power     =   7.7323 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
+register         262.4893           11.6431        3.9507e+03          278.0832  (  75.74%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational     44.7228           40.5911        3.7815e+03           89.0955  (  24.26%)
+--------------------------------------------------------------------------------------------------
+Total            307.2122 uW        52.2342 uW     7.7323e+03 nW       367.1787 uW
+1

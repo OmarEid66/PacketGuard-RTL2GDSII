@@ -1,0 +1,114 @@
+//  Calibre v2011.2_34.26    Wed Jul 6 05:20:56 PDT 2011
+//  Calibre Utility Library   v0-5_16-2011-1    Thu Jun 16 17:58:58 PDT 2011
+//  Litho Libraries v2011.2_34.26  Wed Jul  6 05:19:14 PDT 2011
+//
+//             Copyright Mentor Graphics Corporation 1996-2011
+//                             All Rights Reserved.
+//         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  Mentor Graphics software executing under i386 Linux
+//
+//  Running on Linux localhost.localdomain 2.6.32-431.29.2.el6.x86_64 #1 SMP Tue Sep 9 21:36:05 UTC 2014 x86_64 glibc 2.12/NPTL 2.12
+//
+//  Entries in /proc/meminfo:
+//
+//  MemTotal:        3916732 kB
+//  MemFree:         1556516 kB
+//  Buffers:           83620 kB
+//  Cached:          1536032 kB
+//  SwapCached:            0 kB
+//  Active:          1083156 kB
+//  Inactive:        1068756 kB
+//  Active(anon):     532348 kB
+//  Inactive(anon):     4984 kB
+//  Active(file):     550808 kB
+//  Inactive(file):  1063772 kB
+//  Unevictable:           0 kB
+//  Mlocked:               0 kB
+//  SwapTotal:       4095996 kB
+//  SwapFree:        4095996 kB
+//  Dirty:                48 kB
+//  Writeback:             0 kB
+//  AnonPages:        532372 kB
+//  Mapped:           127952 kB
+//  Shmem:              5076 kB
+//  Slab:             128232 kB
+//  SReclaimable:      63268 kB
+//  SUnreclaim:        64964 kB
+//  KernelStack:        2312 kB
+//  PageTables:        26836 kB
+//  NFS_Unstable:          0 kB
+//  Bounce:                0 kB
+//  WritebackTmp:          0 kB
+//  CommitLimit:     6054360 kB
+//  Committed_AS:    1138088 kB
+//  VmallocTotal:   34359738367 kB
+//  VmallocUsed:      157324 kB
+//  VmallocChunk:   34359571068 kB
+//  HardwareCorrupted:     0 kB
+//  AnonHugePages:    397312 kB
+//  HugePages_Total:       0
+//  HugePages_Free:        0
+//  HugePages_Rsvd:        0
+//  HugePages_Surp:        0
+//  Hugepagesize:       2048 kB
+//  DirectMap4k:        8192 kB
+//  DirectMap2M:     2088960 kB
+//  DirectMap1G:     2097152 kB
+//
+//  CPU Info: Cores = 4
+//  Max file descriptors: 1024
+//  Running x86_cal_2011.2_34.26/pkgs/icv/pvt/calibre -drc -hier calibreDRC_hold.rul
+//  Process ID: 8531
+//
+//  Starting time: Wed Dec 26 14:14:22 2018
+//
+//  Running on 1 CPU (pending licensing) 
+//
+//
+
+--- CALIBRE::DRC-H - Wed Dec 26 14:14:22 2018
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = calibreDRC_hold.rul
+
+
+
+--- STANDARD VERIFICATION RULE FILE COMPILATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 0/1/1
+
+--- CALIBRE_* ENVIRONMENT VARIABLES:
+
+CALIBRE_32BIT_CAPABLE=1
+CALIBRE_64BIT_CAPABLE=1
+CALIBRE_BASE_PKG=/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/calibre_base
+CALIBRE_HOME=/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26
+CALIBRE_PREFERRED_WIDTH=32
+CALIBRE_READDB_LD_LIBRARY_PATH=/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_lib/lib64:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_lib/lib32:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_comp/8.4/lib/64:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_comp/8.4/lib/32:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/umc_libs/lib/lnx32:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_comp/8.4/lib/64:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv/lib64:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_comp/8.4/lib/32:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv/lib32
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                  CALIBRE::DRC-H - LICENSING MODULE                   -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+
+//  Applying licensing policy...
+//  mgc_s license acquired.
+//  mgc_s license acquired.
+
+//  Licensed Products
+//  -----------------
+//  Base products running on 1 core:
+//  - DRC (Hierarchical)
+
+--- CALIBRE::DRC-H LICENSING MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+ERROR: Cannot determine the DRC RESULTS DATABASE from rule file calibreDRC_hold.rul.
+

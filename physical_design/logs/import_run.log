@@ -1,0 +1,219 @@
+
+                          IC Compiler (TM)
+                         IC Compiler-PC (TM)
+                         IC Compiler-XP (TM)
+                         IC Compiler-DP (TM)
+
+        Version G-2012.06-ICC-SP2 for RHEL64 -- Aug 24, 2012
+
+Zroute is the default router for ICC, ICC-PC and ICC-DP in IC Compiler.
+         Classic router will continue to be fully supported.
+
+               Copyright (c) 1988-2012 Synopsys, Inc.
+
+This software and the associated documentation are confidential and 
+proprietary to Synopsys, Inc. Your use or disclosure of this software 
+is subject to the terms and conditions of a written license agreement 
+between you, or your company, and Synopsys, Inc.
+
+Initializing...
+Initializing gui preferences from file  /home/ahesham/.synopsys_icc_prefs.tcl
+source /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/scripts/00_common_setup.tcl
+========== PACKETGUARD PNR SETUP ==========
+TOP: transceiver_top
+NETLIST: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v
+MW_LIB: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/PacketGuard_MW
+========== SETUP COMPLETE ==========
+Error: unknown command 'EOF' (CMD-005)
+if {![file exists $NETLIST]} {
+    error "Fmax netlist not found: $NETLIST"
+}
+if {![file exists $SDC]} {
+    error "Fmax SDC not found: $SDC"
+}
+if {![file exists $DB]} {
+    error "Nangate DB not found: $DB"
+}
+if {![file isdirectory $REF_LIB]} {
+    error "Milkyway reference library not found: $REF_LIB"
+}
+create_mw_lib     -technology $PDK/tech/techfile/milkyway/FreePDK45_10m.tf     -mw_reference_library [list $REF_LIB]     -open $MW_LIB
+Start to load technology file /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/techfile/milkyway/FreePDK45_10m.tf.
+Warning: ContactCode 'VIA45' has undefined or zero enclosures. (line 1102). (TFCHK-073)
+Warning: ContactCode 'VIA56' has undefined or zero enclosures. (line 1119). (TFCHK-073)
+Warning: ContactCode 'VIA78' has undefined or zero enclosures. (line 1153). (TFCHK-073)
+Warning: ContactCode 'VIA89' has undefined or zero enclosures. (line 1170). (TFCHK-073)
+Warning: ContactCode 'VIA910' has undefined or zero enclosures. (line 1187). (TFCHK-073)
+Warning: Layer 'metal1' has a pitch 0.14 that does not match the recommended wire-to-via pitch 0.13 or 0.165. (TFCHK-049)
+Warning: Layer 'metal2' has a pitch 0.19 that does not match the recommended wire-to-via pitch 0.175 or 0.14. (TFCHK-049)
+Warning: Layer 'metal3' has a pitch 0.38 that does not match the recommended wire-to-via pitch 0.14 or 0.175. (TFCHK-049)
+Warning: Layer 'metal4' has a pitch 0.38 that does not match the recommended wire-to-via pitch 0.28. (TFCHK-049)
+Warning: Layer 'metal5' has a pitch 0.76 that does not match the recommended wire-to-via pitch 0.28. (TFCHK-049)
+Warning: Layer 'metal6' has a pitch 0.76 that does not match the recommended wire-to-via pitch 0.28. (TFCHK-049)
+Warning: Layer 'metal7' has a pitch 1.52 that does not match the recommended wire-to-via pitch 0.8. (TFCHK-049)
+Warning: Layer 'metal8' has a pitch 1.52 that does not match the recommended wire-to-via pitch 0.8. (TFCHK-049)
+Warning: Layer 'metal9' has a pitch 3.04 that does not match the recommended wire-to-via pitch 1.6. (TFCHK-049)
+Warning: Layer 'metal10' has a pitch 3.04 that does not match the recommended wire-to-via pitch 1.6. (TFCHK-049)
+Warning: CapModel sections are missing. Capacitance models should be loaded with a TLU+ file later. (TFCHK-084)
+Technology file /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/techfile/milkyway/FreePDK45_10m.tf has been loaded successfully.
+Warning: Reference Library Inconsistent With Main Library
+Reference Library: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_mw (MWLIBP-300)
+Warning: Inconsistent Grid Resolution:
+	5 (Main Library) <==> 50 (Reference Library). (MWLIBP-314)
+{PacketGuard_MW}
+read_verilog $NETLIST
+Loading db file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db'
+Warning: Conflict unit found: MW tech file resistance unit is kOhm; Main Library resistance unit is MOhm. (IFS-007)
+
+*****  Verilog HDL translation! *****
+
+*****    Start Pass 1 *****
+Compiling source file /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v
+
+*****  Pass 1 Complete *****
+Elapsed =    0:00:00, CPU =    0:00:00
+
+*****  Verilog HDL translation! *****
+
+*****    Start Pass 2 *****
+Compiling source file /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/synthesis/outputs/fmax/transceiver_top_syn.v
+
+*****  Pass 2 Complete *****
+
+*****   Verilog HDL translation completed! *****
+Elapsed =    0:00:00, CPU =    0:00:00
+Hierarchy Preservation is turned ON
+The quick-attach skip-search mode has been turned on.
+  Start axu naming escaping style change ...
+  End axu naming escaping style change, status is 1
+Checking single pin net for cell 'transceiver_top.CEL' now...
+Total number of cell instances: 173
+Total number of nets: 209
+Total number of ports: 58 (include 0 PG ports)
+Total number of hierarchical cell instances: 1
+
+The quick-attach skip-search mode has been turned off.
+INFO:  total find 0 pg nets connected with tie net.
+Elapsed =    0:00:00, CPU =    0:00:00
+Information: Read verilog completed successfully.
+1
+current_design $TOP
+transceiver_top
+link
+1
+read_sdc $SDC
+Loading db file '/usr/synopsys/IC_Compiler/libraries/syn/gtech.db'
+Loading db file '/usr/synopsys/IC_Compiler/libraries/syn/standard.sldb'
+Information: linking reference library : /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_mw. (PSYN-878)
+
+  Linking design 'transceiver_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  transceiver_top             transceiver_top.CEL
+  NangateOpenCellLibrary_tt1p1v25c (library) /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db
+
+Load global CTS reference options from NID to stack
+# GUI Debug: Building dc from empty. -- Time: 202ms
+ Info: hierarchy_separator was changed to /
+
+Reading SDC version 1.9...
+Error: can't set "sdc_version": invalid value, must be one of: 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 
+	Use error_info for more info. (CMD-013)
+Current design is 'transceiver_top'.
+Current design is 'transceiver_top'.
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+ Info: hierarchy_separator was changed to /
+1
+check_design
+1
+check_timing
+Information: Updating graph... (UID-83)
+Information: Updating design information... (UID-85)
+
+Information: Checking generated_clocks...
+
+Information: Checking loops...
+
+Information: Checking no_input_delay...
+
+Information: Checking unconstrained_endpoints...
+
+Information: Checking pulse_clock_cell_type...
+
+Information: Checking no_driving_cell...
+
+Information: Checking partial_input_delay...
+1
+save_mw_cel -design $TOP
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named transceiver_top. (UIG-5)
+1
+redirect -file $OUT/import/import_check.rpt {
+    report_design
+    report_timing
+}
+puts "========== DESIGN IMPORT COMPLETE =========="
+========== DESIGN IMPORT COMPLETE ==========
+EOF
+Error: unknown command 'EOF' (CMD-005)
+icc_shell> ^D
+Memory usage for main task 233 Mbytes.
+Memory usage for this session 233 Mbytes.
+CPU usage for this session 8 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!

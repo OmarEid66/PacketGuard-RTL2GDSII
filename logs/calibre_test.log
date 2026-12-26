@@ -1,0 +1,83 @@
+//  Calibre v2011.2_34.26    Wed Jul 6 05:20:56 PDT 2011
+//  Calibre Utility Library   v0-5_16-2011-1    Thu Jun 16 17:58:58 PDT 2011
+//  Litho Libraries v2011.2_34.26  Wed Jul  6 05:19:14 PDT 2011
+//
+//             Copyright Mentor Graphics Corporation 1996-2011
+//                             All Rights Reserved.
+//         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  Mentor Graphics software executing under i386 Linux
+//
+//  Running on Linux localhost.localdomain 2.6.32-431.29.2.el6.x86_64 #1 SMP Tue Sep 9 21:36:05 UTC 2014 x86_64 glibc 2.12/NPTL 2.12
+//
+//  Entries in /proc/meminfo:
+//
+//  MemTotal:        3916732 kB
+//  MemFree:          133368 kB
+//  Buffers:          431524 kB
+//  Cached:          2296068 kB
+//  SwapCached:           64 kB
+//  Active:          1959820 kB
+//  Inactive:        1471132 kB
+//  Active(anon):     405196 kB
+//  Inactive(anon):   304832 kB
+//  Active(file):    1554624 kB
+//  Inactive(file):  1166300 kB
+//  Unevictable:           0 kB
+//  Mlocked:               0 kB
+//  SwapTotal:       4095996 kB
+//  SwapFree:        4095788 kB
+//  Dirty:               116 kB
+//  Writeback:             0 kB
+//  AnonPages:        703668 kB
+//  Mapped:           130692 kB
+//  Shmem:              6668 kB
+//  Slab:             267912 kB
+//  SReclaimable:     192472 kB
+//  SUnreclaim:        75440 kB
+//  KernelStack:        2424 kB
+//  PageTables:        30284 kB
+//  NFS_Unstable:          0 kB
+//  Bounce:                0 kB
+//  WritebackTmp:          0 kB
+//  CommitLimit:     6054360 kB
+//  Committed_AS:    1355648 kB
+//  VmallocTotal:   34359738367 kB
+//  VmallocUsed:      157324 kB
+//  VmallocChunk:   34359571068 kB
+//  HardwareCorrupted:     0 kB
+//  AnonHugePages:    522240 kB
+//  HugePages_Total:       0
+//  HugePages_Free:        0
+//  HugePages_Rsvd:        0
+//  HugePages_Surp:        0
+//  Hugepagesize:       2048 kB
+//  DirectMap4k:        8192 kB
+//  DirectMap2M:     2088960 kB
+//  DirectMap1G:     2097152 kB
+//
+//  CPU Info: Cores = 4
+//  Max file descriptors: 1024
+//  Running x86_cal_2011.2_34.26/pkgs/icv/pvt/calibre -drc -hier physical_design/signoff/drc/calibreDRC_test.rul
+//  Process ID: 17070
+//
+//  Starting time: Wed Dec 26 00:47:17 2018
+//
+//  Running on 1 CPU (pending licensing) 
+//
+//
+
+--- CALIBRE::DRC-H - Wed Dec 26 00:47:17 2018
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = physical_design/signoff/drc/calibreDRC_test.rul
+
+ERROR: Error OPEN1 - problem with access, file type, or file open of file: physical_design/signoff/drc/calibreDRC_test.rul.
+
