@@ -1,0 +1,42 @@
+Running /usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv/pvt/v2lvs -v ../../submission_hold/transceiver_top_pg_pnr.v -o transceiver_top_pg_hold_lvs.sp -s /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/spice/NangateOpenCellLibrary.spi -s1 VDD -s0 VSS
+
+Info: Creating Design Database ...
+Info: Converting Design ...
+Warning: No module declaration for module DFFR_X1 first encountered in module transceiver_top
+Warning: transceiver_top/u_tx_u_tx_ctrl_state_reg_0_ instantiates new port QN in undeclared module DFFR_X1
+Warning: No module declaration for module LOGIC1_X1 first encountered in module transceiver_top
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_data_reg_reg_3_ instantiates new port QN in undeclared module DFFR_X1
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_parity_reg_reg_0_ instantiates new port QN in undeclared module DFFR_X1
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_data_reg_reg_10_ instantiates new port QN in undeclared module DFFR_X1
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_data_reg_reg_8_ instantiates new port QN in undeclared module DFFR_X1
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_data_reg_reg_7_ instantiates new port QN in undeclared module DFFR_X1
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_data_reg_reg_6_ instantiates new port QN in undeclared module DFFR_X1
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_parity_reg_reg_3_ instantiates new port QN in undeclared module DFFR_X1
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_parity_reg_reg_2_ instantiates new port QN in undeclared module DFFR_X1
+Warning: transceiver_top/u_tx_u_tx_ctrl_tx_parity_reg_reg_1_ instantiates new port QN in undeclared module DFFR_X1
+Warning: No module declaration for module DFFRS_X1 first encountered in module transceiver_top
+Warning: No module declaration for module DFFS_X1 first encountered in module transceiver_top
+Warning: No module declaration for module XNOR2_X1 first encountered in module transceiver_top
+Warning: No module declaration for module XOR2_X2 first encountered in module transceiver_top
+Warning: No module declaration for module XNOR2_X2 first encountered in module transceiver_top
+Warning: No module declaration for module INV_X1 first encountered in module transceiver_top
+Warning: No module declaration for module CLKBUF_X1 first encountered in module transceiver_top
+Warning: No module declaration for module INV_X2 first encountered in module transceiver_top
+Warning: No module declaration for module DFFR_X2 first encountered in module transceiver_top
+Warning: No module declaration for module NAND2_X1 first encountered in module transceiver_top
+Warning: No module declaration for module OR2_X1 first encountered in module transceiver_top
+Warning: No module declaration for module NOR2_X2 first encountered in module transceiver_top
+Warning: No module declaration for module XOR2_X1 first encountered in module transceiver_top
+Warning: No module declaration for module NOR2_X4 first encountered in module transceiver_top
+Warning: No module declaration for module NOR2_X1 first encountered in module transceiver_top
+Warning: No module declaration for module NOR3_X1 first encountered in module transceiver_top
+Warning: No module declaration for module NAND3_X1 first encountered in module transceiver_top
+Warning: No module declaration for module AND2_X1 first encountered in module transceiver_top
+Warning: No module declaration for module AND3_X1 first encountered in module transceiver_top
+Warning: No module declaration for module MUX2_X1 first encountered in module transceiver_top
+Warning: No module declaration for module OAI21_X1 first encountered in module transceiver_top
+Warning: No module declaration for module OAI211_X1 first encountered in module transceiver_top
+Warning: No module declaration for module AOI22_X1 first encountered in module transceiver_top
+Warning: No module declaration for module OAI22_X1 first encountered in module transceiver_top
+Warning: No module declaration for module AOI21_X1 first encountered in module transceiver_top
+Warning: No module declaration for module BUF_X1 first encountered in module transceiver_top

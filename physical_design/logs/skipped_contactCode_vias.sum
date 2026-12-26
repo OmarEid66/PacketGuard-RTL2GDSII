@@ -1,0 +1,16 @@
+Master contactCode                      Ignored vias
+via1_1                                  via1_2
+via1_3                                  via1_6
+via1_5                                  via1_7
+via1_4                                  via1_8
+via2_8                                  via2_4
+VIA23                                   via2_5
+                                        via2_7
+via2_1                                  via2_2
+via2_6                                  via2_3
+via3_2                                  via3_1
+VIA45                                   via4_0
+VIA56                                   via5_0
+VIA67                                   via6_0
+VIA78                                   via7_0
+VIA910                                  via9_0

@@ -1,0 +1,29 @@
+ 
+****************************************
+Report : area
+Design : transceiver_top
+Version: G-2012.06-ICC-SP2
+Date   : Wed Dec 26 16:03:53 2018
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary_tt1p1v25c (File: /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db)
+
+Number of ports:                           60
+Number of nets:                           227
+Number of cells:                          192
+Number of combinational cells:            145
+Number of sequential cells:                47
+Number of macros:                           0
+Number of buf/inv:                         41
+Number of references:                      28
+
+Combinational area:        178.485999
+Buf/Inv area:               27.398000
+Noncombinational area:     251.636008
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:           430.122007
+Total area:                 undefined
+1

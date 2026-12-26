@@ -1,0 +1,4247 @@
+//  Calibre v2011.2_34.26    Wed Jul 6 05:20:56 PDT 2011
+//  Calibre Utility Library   v0-5_16-2011-1    Thu Jun 16 17:58:58 PDT 2011
+//  Litho Libraries v2011.2_34.26  Wed Jul  6 05:19:14 PDT 2011
+//
+//             Copyright Mentor Graphics Corporation 1996-2011
+//                             All Rights Reserved.
+//         THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//            WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//              OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  Mentor Graphics software executing under i386 Linux
+//
+//  Running on Linux localhost.localdomain 2.6.32-431.29.2.el6.x86_64 #1 SMP Tue Sep 9 21:36:05 UTC 2014 x86_64 glibc 2.12/NPTL 2.12
+//
+//  Entries in /proc/meminfo:
+//
+//  MemTotal:        3916732 kB
+//  MemFree:          134468 kB
+//  Buffers:          431556 kB
+//  Cached:          2296096 kB
+//  SwapCached:           64 kB
+//  Active:          1959904 kB
+//  Inactive:        1471184 kB
+//  Active(anon):     405276 kB
+//  Inactive(anon):   304832 kB
+//  Active(file):    1554628 kB
+//  Inactive(file):  1166352 kB
+//  Unevictable:           0 kB
+//  Mlocked:               0 kB
+//  SwapTotal:       4095996 kB
+//  SwapFree:        4095788 kB
+//  Dirty:               104 kB
+//  Writeback:             0 kB
+//  AnonPages:        703460 kB
+//  Mapped:           130692 kB
+//  Shmem:              6668 kB
+//  Slab:             267400 kB
+//  SReclaimable:     192468 kB
+//  SUnreclaim:        74932 kB
+//  KernelStack:        2416 kB
+//  PageTables:        29884 kB
+//  NFS_Unstable:          0 kB
+//  Bounce:                0 kB
+//  WritebackTmp:          0 kB
+//  CommitLimit:     6054360 kB
+//  Committed_AS:    1355648 kB
+//  VmallocTotal:   34359738367 kB
+//  VmallocUsed:      157324 kB
+//  VmallocChunk:   34359571068 kB
+//  HardwareCorrupted:     0 kB
+//  AnonHugePages:    522240 kB
+//  HugePages_Total:       0
+//  HugePages_Free:        0
+//  HugePages_Rsvd:        0
+//  HugePages_Surp:        0
+//  Hugepagesize:       2048 kB
+//  DirectMap4k:        8192 kB
+//  DirectMap2M:     2088960 kB
+//  DirectMap1G:     2097152 kB
+//
+//  CPU Info: Cores = 4
+//  Max file descriptors: 1024
+//  Running x86_cal_2011.2_34.26/pkgs/icv/pvt/calibre -drc -hier physical_design/signoff/drc/calibreDRC_test.rul
+//  Process ID: 17187
+//
+//  Starting time: Wed Dec 26 00:48:07 2018
+//
+//  Running on 1 CPU (pending licensing) 
+//
+//
+
+--- CALIBRE::DRC-H - Wed Dec 26 00:48:07 2018
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = physical_design/signoff/drc/calibreDRC_test.rul
+
+DRC RESULTS DATABASE "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results"
+LAYOUT PRECISION                10000
+LAYOUT MAGNIFY                  AUTO
+DRC RESULTS DATABASE PRECISION  10000
+LAYOUT SYSTEM GDSII 
+LAYOUT PATH "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg.gds" "/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/gds/NangateOpenCellLibrary.gds" 
+LAYOUT ALLOW DUPLICATE CELL YES
+LAYOUT PRIMARY "transceiver_top_pg"
+DRC SUMMARY REPORT "/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final/drc_test_summary.rpt"
+////////////////////////////////////////////////////////////
+// DEFINE BOOLEAN LAYERS
+////////////////////////////////////////////////////////////
+LAYOUT USE DATABASE PRECISION YES
+
+layer nwell 3
+layer pwell 2
+layer active 1
+layer nimplant 4
+layer pimplant 5
+layer vtg 6
+layer vth 7
+layer poly 9
+layer contact 10
+layer metal1 11
+layer via1 12
+layer metal2 13
+layer via2 14
+layer metal3 15
+layer via3 16
+layer metal4 17
+layer via4 18
+layer metal5 19
+layer via5 20
+layer metal6 21
+layer via6 22
+layer metal7 23 
+layer via7 24
+layer metal8 25
+layer via8 26
+layer metal9 27
+layer via9 28
+layer metal10 29
+
+
+gate = poly AND active
+well = nwell OR pwell
+implant = nimplant OR pimplant
+fieldpoly = poly NOT active
+vt = vtg OR vth
+contactenc = active OR poly
+
+GROUP mask_check
+Well.2 Well.4 Poly.1 Poly.2 Poly.3 Poly.4 Poly.5 Poly.6
+Active.1 Active.2 Active.3 Active.4 Implant.1 Implant.2 
+Implant.3 Implant.4 Contact.1 Contact.2 Contact.3 Contact.4
+Contact.5 Contact.6 Contact.7 Metal1.1 Metal1.2 Metal1.3 
+Metal1.4
+
+
+Well.1 {
+@Nwell and Pwell must not overlap
+AND nwell pwell
+}
+
+Well.2 {
+@Min spacing of pwell to nwell = 0.225
+EXTERNAL nwell pwell < 0.225
+}
+
+Well.4 {
+@Min width of well = 0.2
+INTERNAL well < 0.2
+}
+
+Poly.1 {
+@Min width of poly = 0.05
+INTERNAL poly < 0.05
+}
+
+Poly.2 {
+@Min spacing of gate poly = 0.14
+EXTERNAL gate < 0.14
+}
+
+Poly.3 {
+@Min extension of poly past active = 0.05
+ENCLOSURE active poly < 0.05
+}
+
+Poly.4 {
+@Minimum active enclosure of gate = 0.07
+ENCLOSURE poly active < 0.07
+}
+
+Poly.5 {
+@Minimum spacing of poly to active = 0.05
+EXTERNAL poly active < 0.05
+}
+
+Poly.6 {
+@Minimum spacing of field poly = 0.075
+EXTERNAL fieldpoly < 0.075
+}
+
+Active.1 {
+@Minimum width of active = 0.09
+INTERNAL active < 0.09
+}
+
+Active.2 {
+@Minimum spacing of active areas =  0.08
+EXTERNAL active < 0.08
+}
+
+Active.3 {
+@Minimum well enclosure of active = 0.055
+ENCLOSURE active well < 0.055
+}
+
+Active.4 {
+@Active must be inside well
+NOT active well
+}
+
+Implant.1 {
+@Minimum spacing of implant to gate = 0.07
+EXTERNAL implant gate < 0.07
+}
+
+Implant.2 {
+@Minimum spacing of implant to contact = 0.025
+EXTERNAL implant contact < 0.025
+}
+
+Implant.3 {
+@Minimum spacing of implant = 0.045
+EXTERNAL implant < 0.045
+}
+
+Implant.4 {
+@Minimum width of implant = 0.045
+INTERNAL implant < 0.045
+}
+
+Contact.1 {
+@Minimum width of contact = 0.065
+INTERNAL contact < 0.065
+}
+
+Contact.2 {
+@Minimum spacing of contact = 0.075
+EXTERNAL contact < 0.075
+}
+
+Contact.3 {
+@Contact must be inside active or poly
+NOT contact contactenc
+}
+
+Contact.4 {
+@Minimum active enclosure of contact = 0.005
+ENCLOSURE contact active < 0.005
+}
+
+Contact.5 {
+@Minimum poly enclosure of contact = 0.005
+ENCLOSURE contact poly < 0.005
+}
+
+Contact.6 {
+@Minimum spacing of contact to gate = 0.035
+EXTERNAL gate contact < 0.035
+}
+
+Contact.7 {
+@Minimum spacing of contact to field poly = 0.09
+EXTERNAL gate fieldpoly < 0.09
+}
+
+Metal1.1 {
+@Minimum width of metal1 = 0.065
+INTERNAL metal1 < 0.065
+}
+
+Metal1.2 {
+@Minimum spacing of metal1 = 0.065
+EXTERNAL metal1 < 0.065
+}
+
+Metal1.3 {
+@Contact must be covered by metal1
+NOT contact metal1
+}
+
+Metal1.4 {
+@Minimum area of metal1 = 0.00845
+AREA metal1 < 0.00845
+}
+
+Via1.1 {
+@Minimum width of via1 = 0.065
+INTERNAL via1 < 0.065
+}
+
+Via1.2 {
+@Minimum spacing of via1 = 0.075
+EXTERNAL via1 < 0.075
+}
+
+Via1.3 {
+@Via1 must be inside metal1
+NOT via1 metal1
+}
+
+Via1.4 {
+@Via1 must be inside metal2
+NOT via1 metal2
+}
+
+Metal2.1 {
+@Minimum width of metal2 = 0.07
+INTERNAL metal2 < 0.07
+}
+
+Metal2.2 {
+@Minimum spacing of metal2 = 0.07
+EXTERNAL metal2 < 0.07
+}
+
+Metal2.3 {
+@Minimum enclosure of metal2 around via1
+ENCLOSURE metal2 via1 < 0.0025
+}
+
+Metal2.4 {
+@Minimum area of metal2 = 0.0098
+AREA metal2 < 0.0098
+}
+
+Via2.1 {
+@Minimum width of via2 = 0.07
+INTERNAL via2 < 0.065
+}
+
+Via2.2 {
+@Minimum spacing of via2 = 0.085
+EXTERNAL via2 < 0.075
+}
+
+Via2.3 {
+@Via2 must be inside metal2
+NOT via2 metal2
+}
+
+Via2.4 {
+@Via2 must be inside metal3
+NOT via2 metal3
+}
+
+Metal3.1 {
+@Minimum width of metal3 = 0.07
+INTERNAL metal3 < 0.07
+}
+
+Metal3.2 {
+@Minimum spacing of metal3 = 0.07
+EXTERNAL metal3 < 0.07
+}
+
+Metal3.3 {
+@Minimum enclosure of metal3 around via2
+ENCLOSURE metal3 via2 < 0.0025
+}
+
+Metal3.4 {
+@Minimum area of metal3 = 0.0098
+AREA metal3 < 0.0098
+}
+
+Via3.1 {
+@Minimum width of via3 = 0.07
+INTERNAL via3 < 0.065
+}
+
+Via3.2 {
+@Minimum spacing of via3 = 0.085
+EXTERNAL via3 < 0.075
+}
+
+Via3.3 {
+@Via3 must be inside metal3
+NOT via3 metal3
+}
+
+Via3.4 {
+@Via3 must be inside metal4
+NOT via3 metal4
+}
+
+Metal4.1 {
+@Minimum width of metal4 = 0.14
+INTERNAL metal4 < 0.14
+}
+
+Metal4.2 {
+@Minimum spacing of metal4 = 0.14
+EXTERNAL metal4 < 0.14
+}
+
+Metal4.3 {
+@Minimum enclosure of metal4 around via3
+ENCLOSURE metal4 via3 < 0.0025
+}
+
+Metal4.4 {
+@Minimum area of metal4 = 0.011250
+AREA metal4 < 0.011250
+}
+
+Via4.1 {
+@Minimum width of via4 = 0.14
+INTERNAL via4 < 0.14
+}
+
+Via4.2 {
+@Minimum spacing of via4 = 0.16
+EXTERNAL via4 < 0.14
+}
+
+Via4.3 {
+@Via4 must be inside metal4
+NOT via4 metal4
+}
+
+Via4.4 {
+@Via4 must be inside metal5
+NOT via4 metal5
+}
+
+Metal5.1 {
+@Minimum width of metal5 = 0.14
+INTERNAL metal5 < 0.14
+}
+
+Metal5.2 {
+@Minimum spacing of metal5 = 0.14
+EXTERNAL metal5 < 0.14
+}
+
+Metal5.3 {
+@Minimum enclosure of metal5 around via4
+ENCLOSURE metal5 via4 < 0.0025
+}
+
+Metal5.4 {
+@Minimum area of metal5 = 0.011250
+AREA metal5 < 0.011250
+}
+
+Via5.1 {
+@Minimum width of via5 = 0.14
+INTERNAL via5 < 0.14
+}
+
+Via5.2 {
+@Minimum spacing of via5 = 0.16
+EXTERNAL via5 < 0.14
+}
+
+Via5.3 {
+@Via5 must be inside metal5
+NOT via5 metal5
+}
+
+Via5.4 {
+@Via5 must be inside metal6
+NOT via5 metal6
+}
+
+Metal6.1 {
+@Minimum width of metal6 = 0.14
+INTERNAL metal6 < 0.14
+}
+
+Metal6.2 {
+@Minimum spacing of metal6 = 0.14
+EXTERNAL metal6 < 0.14
+}
+
+Metal6.3 {
+@Minimum enclosure of metal6 around via5
+ENCLOSURE metal6 via5 < 0.0025
+}
+
+Metal6.4 {
+@Minimum area of metal6 = 0.0098
+AREA metal6 < 0.011250
+}
+
+Via6.1 {
+@Minimum width of via6 = 0.14
+INTERNAL via6 < 0.14
+}
+
+Via6.2 {
+@Minimum spacing of via6 = 0.16
+EXTERNAL via6 < 0.14
+}
+
+Via6.3 {
+@Via6 must be inside metal6
+NOT via6 metal6
+}
+
+Via6.4 {
+@Via6 must be inside metal7
+NOT via6 metal7
+}
+
+Metal7.1 {
+@Minimum width of metal7 = 0.4
+INTERNAL metal7 < 0.4
+}
+
+Metal7.2 {
+@Minimum spacing of metal7 = 0.4
+EXTERNAL metal7 < 0.4
+}
+
+Metal7.3 {
+@Minimum enclosure of metal7 around via6
+ENCLOSURE metal7 via6 < 0.0025
+}
+
+Metal7.4 {
+@Minimum area of metal7 = 0.02
+AREA metal7 < 0.02
+}
+
+Via7.1 {
+@Minimum width of via7 = 0.4
+INTERNAL via7 < 0.4
+}
+
+Via7.2 {
+@Minimum spacing of via7 = 0.44
+EXTERNAL via7 < 0.44
+}
+
+Via7.3 {
+@Via7 must be inside metal7
+NOT via7 metal7
+}
+
+Via7.4 {
+@Via7 must be inside metal8
+NOT via7 metal8
+}
+
+Metal8.1 {
+@Minimum width of metal8 = 0.4
+INTERNAL metal8 < 0.4
+}
+
+Metal8.2 {
+@Minimum spacing of metal8 = 0.4
+EXTERNAL metal8 < 0.4
+}
+
+Metal8.3 {
+@Minimum enclosure of metal8 around via7
+ENCLOSURE metal8 via7 < 0.0025
+}
+
+Metal8.4 {
+@Minimum area of metal8 = 0.02
+AREA metal8 < 0.02
+}
+
+Via8.1 {
+@Minimum width of via8 = 0.4
+INTERNAL via8 < 0.4
+}
+
+Via8.2 {
+@Minimum spacing of via8 = 0.44
+EXTERNAL via8 < 0.44
+}
+
+Via8.3 {
+@Via8 must be inside metal8
+NOT via8 metal8
+}
+
+Via8.4 {
+@Via8 must be inside metal9
+NOT via8 metal9
+}
+
+Metal9.1 {
+@Minimum width of metal9 = 0.8
+INTERNAL metal9 < 0.8
+}
+
+Metal9.2 {
+@Minimum spacing of metal9 = 0.8
+EXTERNAL metal9 < 0.8
+}
+
+Metal9.3 {
+@Minimum enclosure of metal9 around via8
+ENCLOSURE metal9 via8 < 0.0025
+}
+
+Metal9.4 {
+@Minimum area of metal9 = 1.28
+AREA metal9 < 1.28
+}
+
+Via9.1 {
+@Minimum width of via9 = 0.8
+INTERNAL via9 < 0.8
+}
+
+Via9.2 {
+@Minimum spacing of via9 = 0.88
+EXTERNAL via9 < 0.88
+}
+
+Via9.3 {
+@Via9 must be inside metal9
+NOT via9 metal9
+}
+
+Via9.4 {
+@Via9 must be inside metal10
+NOT via9 metal10
+}
+
+Metal10.1 {
+@Minimum width of metal10 = 0.8
+INTERNAL metal10 < 0.8
+}
+
+Metal10.2 {
+@Minimum spacing of metal10 = 0.8
+EXTERNAL metal10 < 0.8
+}
+
+Metal10.3 {
+@Minimum enclosure of metal10 around via9
+ENCLOSURE metal10 via9 < 0.0025
+}
+
+Metal10.4 {
+@Minimum area of metal10 = 1.28
+AREA metal10 < 1.28
+}
+
+
+
+
+/////Variable Metal widths
+
+L111 = SIZE metal1 BY 0.045 UNDEROVER
+L112 = AND L111 metal1
+L113 = COINCIDENT EDGE metal1 L112
+L114 = LENGTH L113 >= 0.3
+Metal1.5 {
+@Minimum spacing of metal1 wider than 0.09 & longer than 0.3 = 0.09
+EXTERNAL L114 < 0.09
+}
+
+L115 = SIZE metal1 BY 0.135 UNDEROVER
+L116 = AND L115 metal1
+L117 = COINCIDENT EDGE metal1 L116
+L118 = LENGTH L117 >= 0.9
+Metal1.6 {
+@Minimum spacing of metal1 wider than 0.27 & longer than 0.9 = 0.27
+EXTERNAL L118 < 0.27
+}
+
+L119 = SIZE metal1 BY 0.25 UNDEROVER
+L120 = AND L119 metal1
+L121 = COINCIDENT EDGE metal1 L120
+L122 = LENGTH L121 >= 1.8
+Metal1.7 {
+@Minimum spacing of metal1 wider than 0.5 & longer than 1.8 = 0.5
+EXTERNAL L122 < 0.5
+}
+
+L123 = SIZE metal1 BY 0.45 UNDEROVER
+L124 = AND L123 metal1
+L125 = COINCIDENT EDGE metal1 L124
+L126 = LENGTH L125 >= 2.7
+Metal1.8 {
+@Minimum spacing of metal1 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L126 < 0.9
+}
+
+L127 = SIZE metal1 BY 0.75 UNDEROVER
+L128 = AND L127 metal1
+L129 = COINCIDENT EDGE metal1 L128
+L130 = LENGTH L129 >= 4.0
+Metal1.9 {
+@Minimum spacing of metal1 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L130 < 1.5
+}
+
+L211 = SIZE metal2 BY 0.045 UNDEROVER
+L212 = AND L211 metal2
+L213 = COINCIDENT EDGE metal2 L212
+L214 = LENGTH L213 >= 0.3
+Metal2.5 {
+@Minimum spacing of metal2 wider than 0.09 & longer than 0.3 = 0.09
+EXTERNAL L214 < 0.09
+}
+
+L215 = SIZE metal2 BY 0.135 UNDEROVER
+L216 = AND L215 metal2
+L217 = COINCIDENT EDGE metal2 L216
+L218 = LENGTH L217 >= 0.9
+Metal2.6 {
+@Minimum spacing of metal2 wider than 0.27 & longer than 0.9 = 0.27
+EXTERNAL L218 < 0.27
+}
+
+L219 = SIZE metal2 BY 0.25 UNDEROVER
+L220 = AND L219 metal2
+L221 = COINCIDENT EDGE metal2 L220
+L222 = LENGTH L221 >= 1.8
+Metal2.7 {
+@Minimum spacing of metal2 wider than 0.5 & longer than 1.8 = 0.5
+EXTERNAL L222 < 0.5
+}
+
+L223 = SIZE metal2 BY 0.45 UNDEROVER
+L224 = AND L223 metal2
+L225 = COINCIDENT EDGE metal2 L224
+L226 = LENGTH L225 >= 2.7
+Metal2.8 {
+@Minimum spacing of metal2 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L226 < 0.9
+}
+
+L227 = SIZE metal2 BY 0.75 UNDEROVER
+L228 = AND L227 metal2
+L229 = COINCIDENT EDGE metal2 L228
+L230 = LENGTH L229 >= 4.0
+Metal2.9 {
+@Minimum spacing of metal2 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L230 < 1.5
+}
+
+L311 = SIZE metal3 BY 0.045 UNDEROVER
+L312 = AND L311 metal3
+L313 = COINCIDENT EDGE metal3 L312
+L314 = LENGTH L313 >= 0.3
+Metal3.5 {
+@Minimum spacing of metal3 wider than 0.09 & longer than 0.3 = 0.09
+EXTERNAL L314 < 0.09
+}
+
+L315 = SIZE metal3 BY 0.135 UNDEROVER
+L316 = AND L315 metal3
+L317 = COINCIDENT EDGE metal3 L316
+L318 = LENGTH L317 >= 0.9
+Metal3.6 {
+@Minimum spacing of metal3 wider than 0.27 & longer than 0.9 = 0.27
+EXTERNAL L318 < 0.27
+}
+
+L319 = SIZE metal3 BY 0.25 UNDEROVER
+L320 = AND L319 metal3
+L321 = COINCIDENT EDGE metal3 L320
+L322 = LENGTH L321 >= 1.8
+Metal3.7 {
+@Minimum spacing of metal3 wider than 0.5 & longer than 1.8 = 0.5
+EXTERNAL L322 < 0.5
+}
+
+L323 = SIZE metal3 BY 0.45 UNDEROVER
+L324 = AND L323 metal3
+L325 = COINCIDENT EDGE metal3 L324
+L326 = LENGTH L325 >= 2.7
+Metal3.8 {
+@Minimum spacing of metal3 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L326 < 0.9
+}
+
+L327 = SIZE metal3 BY 0.75 UNDEROVER
+L328 = AND L327 metal3
+L329 = COINCIDENT EDGE metal3 L328
+L330 = LENGTH L329 >= 4.0
+Metal3.9 {
+@Minimum spacing of metal3 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L330 < 1.5
+}
+
+L415 = SIZE metal4 BY 0.135 UNDEROVER
+L416 = AND L415 metal4
+L417 = COINCIDENT EDGE metal4 L416
+L418 = LENGTH L417 >= 0.9
+Metal4.5 {
+@Minimum spacing of metal4 wider than 0.27 & longer than 0.9 = 0.27
+EXTERNAL L418 < 0.27
+}
+
+L419 = SIZE metal4 BY 0.25 UNDEROVER
+L420 = AND L419 metal4
+L421 = COINCIDENT EDGE metal4 L420
+L422 = LENGTH L421 >= 1.8
+Metal4.6 {
+@Minimum spacing of metal4 wider than 0.5 & longer than 1.8 = 0.5
+EXTERNAL L422 < 0.5
+}
+
+L423 = SIZE metal4 BY 0.45 UNDEROVER
+L424 = AND L423 metal4
+L425 = COINCIDENT EDGE metal4 L424
+L426 = LENGTH L425 >= 2.7
+Metal4.7 {
+@Minimum spacing of metal4 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L426 < 0.9
+}
+
+L427 = SIZE metal4 BY 0.75 UNDEROVER
+L428 = AND L427 metal4
+L429 = COINCIDENT EDGE metal4 L428
+L430 = LENGTH L429 >= 4.0
+Metal4.8 {
+@Minimum spacing of metal4 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L430 < 1.5
+}
+
+L515 = SIZE metal5 BY 0.135 UNDEROVER
+L516 = AND L515 metal5
+L517 = COINCIDENT EDGE metal5 L516
+L518 = LENGTH L517 >= 0.9
+Metal5.5 {
+@Minimum spacing of metal5 wider than 0.27 & longer than 0.9 = 0.27
+EXTERNAL L518 < 0.27
+}
+
+L519 = SIZE metal5 BY 0.25 UNDEROVER
+L520 = AND L519 metal5
+L521 = COINCIDENT EDGE metal5 L520
+L522 = LENGTH L521 >= 1.8
+Metal5.6 {
+@Minimum spacing of metal5 wider than 0.5 & longer than 1.8 = 0.5
+EXTERNAL L522 < 0.5
+}
+
+L523 = SIZE metal5 BY 0.45 UNDEROVER
+L524 = AND L523 metal5
+L525 = COINCIDENT EDGE metal5 L524
+L526 = LENGTH L525 >= 2.7
+Metal5.7 {
+@Minimum spacing of metal5 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L526 < 0.9
+}
+
+L527 = SIZE metal5 BY 0.75 UNDEROVER
+L528 = AND L527 metal5
+L529 = COINCIDENT EDGE metal5 L528
+L530 = LENGTH L529 >= 4.0
+Metal5.8 {
+@Minimum spacing of metal5 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L530 < 1.5
+}
+
+L615 = SIZE metal6 BY 0.135 UNDEROVER
+L616 = AND L615 metal6
+L617 = COINCIDENT EDGE metal6 L616
+L618 = LENGTH L617 >= 0.9
+Metal6.5 {
+@Minimum spacing of metal6 wider than 0.27 & longer than 0.9 = 0.27
+EXTERNAL L618 < 0.27
+}
+
+L619 = SIZE metal6 BY 0.25 UNDEROVER
+L620 = AND L619 metal6
+L621 = COINCIDENT EDGE metal6 L620
+L622 = LENGTH L621 >= 1.8
+Metal6.6 {
+@Minimum spacing of metal6 wider than 0.5 & longer than 1.8 = 0.5
+EXTERNAL L622 < 0.5
+}
+
+L623 = SIZE metal6 BY 0.45 UNDEROVER
+L624 = AND L623 metal6
+L625 = COINCIDENT EDGE metal6 L624
+L626 = LENGTH L625 >= 2.7
+Metal6.7 {
+@Minimum spacing of metal6 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L626 < 0.9
+}
+
+L627 = SIZE metal6 BY 0.75 UNDEROVER
+L628 = AND L627 metal6
+L629 = COINCIDENT EDGE metal6 L628
+L630 = LENGTH L629 >= 4.0
+Metal6.8 {
+@Minimum spacing of metal6 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L630 < 1.5
+}
+
+L719 = SIZE metal7 BY 0.25 UNDEROVER
+L720 = AND L719 metal7
+L721 = COINCIDENT EDGE metal7 L720
+L722 = LENGTH L721 >= 1.8
+Metal7.5 {
+@Minimum spacing of metal7 wider than 0.5 & longer than 1.8 = 0.5
+EXTERNAL L722 < 0.5
+}
+
+L723 = SIZE metal7 BY 0.45 UNDEROVER
+L724 = AND L723 metal7
+L725 = COINCIDENT EDGE metal7 L724
+L726 = LENGTH L725 >= 2.7
+Metal7.6 {
+@Minimum spacing of metal7 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L726 < 0.9
+}
+
+L727 = SIZE metal7 BY 0.75 UNDEROVER
+L728 = AND L727 metal7
+L729 = COINCIDENT EDGE metal7 L728
+L730 = LENGTH L729 >= 4.0
+Metal7.7 {
+@Minimum spacing of metal7 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L730 < 1.5
+}
+
+
+L819 = SIZE metal8 BY 0.25 UNDEROVER
+L820 = AND L819 metal8
+L821 = COINCIDENT EDGE metal8 L820
+L822 = LENGTH L821 >= 1.8
+Metal8.5 {
+@Minimum spacing of metal8 wider than 0.5 & longer than 1.8 = 0.5
+EXTERNAL L822 < 0.5
+}
+
+L823 = SIZE metal8 BY 0.45 UNDEROVER
+L824 = AND L823 metal8
+L825 = COINCIDENT EDGE metal8 L824
+L826 = LENGTH L825 >= 2.7
+Metal8.6 {
+@Minimum spacing of metal8 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L826 < 0.9
+}
+
+L827 = SIZE metal8 BY 0.75 UNDEROVER
+L828 = AND L827 metal8
+L829 = COINCIDENT EDGE metal8 L828
+L830 = LENGTH L829 >= 4.0
+Metal8.7 {
+@Minimum spacing of metal8 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L830 < 1.5
+}
+
+L923 = SIZE metal9 BY 0.45 UNDEROVER
+L924 = AND L923 metal9
+L925 = COINCIDENT EDGE metal9 L924
+L926 = LENGTH L925 >= 2.7
+Metal9.5 {
+@Minimum spacing of metal9 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L926 < 0.9
+}
+
+L927 = SIZE metal9 BY 0.75 UNDEROVER
+L928 = AND L927 metal9
+L929 = COINCIDENT EDGE metal9 L928
+L930 = LENGTH L929 >= 4.0
+Metal9.6 {
+@Minimum spacing of metal9 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L930 < 1.5
+}
+
+L1023 = SIZE metal10 BY 0.45 UNDEROVER
+L1024 = AND L1023 metal10
+L1025 = COINCIDENT EDGE metal10 L1024
+L1026 = LENGTH L1025 >= 2.7
+Metal10.5 {
+@Minimum spacing of metal10 wider than 0.9 & longer than 2.7 = 0.9
+EXTERNAL L1026 < 0.9
+}
+
+L1027 = SIZE metal10 BY 0.75 UNDEROVER
+L1028 = AND L1027 metal10
+L1029 = COINCIDENT EDGE metal10 L1028
+L1030 = LENGTH L1029 >= 4.0
+Metal10.6 {
+@Minimum spacing of metal10 wider than 1.5 & longer than 4.0 = 1.5
+EXTERNAL L1030 < 1.5
+}
+
+
+--- STANDARD VERIFICATION RULE FILE COMPILATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3
+
+--- CALIBRE_* ENVIRONMENT VARIABLES:
+
+CALIBRE_32BIT_CAPABLE=1
+CALIBRE_64BIT_CAPABLE=1
+CALIBRE_BASE_PKG=/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/calibre_base
+CALIBRE_HOME=/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26
+CALIBRE_PREFERRED_WIDTH=32
+CALIBRE_READDB_LD_LIBRARY_PATH=/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_lib/lib64:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_lib/lib32:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_comp/8.4/lib/64:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_comp/8.4/lib/32:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/umc_libs/lib/lnx32:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_comp/8.4/lib/64:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv/lib64:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv_comp/8.4/lib/32:/usr/local/Mentor/Calibre2011/x86_cal_2011.2_34.26/pkgs/icv/lib32
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                  CALIBRE::DRC-H - LICENSING MODULE                   -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+
+//  Applying licensing policy...
+//  mgc_s license acquired.
+//  mgc_s license acquired.
+
+//  Licensed Products
+//  -----------------
+//  Base products running on 1 core:
+//  - DRC (Hierarchical)
+
+--- CALIBRE::DRC-H LICENSING MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                   CALIBRE LAYOUT DATA INPUT MODULE                   -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- LAYOUT SYSTEM = GDS
+--- LAYOUT MAGNIFICATION = AUTO
+
+--------------------------------------------------------------------------------
+-----                     GDS FILE SUMMARY INFORMATION                     -----
+--------------------------------------------------------------------------------
+
+GDS FILENAME:        /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/outputs/final/transceiver_top_pg.gds
+GDS VERSION:         5
+LIBRARY NAME:        /home/ahesham/PacketGuard-RTL2GDSII/PacketGua
+LAST MODIFIED:       ON 2018/12/26 AT 0:15:28
+LAST ACCESSED:       ON 2018/12/26 AT 0:15:28
+DATABASE PRECISION:  0.0001 user units per database unit
+PHYSICAL PRECISION:  1e-10 meters per database unit
+MAGNIFICATION:       1
+
+--------------------------------------------------------------------------------
+-----                 GDS INPUT DATA FOR INDIVIDUAL CELLS                  -----
+--------------------------------------------------------------------------------
+     CELL NAME                  PLACEMENTS   ARRAYS   POLYGONS    PATHS    TEXTS
+--------------------------------------------------------------------------------
+FILLCELL_X16                             0        0          2        0        2
+AND2_X1                                  0        0          5        0        5
+AND3_X1                                  0        0          6        0        6
+INV_X1                                   0        0          4        0        4
+INV_X2                                   0        0          4        0        4
+OR2_X1                                   0        0          5        0        5
+DFFR_X1                                  0        0          7        0        7
+DFFS_X1                                  0        0          7        0        7
+DFFR_X2                                  0        0          7        0        7
+AOI21_X1                                 0        0          6        0        6
+AOI22_X1                                 0        0          7        0        7
+NOR2_X1                                  0        0          5        0        5
+NOR2_X2                                  0        0          5        0        5
+NOR3_X1                                  0        0          6        0        6
+NOR2_X4                                  0        0          5        0        5
+MUX2_X1                                  0        0          6        0        6
+DFFRS_X1                                 0        0          8        0        8
+OAI21_X1                                 0        0          6        0        6
+OAI22_X1                                 0        0          7        0        7
+NAND2_X1                                 0        0          5        0        5
+NAND3_X1                                 0        0          6        0        6
+XOR2_X1                                  0        0          5        0        5
+XOR2_X2                                  0        0          5        0        5
+OAI211_X1                                0        0          7        0        7
+CLKBUF_X1                                0        0          4        0        4
+LOGIC1_X1                                0        0          3        0        3
+transceiver_top_pg                    2108        0         60     2390       60
+XNOR2_X1                                 0        0          5        0        5
+XNOR2_X2                                 0        0          5        0        5
+TAP                                      0        0          2        0        2
+FILLCELL_X2                              0        0          2        0        2
+FILLCELL_X4                              0        0          2        0        2
+FILLCELL_X8                              0        0          2        0        2
+FILLCELL_X32                             0        0          2        0        2
+$$VIA12                                  0        0          3        0        0
+$$VIA23                                  0        0          3        0        0
+$$VIA34                                  0        0          3        0        0
+$$VIA45                                  0        0          3        0        0
+$$VIA67                                  0        0          3        0        0
+$$VIA78                                  0        0          3        0        0
+$$VIA45_3000_3000_2_1                    0        0          4        0        0
+$$VIA56_3000_3000_2_1                    0        0          4        0        0
+$$VIA34_1550_1550_3_1                    0        0          5        0        0
+$$VIA12_1400_1400_3_1                    0        0          5        0        0
+$$VIA23_1550_1550_3_1                    0        0          5        0        0
+
+--------------------------------------------------------------------------------
+-----                     GDS FILE SUMMARY INFORMATION                     -----
+--------------------------------------------------------------------------------
+
+GDS FILENAME:        /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/gds/NangateOpenCellLibrary.gds
+GDS VERSION:         5
+LIBRARY NAME:        NangateOpenCellLibrary.gds__saving
+LAST MODIFIED:       ON 2018/3/9 AT 16:21:9
+LAST ACCESSED:       ON 2018/3/9 AT 16:21:9
+DATABASE PRECISION:  0.0001 user units per database unit
+PHYSICAL PRECISION:  1e-10 meters per database unit
+MAGNIFICATION:       1
+
+--------------------------------------------------------------------------------
+-----                 GDS INPUT DATA FOR INDIVIDUAL CELLS                  -----
+--------------------------------------------------------------------------------
+     CELL NAME                  PLACEMENTS   ARRAYS   POLYGONS    PATHS    TEXTS
+--------------------------------------------------------------------------------
+TAP                                      0        0         11        0        6
+AND2_X1                                  0        0         31        0        9
+AND2_X2                                  0        0         36        0        9
+AND2_X4                                  0        0         51        0        9
+AND3_X1                                  0        0         36        0       10
+AND3_X2                                  0        0         41        0       10
+AND3_X4                                  0        0         60        0       10
+AND4_X1                                  0        0         41        0       11
+AND4_X2                                  0        0         46        0       11
+AND4_X4                                  0        0         61        0       11
+ANTENNA_X1                               0        0         12        0        7
+AOI211_X1                                0        0         38        0       11
+AOI211_X2                                0        0         52        0       11
+AOI211_X4                                0        0         66        0       11
+AOI21_X1                                 0        0         34        0       10
+AOI21_X2                                 0        0         40        0       10
+AOI21_X4                                 0        0         63        0       10
+AOI221_X1                                0        0         46        0       12
+AOI221_X2                                0        0         55        0       12
+AOI221_X4                                0        0         77        0       12
+AOI222_X1                                0        0         54        0       13
+AOI222_X2                                0        0         77        0       13
+AOI222_X4                                0        0         80        0       13
+AOI22_X1                                 0        0         38        0       11
+AOI22_X2                                 0        0         54        0       11
+AOI22_X4                                 0        0         80        0       11
+BUF_X1                                   0        0         26        0        8
+BUF_X16                                  0        0        102        0        8
+BUF_X2                                   0        0         31        0        8
+BUF_X32                                  0        0        180        0        8
+BUF_X4                                   0        0         44        0        8
+BUF_X8                                   0        0         68        0        8
+CLKBUF_X1                                0        0         25        0        8
+CLKBUF_X2                                0        0         28        0        8
+CLKBUF_X3                                0        0         31        0        8
+DFFRS_X1                                 0        0        105        0       12
+DFFRS_X2                                 0        0        111        0       12
+DFFR_X1                                  0        0         94        0       11
+DFFR_X2                                  0        0         97        0       11
+DFFS_X1                                  0        0         93        0       11
+DFFS_X2                                  0        0         90        0       11
+DFF_X1                                   0        0         80        0       10
+DFF_X2                                   0        0         89        0       10
+DLH_X1                                   0        0         54        0        9
+DLH_X2                                   0        0         57        0        9
+DLL_X1                                   0        0         52        0        9
+DLL_X2                                   0        0         56        0        9
+FA_X1                                    0        0         83        0       11
+FILLCELL_X1                              0        0          7        0        6
+FILLCELL_X16                             0        0          7        0        6
+FILLCELL_X2                              0        0          7        0        6
+FILLCELL_X32                             0        0          7        0        6
+FILLCELL_X4                              0        0          7        0        6
+FILLCELL_X8                              0        0          7        0        6
+HA_X1                                    0        0         52        0       10
+INV_X1                                   0        0         21        0        8
+INV_X16                                  0        0         68        0        8
+INV_X2                                   0        0         25        0        8
+INV_X32                                  0        0        120        0        8
+INV_X4                                   0        0         33        0        8
+INV_X8                                   0        0         49        0        8
+LOGIC0_X1                                0        0         17        0        7
+LOGIC1_X1                                0        0         17        0        7
+MUX2_X1                                  0        0         44        0       10
+MUX2_X2                                  0        0         51        0       10
+NAND2_X1                                 0        0         26        0        9
+NAND2_X2                                 0        0         33        0        9
+NAND2_X4                                 0        0         48        0        9
+NAND3_X1                                 0        0         31        0       10
+NAND3_X2                                 0        0         41        0       10
+NAND3_X4                                 0        0         57        0       10
+NAND4_X1                                 0        0         36        0       11
+NAND4_X2                                 0        0         46        0       11
+NAND4_X4                                 0        0         89        0       11
+NOR2_X1                                  0        0         26        0        9
+NOR2_X2                                  0        0         30        0        9
+NOR2_X4                                  0        0         41        0        9
+NOR3_X1                                  0        0         30        0       10
+NOR3_X2                                  0        0         37        0       10
+NOR3_X4                                  0        0         79        0       10
+NOR4_X1                                  0        0         35        0       11
+NOR4_X2                                  0        0         43        0       11
+NOR4_X4                                  0        0         99        0       11
+OAI211_X1                                0        0         38        0       11
+OAI211_X2                                0        0         50        0       11
+OAI211_X4                                0        0         74        0       11
+OAI21_X1                                 0        0         33        0       10
+OAI21_X2                                 0        0         41        0       10
+OAI21_X4                                 0        0         59        0       10
+OAI221_X1                                0        0         45        0       12
+OAI221_X2                                0        0         56        0       12
+OAI221_X4                                0        0         73        0       12
+OAI222_X1                                0        0         51        0       13
+OAI222_X2                                0        0         69        0       13
+OAI222_X4                                0        0         77        0       13
+OAI22_X1                                 0        0         36        0       11
+OAI22_X2                                 0        0         49        0       11
+OAI22_X4                                 0        0         70        0       11
+OAI33_X1                                 0        0         44        0       13
+OR2_X1                                   0        0         30        0        9
+OR2_X2                                   0        0         36        0        9
+OR2_X4                                   0        0         51        0        9
+OR3_X1                                   0        0         34        0       10
+OR3_X2                                   0        0         40        0       10
+OR3_X4                                   0        0         56        0       10
+OR4_X1                                   0        0         38        0       11
+OR4_X2                                   0        0         45        0       11
+OR4_X4                                   0        0         64        0       11
+SDFFRS_X1                                0        0        125        0       14
+SDFFRS_X2                                0        0        128        0       14
+SDFFR_X1                                 0        0        120        0       13
+SDFFR_X2                                 0        0        118        0       13
+SDFFS_X1                                 0        0        122        0       13
+SDFFS_X2                                 0        0        114        0       13
+SDFF_X1                                  0        0        115        0       12
+SDFF_X2                                  0        0        111        0       12
+TBUF_X1                                  0        0         46        0        9
+TBUF_X16                                 0        0         88        0        9
+TBUF_X2                                  0        0         50        0        9
+TBUF_X4                                  0        0         49        0        9
+TBUF_X8                                  0        0         81        0        9
+TINV_X1                                  0        0         31        0        9
+TLAT_X1                                  0        0         67        0       10
+XNOR2_X1                                 0        0         34        0        9
+XNOR2_X2                                 0        0         45        0        9
+XOR2_X1                                  0        0         34        0        9
+XOR2_X2                                  0        0         45        0        9
+CLKGATE_X1                               0        0         63        0        9
+CLKGATE_X2                               0        0         67        0        9
+CLKGATE_X4                               0        0         77        0        9
+CLKGATE_X8                               0        0        108        0        9
+CLKGATETST_X1                            0        0         74        0       10
+CLKGATETST_X2                            0        0         75        0       10
+CLKGATETST_X4                            0        0         90        0       10
+CLKGATETST_X8                            0        0        119        0       10
+
+NOTE: UNUSED geometric data is present on the following layer/datatype pairs:
+    LAYER = 235 DATATYPE = 0
+
+NOTE: The following required simple layers are EMPTY:
+    26
+    27
+    28
+    29
+
+--- LAYOUT DATABASE CONSTRUCTOR COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 2/3/3
+
+CONSTRUCTING HIERARCHICAL DATABASE
+    COPYING LAYOUT DATABASE
+    PROCESSING TEXT
+    ELIMINATING DUPLICATE TEXT
+    ELIMINATING EMPTY CELLS
+    COMPUTING RECTANGULAR EXTENTS
+    ELIMINATING DUPLICATE PLACEMENTS
+    IDENTIFYING TOP LAYER CELLS
+    IDENTIFYING ADDITIONAL TOP LAYER CELLS
+    IDENTIFYING VERY SMALL CELLS
+        $$VIA56_3000_3000_2_1
+        $$VIA45_3000_3000_2_1
+        $$VIA34_1550_1550_3_1
+        $$VIA34
+        $$VIA45
+        $$VIA67
+        $$VIA78
+    CHECKING ACUTE/SKEW/ANGLED/OFFGRID
+    EXPANDING UNIQUE VERY SMALL CELL PLACEMENTS
+    EXPANDING UNIQUE TOP LAYER CELL PLACEMENTS
+    EXPANDING UNIQUE MONO-GEOMETRIC CELL PLACEMENTS
+    COMPUTING RECTILINEAR EXTENTS
+    SORTING PLACEMENTS
+    ELIMINATING DUPLICATE PLACEMENTS
+    EXPANDING UNIQUE TRANSPARENT CELL PLACEMENTS
+    EXPANDING UNIQUE LIGHT-WEIGHT CELL PLACEMENTS
+        XOR2_X2 in transceiver_top_pg at (21.985,6.285)
+        OAI211_X1 in transceiver_top_pg at (21.225,20.285)
+        XOR2_X1 in transceiver_top_pg at (20.085,20.285)
+        NOR3_X1 in transceiver_top_pg at (16.665,21.685)
+        OR2_X1 in transceiver_top_pg at (15.335,23.085)
+        INV_X2 in transceiver_top_pg at (14.765,10.485)
+        NOR2_X2 in transceiver_top_pg at (13.815,16.085)
+        DFFR_X2 in transceiver_top_pg at (12.295,21.685)
+        AND3_X1 in transceiver_top_pg at (12.105,23.085)
+        NOR2_X4 in transceiver_top_pg at (10.205,14.685)
+        DFFRS_X1 in transceiver_top_pg at (5.265,16.085)
+        LOGIC1_X1 in transceiver_top_pg at (4.885,16.085)
+    EXPANDING UNIQUE ROW CELL PLACEMENTS
+    EXPANDING TRIVIAL CELL PLACEMENTS
+    EXPANDING VERY SPARSE ARRAY PLACEMENTS
+    EXPANDING VERY SPARSE CELL PLACEMENTS
+    EXPANDING DENSE OVERLAPS
+    EXPANDING UNIQUE META-CELL PLACEMENTS
+    INJECTING HIERARCHY
+        transceiver_top_pg (priority8)
+    COMPUTING RECTANGULAR EXTENTS
+    COMPUTING RECTILINEAR EXTENTS
+    SORTING PLACEMENTS
+    PUSHING VERY SMALL CELL PLACEMENTS
+    PUSHING TOP LAYER CELL PLACEMENTS
+    COMPUTING CELL-TO-WORLD TRANSFORMS
+    SORTING PLACEMENTS
+    PACKING HIERARCHY
+    COMPUTING PLACEMENT OVERLAP RECORDS
+    COMPUTING CELL OVERLAP AREAS
+    INTERSECTING PLACEMENTS AND OVERLAP AREAS
+HIERARCHICAL DATABASE CONSTRUCTOR COMPLETE.
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3
+
+--------------------------------------------------------------------------------
+-----               TEXT OBJECTS FOR CONNECTIVITY EXTRACTION               -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                TEXT OBJECTS FOR WITH TEXT OPERATIONS                 -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----               TEXT OBJECTS FOR EXPAND TEXT OPERATIONS                -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                  TEXT OBJECTS FOR CAPI OPERATIONS                    -----
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----             LAYER READ SUMMARY (SIMPLE LAYER GEOMETRIES)             -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER      GEOMETRIES                                                    
+--------------------------------------------------------------------------------
+
+  1                     80
+  2                     33
+  3                     33
+  4                     32
+  5                     32
+  9                    134
+  10                   594
+  11                   543
+  12                     4
+  13                  1681
+  14                     4
+  15                   499
+  16                     4
+  17                    85
+  18                     3
+  19                    26
+  20                     2
+  21                     2
+  22                     1
+  23                     6
+  24                     1
+  25                     7
+  26                     0
+  27                     0
+  28                     0
+  29                     0
+
+--------------------------------------------------------------------------------
+-----            LAYER READ SUMMARY (ORIGINAL LAYER GEOMETRIES)            -----
+--------------------------------------------------------------------------------
+ORIGINAL LAYER       INITIAL GEOMETRIES                 FINAL GEOMETRIES        
+--------------------------------------------------------------------------------
+
+  active                  80 (747)                         80 (747)             
+  poly                   134 (1088)                       134 (1088)            
+  pwell                   33 (475)                         33 (475)             
+  nwell                   33 (475)                         33 (475)             
+  pimplant                32 (421)                         32 (421)             
+  nimplant                32 (421)                         32 (421)             
+  metal1                 543 (4512)                       543 (4512)            
+  metal2                1681 (2990)                      1681 (2990)            
+  metal3                 499 (1250)                       499 (1250)            
+  metal4                  85 (279)                         85 (279)             
+  metal5                  26 (132)                         26 (132)             
+  metal6                   2 (76)                           2 (76)              
+  metal7                   6 (88)                           6 (88)              
+  metal8                   7 (52)                           7 (52)              
+  metal9                   0 (0)                            0 (0)               
+  metal10                  0 (0)                            0 (0)               
+  contact                594 (4727)                       594 (4727)            
+  via1                     4 (761)                          4 (761)             
+  via2                     4 (704)                          4 (704)             
+  via3                     4 (203)                          4 (203)             
+  via4                     3 (109)                          3 (109)             
+  via5                     2 (76)                           2 (76)              
+  via6                     1 (38)                           1 (38)              
+  via7                     1 (46)                           1 (46)              
+  via8                     0 (0)                            0 (0)               
+  via9                     0 (0)                            0 (0)               
+
+--------------------------------------------------------------------------------
+-----         LAYER READ SUMMARY (TEXT FOR CONNECTIVITY EXTRACTION)        -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----          LAYER READ SUMMARY (TEXT FOR WITH TEXT OPERATIONS)          -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----         LAYER READ SUMMARY (TEXT FOR EXPAND TEXT OPERATIONS)         -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----            LAYER READ SUMMARY (TEXT FOR CAPI OPERATIONS)             -----
+--------------------------------------------------------------------------------
+SIMPLE LAYER              TEXTS                                                 
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----                      CELL AND PLACEMENT SUMMARY                      -----
+--------------------------------------------------------------------------------
+CELL TYPE                 CELLS           PLACEMENTS       FLAT PLACEMENTS      
+--------------------------------------------------------------------------------
+
+USER                         33                 1701                  2096
+ VERY SMALL                   7                  320                   320
+ TOP LAYER                    0                    0                     0
+  VERY SMALL                  0                    0                     0
+PSEUDO                       15                  188                   237
+TOTAL                        48                 1889                  2333
+
+--------------------------------------------------------------------------------
+-----                   LAYOUT DATA INPUT MODULE SUMMARY                   -----
+--------------------------------------------------------------------------------
+
+--- TOTAL GEOMETRIES READ FROM SIMPLE LAYERS = 3806
+--- TOTAL GEOMETRIES READ FROM ORIGINAL LAYERS = 3806 (19670)
+--- TOTAL GEOMETRIES WRITTEN TO ORIGINAL LAYERS = 3806 (19670)
+--- LVHEAP = 1/3/3
+--- DATABASE EXTENT = [ 0 , 0 ] -> [ 35.27 , 35.2 ]
+--- GEOMETRIC DEPTH = ALL
+--- TEXT DEPTH FOR CONNECTIVITY EXTRACTION = PRIMARY
+--- TOTAL TEXT OBJECTS FOR CONNECTIVITY EXTRACTION = 0 (0)
+--- TOTAL TEXT OBJECTS FOR WITH TEXT OPERATIONS = 0 (0)
+--- TOTAL TEXT OBJECTS FOR EXPAND TEXT OPERATIONS = 0 (0)
+--- TOTAL TEXT OBJECTS FOR CAPI OPERATIONS = 0 (0)
+--- GEOMETRY FLAGGING = ACUTE (NO)  SKEW (NO)  ANGLED (NO)  OFFGRID (NO)
+                        NONSIMPLE POLYGON (NO)  NONSIMPLE PATH (NO)
+--- PRIMARY CELL = transceiver_top_pg
+--- EXCLUDED CELLS =
+
+--- CALIBRE LAYOUT DATA INPUT MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----        CALIBRE::DRC-H - RESULTS DATABASE INITIALIZATION MODULE       -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- GLOBAL DRC RESULTS DATABASE FILE = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results (ASCII)
+--- GLOBAL MAXIMUM RESULTS PER RULECHECK = 1000
+--- GLOBAL MAXIMUM VERTICES PER RESULT POLYGON = 4096
+--- CHECK TEXT MAPPING = COMMENTS + RULE FILE INFORMATION
+--- KEEP EMPTY RULE CHECKS = YES
+--- DRC RESULTS MAGNIFICATION = 1
+--- DRC RESULTS DATABASE PRECISION = 10000
+
+--------------------------------------------------------------------------------
+-----              DRC RULECHECK -> RESULTS DATABASE MAPPING               -----
+--------------------------------------------------------------------------------
+                                                          DATA        MAX    MAX
+RULECHECK            RESULTS DATABASE         TYPE LAYER  TYPE     RESULT VERTEX
+--------------------------------------------------------------------------------
+Well.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Well.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Well.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Poly.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Poly.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Poly.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Poly.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Poly.5               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Poly.6               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Active.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Active.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Active.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Active.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Implant.1            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Implant.2            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Implant.3            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Implant.4            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Contact.1            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Contact.2            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Contact.3            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Contact.4            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Contact.5            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Contact.6            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Contact.7            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via1.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via1.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via1.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via1.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via2.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via2.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via2.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via2.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via3.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via3.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via3.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via3.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal4.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal4.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal4.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal4.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via4.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via4.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via4.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via4.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal5.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal5.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal5.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal5.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via5.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via5.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via5.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via5.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal6.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal6.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal6.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal6.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via6.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via6.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via6.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via6.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal7.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal7.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal7.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal7.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via7.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via7.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via7.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via7.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal8.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal8.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal8.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal8.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via8.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via8.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via8.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via8.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal9.1             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal9.2             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal9.3             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal9.4             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via9.1               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via9.2               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via9.3               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Via9.4               /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal10.1            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal10.2            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal10.3            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal10.4            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.7             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.8             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal1.9             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.7             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.8             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal2.9             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.7             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.8             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal3.9             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal4.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal4.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal4.7             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal4.8             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal5.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal5.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal5.7             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal5.8             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal6.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal6.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal6.7             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal6.8             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal7.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal7.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal7.7             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal8.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal8.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal8.7             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal9.5             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal9.6             /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal10.5            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+Metal10.6            /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results
+                                             ASCII   N/A   N/A       1000   4096
+
+--- CALIBRE::DRC-H RESULTS DATABASE INITIALIZATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----                   CALIBRE::DRC-H - EXECUTIVE MODULE                  -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+nwell = OR nwell
+----------------
+nwell (HIER TYP=1 CFG=1 HGC=28 FGC=470 HEC=120 FEC=1888 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 1 OF 316  ELAPSED TIME = 1
+
+Original Layer nwell DELETED -- LVHEAP = 1/3/3
+
+pwell = OR pwell
+----------------
+pwell (HIER TYP=1 CFG=1 HGC=30 FGC=472 HEC=120 FEC=1888 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 2 OF 316  ELAPSED TIME = 1
+
+Original Layer pwell DELETED -- LVHEAP = 1/3/3
+
+Well.1::<1> = nwell AND pwell
+-----------------------------
+Well.1::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 3 OF 316  ELAPSED TIME = 1
+
+Layer Well.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Well.1 COMPLETED. Number of Results = 0 (0)
+
+Well.2::<1> = EXT nwell pwell < 0.225
+-------------------------------------
+Well.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 4 OF 316  ELAPSED TIME = 1
+
+Layer Well.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Well.2 COMPLETED. Number of Results = 0 (0)
+
+well = nwell OR pwell
+---------------------
+well (HIER TYP=1 CFG=1 HGC=28 FGC=470 HEC=120 FEC=1888 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 5 OF 316  ELAPSED TIME = 1
+
+Layer nwell DELETED -- LVHEAP = 1/3/3
+
+Layer pwell DELETED -- LVHEAP = 1/3/3
+
+Well.4::<1> = INT well < 0.2
+----------------------------
+Well.4::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 6 OF 316  ELAPSED TIME = 1
+
+Layer Well.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Well.4 COMPLETED. Number of Results = 0 (0)
+
+poly = OR poly
+--------------
+poly (HIER TYP=1 CFG=1 HGC=134 FGC=1088 HEC=1246 FEC=10102 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 7 OF 316  ELAPSED TIME = 1
+
+Original Layer poly DELETED -- LVHEAP = 1/3/3
+
+Poly.1::<1> = INT poly < 0.05
+-----------------------------
+Poly.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 8 OF 316  ELAPSED TIME = 1
+
+Layer Poly.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Poly.1 COMPLETED. Number of Results = 0 (0)
+
+active = OR active
+------------------
+active (HIER TYP=1 CFG=1 HGC=80 FGC=747 HEC=436 FEC=4080 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 9 OF 316  ELAPSED TIME = 1
+
+Original Layer active DELETED -- LVHEAP = 1/3/3
+
+gate = poly AND active
+----------------------
+gate (HIER TYP=1 CFG=1 HGC=316 FGC=2484 HEC=1264 FEC=9936 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 10 OF 316  ELAPSED TIME = 1
+
+Poly.2::<1> = EXT gate < 0.14
+-----------------------------
+Poly.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 11 OF 316  ELAPSED TIME = 1
+
+Layer Poly.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Poly.2 COMPLETED. Number of Results = 0 (0)
+
+Poly.5::<1> = EXT active poly < 0.05
+Poly.3::<1> = ENC active poly < 0.05
+Poly.4::<1> = ENC poly active < 0.07
+------------------------------------
+Poly.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Poly.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Poly.4::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 14 OF 316  ELAPSED TIME = 1
+
+Layer Poly.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Poly.3 COMPLETED. Number of Results = 0 (0)
+
+Layer Poly.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Poly.4 COMPLETED. Number of Results = 0 (0)
+
+Layer Poly.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Poly.5 COMPLETED. Number of Results = 0 (0)
+
+fieldpoly = poly NOT active
+---------------------------
+fieldpoly (HIER TYP=1 CFG=1 HGC=450 FGC=3572 HEC=2510 FEC=20038 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 15 OF 316  ELAPSED TIME = 1
+
+Poly.6::<1> = EXT fieldpoly < 0.075
+-----------------------------------
+Poly.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 16 OF 316  ELAPSED TIME = 1
+
+Layer Poly.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Poly.6 COMPLETED. Number of Results = 0 (0)
+
+Active.2::<1> = EXT active < 0.08
+Active.1::<1> = INT active < 0.09
+---------------------------------
+Active.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Active.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 18 OF 316  ELAPSED TIME = 1
+
+Layer Active.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Active.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Active.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Active.2 COMPLETED. Number of Results = 0 (0)
+
+Active.3::<1> = ENC active well < 0.055
+---------------------------------------
+Active.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 19 OF 316  ELAPSED TIME = 1
+
+Layer Active.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Active.3 COMPLETED. Number of Results = 0 (0)
+
+Active.4::<1> = active NOT well
+-------------------------------
+Active.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 20 OF 316  ELAPSED TIME = 1
+
+Layer well DELETED -- LVHEAP = 1/3/3
+
+Layer Active.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Active.4 COMPLETED. Number of Results = 0 (0)
+
+nimplant = OR nimplant
+----------------------
+nimplant (HIER TYP=1 CFG=1 HGC=30 FGC=419 HEC=120 FEC=1676 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 21 OF 316  ELAPSED TIME = 1
+
+Original Layer nimplant DELETED -- LVHEAP = 1/3/3
+
+pimplant = OR pimplant
+----------------------
+pimplant (HIER TYP=1 CFG=1 HGC=28 FGC=417 HEC=120 FEC=1676 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 22 OF 316  ELAPSED TIME = 1
+
+Original Layer pimplant DELETED -- LVHEAP = 1/3/3
+
+implant = nimplant OR pimplant
+------------------------------
+implant (HIER TYP=1 CFG=1 HGC=28 FGC=417 HEC=120 FEC=1676 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 23 OF 316  ELAPSED TIME = 1
+
+Layer nimplant DELETED -- LVHEAP = 1/3/3
+
+Layer pimplant DELETED -- LVHEAP = 1/3/3
+
+Implant.1::<1> = EXT implant gate < 0.07
+----------------------------------------
+Implant.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 24 OF 316  ELAPSED TIME = 1
+
+Layer Implant.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Implant.1 COMPLETED. Number of Results = 0 (0)
+
+contact = OR contact
+--------------------
+contact (HIER TYP=1 CFG=1 HGC=594 FGC=4727 HEC=2376 FEC=18908 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 25 OF 316  ELAPSED TIME = 1
+
+Original Layer contact DELETED -- LVHEAP = 1/3/3
+
+Implant.2::<1> = EXT implant contact < 0.025
+--------------------------------------------
+Implant.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 26 OF 316  ELAPSED TIME = 1
+
+Layer Implant.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Implant.2 COMPLETED. Number of Results = 0 (0)
+
+Implant.3::<1> = EXT implant < 0.045
+Implant.4::<1> = INT implant < 0.045
+------------------------------------
+Implant.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Implant.4::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 28 OF 316  ELAPSED TIME = 1
+
+Layer implant DELETED -- LVHEAP = 1/3/3
+
+Layer Implant.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Implant.3 COMPLETED. Number of Results = 0 (0)
+
+Layer Implant.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Implant.4 COMPLETED. Number of Results = 0 (0)
+
+Contact.2::<1> = EXT contact < 0.075
+Contact.1::<1> = INT contact < 0.065
+------------------------------------
+Contact.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Contact.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 30 OF 316  ELAPSED TIME = 1
+
+Layer Contact.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Contact.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Contact.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Contact.2 COMPLETED. Number of Results = 0 (0)
+
+contactenc = active OR poly
+---------------------------
+contactenc (HIER TYP=1 CFG=0 HGC=29 FGC=282 HEC=3077 FEC=25049 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 31 OF 316  ELAPSED TIME = 1
+
+Contact.3::<1> = contact NOT contactenc
+---------------------------------------
+Contact.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 32 OF 316  ELAPSED TIME = 1
+
+Layer contactenc DELETED -- LVHEAP = 1/3/3
+
+Layer Contact.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Contact.3 COMPLETED. Number of Results = 0 (0)
+
+Contact.4::<1> = ENC contact active < 0.005
+-------------------------------------------
+Contact.4::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 33 OF 316  ELAPSED TIME = 1
+
+Layer active DELETED -- LVHEAP = 1/3/3
+
+Layer Contact.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Contact.4 COMPLETED. Number of Results = 0 (0)
+
+Contact.5::<1> = ENC contact poly < 0.005
+-----------------------------------------
+Contact.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 34 OF 316  ELAPSED TIME = 1
+
+Layer poly DELETED -- LVHEAP = 1/3/3
+
+Layer Contact.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Contact.5 COMPLETED. Number of Results = 0 (0)
+
+Contact.6::<1> = EXT gate contact < 0.035
+-----------------------------------------
+Contact.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 35 OF 316  ELAPSED TIME = 1
+
+Layer Contact.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Contact.6 COMPLETED. Number of Results = 0 (0)
+
+Contact.7::<1> = EXT gate fieldpoly < 0.09
+------------------------------------------
+Contact.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 36 OF 316  ELAPSED TIME = 1
+
+Layer gate DELETED -- LVHEAP = 1/3/3
+
+Layer fieldpoly DELETED -- LVHEAP = 1/3/3
+
+Layer Contact.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Contact.7 COMPLETED. Number of Results = 0 (0)
+
+metal1 = OR metal1
+------------------
+metal1 (HIER TYP=1 CFG=1 HGC=317 FGC=2856 HEC=2486 FEC=21696 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 37 OF 316  ELAPSED TIME = 1
+
+Original Layer metal1 DELETED -- LVHEAP = 1/3/3
+
+Metal1.2::<1> = EXT metal1 < 0.065
+Metal1.1::<1> = INT metal1 < 0.065
+----------------------------------
+Metal1.2::<1> (HIER TYP=3 HGC=3 FGC=109 HEC=6 FEC=218)
+Metal1.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 39 OF 316  ELAPSED TIME = 1
+
+Layer Metal1.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal1.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.2 COMPLETED. Number of Results = 3 (109)
+
+Metal1.3::<1> = contact NOT metal1
+----------------------------------
+Metal1.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 40 OF 316  ELAPSED TIME = 1
+
+Layer contact DELETED -- LVHEAP = 1/3/3
+
+Layer Metal1.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.3 COMPLETED. Number of Results = 0 (0)
+
+Metal1.4::<1> = AREA metal1 < 0.00845
+-------------------------------------
+Metal1.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 41 OF 316  ELAPSED TIME = 1
+
+Layer Metal1.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.4 COMPLETED. Number of Results = 0 (0)
+
+via1 = OR via1
+--------------
+via1 (HIER TYP=1 CFG=1 HGC=4 FGC=761 HEC=16 FEC=3044 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 42 OF 316  ELAPSED TIME = 1
+
+Original Layer via1 DELETED -- LVHEAP = 1/3/3
+
+Via1.2::<1> = EXT via1 < 0.075
+Via1.1::<1> = INT via1 < 0.065
+------------------------------
+Via1.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via1.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 44 OF 316  ELAPSED TIME = 1
+
+Layer Via1.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via1.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via1.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via1.2 COMPLETED. Number of Results = 0 (0)
+
+Via1.3::<1> = via1 NOT metal1
+-----------------------------
+Via1.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 45 OF 316  ELAPSED TIME = 1
+
+Layer Via1.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via1.3 COMPLETED. Number of Results = 0 (0)
+
+metal2 = OR metal2
+------------------
+metal2 (HIER TYP=1 CFG=1 HGC=579 FGC=1888 HEC=3642 FEC=8878 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 46 OF 316  ELAPSED TIME = 1
+
+Original Layer metal2 DELETED -- LVHEAP = 1/3/3
+
+Via1.4::<1> = via1 NOT metal2
+-----------------------------
+Via1.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 47 OF 316  ELAPSED TIME = 1
+
+Layer Via1.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via1.4 COMPLETED. Number of Results = 0 (0)
+
+Metal2.2::<1> = EXT metal2 < 0.07
+Metal2.1::<1> = INT metal2 < 0.07
+---------------------------------
+Metal2.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal2.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 49 OF 316  ELAPSED TIME = 1
+
+Layer Metal2.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal2.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.2 COMPLETED. Number of Results = 0 (0)
+
+Metal2.3::<1> = ENC metal2 via1 < 0.0025
+----------------------------------------
+Metal2.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 50 OF 316  ELAPSED TIME = 1
+
+Layer via1 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal2.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.3 COMPLETED. Number of Results = 0 (0)
+
+Metal2.4::<1> = AREA metal2 < 0.0098
+------------------------------------
+Metal2.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 51 OF 316  ELAPSED TIME = 1
+
+Layer Metal2.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.4 COMPLETED. Number of Results = 0 (0)
+
+via2 = OR via2
+--------------
+via2 (HIER TYP=1 CFG=1 HGC=4 FGC=704 HEC=16 FEC=2816 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 52 OF 316  ELAPSED TIME = 1
+
+Original Layer via2 DELETED -- LVHEAP = 1/3/3
+
+Via2.2::<1> = EXT via2 < 0.075
+Via2.1::<1> = INT via2 < 0.065
+------------------------------
+Via2.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via2.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 54 OF 316  ELAPSED TIME = 1
+
+Layer Via2.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via2.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via2.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via2.2 COMPLETED. Number of Results = 0 (0)
+
+Via2.3::<1> = via2 NOT metal2
+-----------------------------
+Via2.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 55 OF 316  ELAPSED TIME = 1
+
+Layer Via2.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via2.3 COMPLETED. Number of Results = 0 (0)
+
+metal3 = OR metal3
+------------------
+metal3 (HIER TYP=1 CFG=1 HGC=321 FGC=1072 HEC=1460 FEC=4464 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 56 OF 316  ELAPSED TIME = 1
+
+Original Layer metal3 DELETED -- LVHEAP = 1/3/3
+
+Via2.4::<1> = via2 NOT metal3
+-----------------------------
+Via2.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 57 OF 316  ELAPSED TIME = 1
+
+Layer Via2.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via2.4 COMPLETED. Number of Results = 0 (0)
+
+Metal3.2::<1> = EXT metal3 < 0.07
+Metal3.1::<1> = INT metal3 < 0.07
+---------------------------------
+Metal3.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal3.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 59 OF 316  ELAPSED TIME = 1
+
+Layer Metal3.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal3.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.2 COMPLETED. Number of Results = 0 (0)
+
+Metal3.3::<1> = ENC metal3 via2 < 0.0025
+----------------------------------------
+Metal3.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 60 OF 316  ELAPSED TIME = 1
+
+Layer via2 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal3.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.3 COMPLETED. Number of Results = 0 (0)
+
+Metal3.4::<1> = AREA metal3 < 0.0098
+------------------------------------
+Metal3.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 61 OF 316  ELAPSED TIME = 1
+
+Layer Metal3.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.4 COMPLETED. Number of Results = 0 (0)
+
+via3 = OR via3
+--------------
+via3 (HIER TYP=1 CFG=1 HGC=4 FGC=203 HEC=16 FEC=812 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 62 OF 316  ELAPSED TIME = 1
+
+Original Layer via3 DELETED -- LVHEAP = 1/3/3
+
+Via3.2::<1> = EXT via3 < 0.075
+Via3.1::<1> = INT via3 < 0.065
+------------------------------
+Via3.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via3.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 64 OF 316  ELAPSED TIME = 1
+
+Layer Via3.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via3.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via3.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via3.2 COMPLETED. Number of Results = 0 (0)
+
+Via3.3::<1> = via3 NOT metal3
+-----------------------------
+Via3.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 65 OF 316  ELAPSED TIME = 1
+
+Layer Via3.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via3.3 COMPLETED. Number of Results = 0 (0)
+
+metal4 = OR metal4
+------------------
+metal4 (HIER TYP=1 CFG=1 HGC=43 FGC=237 HEC=220 FEC=996 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 66 OF 316  ELAPSED TIME = 1
+
+Original Layer metal4 DELETED -- LVHEAP = 1/3/3
+
+Via3.4::<1> = via3 NOT metal4
+-----------------------------
+Via3.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 67 OF 316  ELAPSED TIME = 1
+
+Layer Via3.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via3.4 COMPLETED. Number of Results = 0 (0)
+
+Metal4.2::<1> = EXT metal4 < 0.14
+Metal4.1::<1> = INT metal4 < 0.14
+---------------------------------
+Metal4.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal4.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 69 OF 316  ELAPSED TIME = 1
+
+Layer Metal4.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal4.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal4.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal4.2 COMPLETED. Number of Results = 0 (0)
+
+Metal4.3::<1> = ENC metal4 via3 < 0.0025
+----------------------------------------
+Metal4.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 70 OF 316  ELAPSED TIME = 1
+
+Layer via3 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal4.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal4.3 COMPLETED. Number of Results = 0 (0)
+
+Metal4.4::<1> = AREA metal4 < 0.01125
+-------------------------------------
+Metal4.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 71 OF 316  ELAPSED TIME = 1
+
+Layer Metal4.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal4.4 COMPLETED. Number of Results = 0 (0)
+
+via4 = OR via4
+--------------
+via4 (HIER TYP=1 CFG=1 HGC=3 FGC=109 HEC=12 FEC=436 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 72 OF 316  ELAPSED TIME = 1
+
+Original Layer via4 DELETED -- LVHEAP = 1/3/3
+
+Via4.2::<1> = EXT via4 < 0.14
+Via4.1::<1> = INT via4 < 0.14
+-----------------------------
+Via4.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via4.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 74 OF 316  ELAPSED TIME = 1
+
+Layer Via4.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via4.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via4.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via4.2 COMPLETED. Number of Results = 0 (0)
+
+Via4.3::<1> = via4 NOT metal4
+-----------------------------
+Via4.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 75 OF 316  ELAPSED TIME = 1
+
+Layer Via4.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via4.3 COMPLETED. Number of Results = 0 (0)
+
+metal5 = OR metal5
+------------------
+metal5 (HIER TYP=1 CFG=1 HGC=15 FGC=121 HEC=68 FEC=492 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 76 OF 316  ELAPSED TIME = 1
+
+Original Layer metal5 DELETED -- LVHEAP = 1/3/3
+
+Via4.4::<1> = via4 NOT metal5
+-----------------------------
+Via4.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 77 OF 316  ELAPSED TIME = 1
+
+Layer Via4.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via4.4 COMPLETED. Number of Results = 0 (0)
+
+Metal5.2::<1> = EXT metal5 < 0.14
+Metal5.1::<1> = INT metal5 < 0.14
+---------------------------------
+Metal5.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal5.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 79 OF 316  ELAPSED TIME = 1
+
+Layer Metal5.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal5.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal5.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal5.2 COMPLETED. Number of Results = 0 (0)
+
+Metal5.3::<1> = ENC metal5 via4 < 0.0025
+----------------------------------------
+Metal5.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 80 OF 316  ELAPSED TIME = 1
+
+Layer via4 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal5.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal5.3 COMPLETED. Number of Results = 0 (0)
+
+Metal5.4::<1> = AREA metal5 < 0.01125
+-------------------------------------
+Metal5.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 81 OF 316  ELAPSED TIME = 1
+
+Layer Metal5.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal5.4 COMPLETED. Number of Results = 0 (0)
+
+via5 = OR via5
+--------------
+via5 (HIER TYP=1 CFG=1 HGC=2 FGC=76 HEC=8 FEC=304 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 82 OF 316  ELAPSED TIME = 1
+
+Original Layer via5 DELETED -- LVHEAP = 1/3/3
+
+Via5.2::<1> = EXT via5 < 0.14
+Via5.1::<1> = INT via5 < 0.14
+-----------------------------
+Via5.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via5.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 84 OF 316  ELAPSED TIME = 1
+
+Layer Via5.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via5.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via5.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via5.2 COMPLETED. Number of Results = 0 (0)
+
+Via5.3::<1> = via5 NOT metal5
+-----------------------------
+Via5.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 85 OF 316  ELAPSED TIME = 1
+
+Layer Via5.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via5.3 COMPLETED. Number of Results = 0 (0)
+
+metal6 = OR metal6
+------------------
+metal6 (HIER TYP=1 CFG=1 HGC=2 FGC=76 HEC=8 FEC=304 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 86 OF 316  ELAPSED TIME = 1
+
+Original Layer metal6 DELETED -- LVHEAP = 1/3/3
+
+Via5.4::<1> = via5 NOT metal6
+-----------------------------
+Via5.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 87 OF 316  ELAPSED TIME = 1
+
+Layer Via5.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via5.4 COMPLETED. Number of Results = 0 (0)
+
+Metal6.2::<1> = EXT metal6 < 0.14
+Metal6.1::<1> = INT metal6 < 0.14
+---------------------------------
+Metal6.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal6.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 89 OF 316  ELAPSED TIME = 1
+
+Layer Metal6.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal6.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal6.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal6.2 COMPLETED. Number of Results = 0 (0)
+
+Metal6.3::<1> = ENC metal6 via5 < 0.0025
+----------------------------------------
+Metal6.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 90 OF 316  ELAPSED TIME = 1
+
+Layer via5 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal6.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal6.3 COMPLETED. Number of Results = 0 (0)
+
+Metal6.4::<1> = AREA metal6 < 0.01125
+-------------------------------------
+Metal6.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 91 OF 316  ELAPSED TIME = 1
+
+Layer Metal6.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal6.4 COMPLETED. Number of Results = 0 (0)
+
+via6 = OR via6
+--------------
+via6 (HIER TYP=1 CFG=1 HGC=1 FGC=38 HEC=4 FEC=152 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 92 OF 316  ELAPSED TIME = 1
+
+Original Layer via6 DELETED -- LVHEAP = 1/3/3
+
+Via6.2::<1> = EXT via6 < 0.14
+Via6.1::<1> = INT via6 < 0.14
+-----------------------------
+Via6.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via6.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 94 OF 316  ELAPSED TIME = 1
+
+Layer Via6.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via6.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via6.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via6.2 COMPLETED. Number of Results = 0 (0)
+
+Via6.3::<1> = via6 NOT metal6
+-----------------------------
+Via6.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 95 OF 316  ELAPSED TIME = 1
+
+Layer Via6.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via6.3 COMPLETED. Number of Results = 0 (0)
+
+metal7 = OR metal7
+------------------
+metal7 (HIER TYP=1 CFG=1 HGC=6 FGC=88 HEC=24 FEC=352 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 96 OF 316  ELAPSED TIME = 1
+
+Original Layer metal7 DELETED -- LVHEAP = 1/3/3
+
+Via6.4::<1> = via6 NOT metal7
+-----------------------------
+Via6.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 97 OF 316  ELAPSED TIME = 1
+
+Layer Via6.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via6.4 COMPLETED. Number of Results = 0 (0)
+
+Metal7.2::<1> = EXT metal7 < 0.4
+Metal7.1::<1> = INT metal7 < 0.4
+--------------------------------
+Metal7.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal7.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 99 OF 316  ELAPSED TIME = 1
+
+Layer Metal7.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal7.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal7.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal7.2 COMPLETED. Number of Results = 0 (0)
+
+Metal7.3::<1> = ENC metal7 via6 < 0.0025
+----------------------------------------
+Metal7.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 100 OF 316  ELAPSED TIME = 1
+
+Layer via6 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal7.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal7.3 COMPLETED. Number of Results = 0 (0)
+
+Metal7.4::<1> = AREA metal7 < 0.02
+----------------------------------
+Metal7.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 101 OF 316  ELAPSED TIME = 1
+
+Layer Metal7.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal7.4 COMPLETED. Number of Results = 0 (0)
+
+via7 = OR via7
+--------------
+via7 (HIER TYP=1 CFG=1 HGC=1 FGC=46 HEC=4 FEC=184 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 102 OF 316  ELAPSED TIME = 1
+
+Original Layer via7 DELETED -- LVHEAP = 1/3/3
+
+Via7.2::<1> = EXT via7 < 0.44
+Via7.1::<1> = INT via7 < 0.4
+-----------------------------
+Via7.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via7.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 104 OF 316  ELAPSED TIME = 1
+
+Layer Via7.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via7.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via7.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via7.2 COMPLETED. Number of Results = 0 (0)
+
+Via7.3::<1> = via7 NOT metal7
+-----------------------------
+Via7.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 105 OF 316  ELAPSED TIME = 1
+
+Layer Via7.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via7.3 COMPLETED. Number of Results = 0 (0)
+
+metal8 = OR metal8
+------------------
+metal8 (HIER TYP=1 CFG=1 HGC=5 FGC=50 HEC=20 FEC=200 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 106 OF 316  ELAPSED TIME = 1
+
+Original Layer metal8 DELETED -- LVHEAP = 1/3/3
+
+Via7.4::<1> = via7 NOT metal8
+-----------------------------
+Via7.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 107 OF 316  ELAPSED TIME = 1
+
+Layer Via7.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via7.4 COMPLETED. Number of Results = 0 (0)
+
+Metal8.2::<1> = EXT metal8 < 0.4
+Metal8.1::<1> = INT metal8 < 0.4
+--------------------------------
+Metal8.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal8.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 109 OF 316  ELAPSED TIME = 1
+
+Layer Metal8.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal8.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal8.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal8.2 COMPLETED. Number of Results = 0 (0)
+
+Metal8.3::<1> = ENC metal8 via7 < 0.0025
+----------------------------------------
+Metal8.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 110 OF 316  ELAPSED TIME = 1
+
+Layer via7 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal8.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal8.3 COMPLETED. Number of Results = 0 (0)
+
+Metal8.4::<1> = AREA metal8 < 0.02
+----------------------------------
+Metal8.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 111 OF 316  ELAPSED TIME = 1
+
+Layer Metal8.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal8.4 COMPLETED. Number of Results = 0 (0)
+
+via8 = OR via8
+--------------
+via8 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 112 OF 316  ELAPSED TIME = 1
+
+Original Layer via8 DELETED -- LVHEAP = 1/3/3
+
+Via8.2::<1> = EXT via8 < 0.44
+Via8.1::<1> = INT via8 < 0.4
+-----------------------------
+Via8.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via8.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 114 OF 316  ELAPSED TIME = 1
+
+Layer Via8.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via8.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via8.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via8.2 COMPLETED. Number of Results = 0 (0)
+
+Via8.3::<1> = via8 NOT metal8
+-----------------------------
+Via8.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 115 OF 316  ELAPSED TIME = 1
+
+Layer Via8.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via8.3 COMPLETED. Number of Results = 0 (0)
+
+metal9 = OR metal9
+------------------
+metal9 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 116 OF 316  ELAPSED TIME = 1
+
+Original Layer metal9 DELETED -- LVHEAP = 1/3/3
+
+Via8.4::<1> = via8 NOT metal9
+-----------------------------
+Via8.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 117 OF 316  ELAPSED TIME = 1
+
+Layer Via8.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via8.4 COMPLETED. Number of Results = 0 (0)
+
+Metal9.2::<1> = EXT metal9 < 0.8
+Metal9.1::<1> = INT metal9 < 0.8
+--------------------------------
+Metal9.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal9.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 119 OF 316  ELAPSED TIME = 1
+
+Layer Metal9.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal9.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal9.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal9.2 COMPLETED. Number of Results = 0 (0)
+
+Metal9.3::<1> = ENC metal9 via8 < 0.0025
+----------------------------------------
+Metal9.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 120 OF 316  ELAPSED TIME = 1
+
+Layer via8 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal9.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal9.3 COMPLETED. Number of Results = 0 (0)
+
+Metal9.4::<1> = AREA metal9 < 1.28
+----------------------------------
+Metal9.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 121 OF 316  ELAPSED TIME = 1
+
+Layer Metal9.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal9.4 COMPLETED. Number of Results = 0 (0)
+
+via9 = OR via9
+--------------
+via9 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 122 OF 316  ELAPSED TIME = 1
+
+Original Layer via9 DELETED -- LVHEAP = 1/3/3
+
+Via9.2::<1> = EXT via9 < 0.88
+Via9.1::<1> = INT via9 < 0.8
+-----------------------------
+Via9.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Via9.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 124 OF 316  ELAPSED TIME = 1
+
+Layer Via9.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via9.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Via9.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via9.2 COMPLETED. Number of Results = 0 (0)
+
+Via9.3::<1> = via9 NOT metal9
+-----------------------------
+Via9.3::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 125 OF 316  ELAPSED TIME = 1
+
+Layer Via9.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via9.3 COMPLETED. Number of Results = 0 (0)
+
+metal10 = OR metal10
+--------------------
+metal10 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 126 OF 316  ELAPSED TIME = 1
+
+Original Layer metal10 DELETED -- LVHEAP = 1/3/3
+
+Via9.4::<1> = via9 NOT metal10
+------------------------------
+Via9.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 127 OF 316  ELAPSED TIME = 1
+
+Layer Via9.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Via9.4 COMPLETED. Number of Results = 0 (0)
+
+Metal10.2::<1> = EXT metal10 < 0.8
+Metal10.1::<1> = INT metal10 < 0.8
+----------------------------------
+Metal10.2::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+Metal10.1::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 129 OF 316  ELAPSED TIME = 1
+
+Layer Metal10.1::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal10.1 COMPLETED. Number of Results = 0 (0)
+
+Layer Metal10.2::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal10.2 COMPLETED. Number of Results = 0 (0)
+
+Metal10.3::<1> = ENC metal10 via9 < 0.0025
+------------------------------------------
+Metal10.3::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 130 OF 316  ELAPSED TIME = 1
+
+Layer via9 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal10.3::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal10.3 COMPLETED. Number of Results = 0 (0)
+
+Metal10.4::<1> = AREA metal10 < 1.28
+------------------------------------
+Metal10.4::<1> (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 131 OF 316  ELAPSED TIME = 1
+
+Layer Metal10.4::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal10.4 COMPLETED. Number of Results = 0 (0)
+
+L111 = SIZE metal1 BY 0.045 UNDEROVER
+-------------------------------------
+L111 (HIER TYP=1 CFG=0 HGC=513 FGC=726 HEC=2756 FEC=3608 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 132 OF 316  ELAPSED TIME = 1
+
+L112 = L111 AND metal1
+----------------------
+L112 (HIER TYP=1 CFG=1 HGC=513 FGC=726 HEC=2284 FEC=3136 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 133 OF 316  ELAPSED TIME = 1
+
+Layer L111 DELETED -- LVHEAP = 1/3/3
+
+L113 = metal1 COINCIDENT EDGE L112
+----------------------------------
+L113 (HIER-PMF TYP=2 CFG=1 HGC=3733 FGC=4469 HEC=3733 FEC=4469 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 134 OF 316  ELAPSED TIME = 1
+
+Layer L112 DELETED -- LVHEAP = 1/3/3
+
+L114 = LENGTH L113 >= 0.3
+-------------------------
+L114 (HIER-FMF TYP=2 CFG=1 HGC=1094 FGC=1094 HEC=1094 FEC=1094 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 135 OF 316  ELAPSED TIME = 1
+
+Layer L113 DELETED -- LVHEAP = 1/3/3
+
+Metal1.5::<1> = EXT L114 < 0.09
+-------------------------------
+Metal1.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 136 OF 316  ELAPSED TIME = 1
+
+Layer L114 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal1.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.5 COMPLETED. Number of Results = 0 (0)
+
+L115 = SIZE metal1 BY 0.135 UNDEROVER
+-------------------------------------
+L115 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 137 OF 316  ELAPSED TIME = 1
+
+L116 = L115 AND metal1
+----------------------
+L116 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 138 OF 316  ELAPSED TIME = 1
+
+Layer L115 DELETED -- LVHEAP = 1/3/3
+
+L117 = metal1 COINCIDENT EDGE L116
+----------------------------------
+L117 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 139 OF 316  ELAPSED TIME = 1
+
+Layer L116 DELETED -- LVHEAP = 1/3/3
+
+L118 = LENGTH L117 >= 0.9
+-------------------------
+L118 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 140 OF 316  ELAPSED TIME = 1
+
+Layer L117 DELETED -- LVHEAP = 1/3/3
+
+Metal1.6::<1> = EXT L118 < 0.27
+-------------------------------
+Metal1.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 141 OF 316  ELAPSED TIME = 1
+
+Layer L118 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal1.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.6 COMPLETED. Number of Results = 0 (0)
+
+L119 = SIZE metal1 BY 0.25 UNDEROVER
+------------------------------------
+L119 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 142 OF 316  ELAPSED TIME = 1
+
+L120 = L119 AND metal1
+----------------------
+L120 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 143 OF 316  ELAPSED TIME = 1
+
+Layer L119 DELETED -- LVHEAP = 1/3/3
+
+L121 = metal1 COINCIDENT EDGE L120
+----------------------------------
+L121 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 144 OF 316  ELAPSED TIME = 1
+
+Layer L120 DELETED -- LVHEAP = 1/3/3
+
+L122 = LENGTH L121 >= 1.8
+-------------------------
+L122 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 145 OF 316  ELAPSED TIME = 1
+
+Layer L121 DELETED -- LVHEAP = 1/3/3
+
+Metal1.7::<1> = EXT L122 < 0.5
+------------------------------
+Metal1.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 146 OF 316  ELAPSED TIME = 1
+
+Layer L122 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal1.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.7 COMPLETED. Number of Results = 0 (0)
+
+L123 = SIZE metal1 BY 0.45 UNDEROVER
+------------------------------------
+L123 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 147 OF 316  ELAPSED TIME = 1
+
+L124 = L123 AND metal1
+----------------------
+L124 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 148 OF 316  ELAPSED TIME = 1
+
+Layer L123 DELETED -- LVHEAP = 1/3/3
+
+L125 = metal1 COINCIDENT EDGE L124
+----------------------------------
+L125 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 149 OF 316  ELAPSED TIME = 1
+
+Layer L124 DELETED -- LVHEAP = 1/3/3
+
+L126 = LENGTH L125 >= 2.7
+-------------------------
+L126 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 150 OF 316  ELAPSED TIME = 1
+
+Layer L125 DELETED -- LVHEAP = 1/3/3
+
+Metal1.8::<1> = EXT L126 < 0.9
+------------------------------
+Metal1.8::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 151 OF 316  ELAPSED TIME = 1
+
+Layer L126 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal1.8::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.8 COMPLETED. Number of Results = 0 (0)
+
+L127 = SIZE metal1 BY 0.75 UNDEROVER
+------------------------------------
+L127 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 152 OF 316  ELAPSED TIME = 1
+
+L128 = L127 AND metal1
+----------------------
+L128 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 153 OF 316  ELAPSED TIME = 1
+
+Layer L127 DELETED -- LVHEAP = 1/3/3
+
+L129 = metal1 COINCIDENT EDGE L128
+----------------------------------
+L129 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 154 OF 316  ELAPSED TIME = 1
+
+Layer metal1 DELETED -- LVHEAP = 1/3/3
+
+Layer L128 DELETED -- LVHEAP = 1/3/3
+
+L130 = LENGTH L129 >= 4
+-----------------------
+L130 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 155 OF 316  ELAPSED TIME = 1
+
+Layer L129 DELETED -- LVHEAP = 1/3/3
+
+Metal1.9::<1> = EXT L130 < 1.5
+------------------------------
+Metal1.9::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 156 OF 316  ELAPSED TIME = 1
+
+Layer L130 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal1.9::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal1.9 COMPLETED. Number of Results = 0 (0)
+
+L211 = SIZE metal2 BY 0.045 UNDEROVER
+-------------------------------------
+L211 (HIER TYP=1 CFG=0 HGC=38 FGC=38 HEC=152 FEC=152 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 157 OF 316  ELAPSED TIME = 1
+
+L212 = L211 AND metal2
+----------------------
+L212 (HIER TYP=1 CFG=1 HGC=38 FGC=38 HEC=152 FEC=152 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 158 OF 316  ELAPSED TIME = 1
+
+Layer L211 DELETED -- LVHEAP = 1/3/3
+
+L213 = metal2 COINCIDENT EDGE L212
+----------------------------------
+L213 (HIER-PMF TYP=2 CFG=1 HGC=185 FGC=185 HEC=185 FEC=185 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 159 OF 316  ELAPSED TIME = 1
+
+Layer L212 DELETED -- LVHEAP = 1/3/3
+
+L214 = LENGTH L213 >= 0.3
+-------------------------
+L214 (HIER-FMF TYP=2 CFG=1 HGC=2 FGC=2 HEC=2 FEC=2 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 160 OF 316  ELAPSED TIME = 1
+
+Layer L213 DELETED -- LVHEAP = 1/3/3
+
+Metal2.5::<1> = EXT L214 < 0.09
+-------------------------------
+Metal2.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 161 OF 316  ELAPSED TIME = 1
+
+Layer L214 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal2.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.5 COMPLETED. Number of Results = 0 (0)
+
+L215 = SIZE metal2 BY 0.135 UNDEROVER
+-------------------------------------
+L215 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 162 OF 316  ELAPSED TIME = 1
+
+L216 = L215 AND metal2
+----------------------
+L216 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 163 OF 316  ELAPSED TIME = 1
+
+Layer L215 DELETED -- LVHEAP = 1/3/3
+
+L217 = metal2 COINCIDENT EDGE L216
+----------------------------------
+L217 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 164 OF 316  ELAPSED TIME = 1
+
+Layer L216 DELETED -- LVHEAP = 1/3/3
+
+L218 = LENGTH L217 >= 0.9
+-------------------------
+L218 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 165 OF 316  ELAPSED TIME = 1
+
+Layer L217 DELETED -- LVHEAP = 1/3/3
+
+Metal2.6::<1> = EXT L218 < 0.27
+-------------------------------
+Metal2.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 166 OF 316  ELAPSED TIME = 1
+
+Layer L218 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal2.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.6 COMPLETED. Number of Results = 0 (0)
+
+L219 = SIZE metal2 BY 0.25 UNDEROVER
+------------------------------------
+L219 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 167 OF 316  ELAPSED TIME = 1
+
+L220 = L219 AND metal2
+----------------------
+L220 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 168 OF 316  ELAPSED TIME = 1
+
+Layer L219 DELETED -- LVHEAP = 1/3/3
+
+L221 = metal2 COINCIDENT EDGE L220
+----------------------------------
+L221 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 169 OF 316  ELAPSED TIME = 1
+
+Layer L220 DELETED -- LVHEAP = 1/3/3
+
+L222 = LENGTH L221 >= 1.8
+-------------------------
+L222 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 170 OF 316  ELAPSED TIME = 1
+
+Layer L221 DELETED -- LVHEAP = 1/3/3
+
+Metal2.7::<1> = EXT L222 < 0.5
+------------------------------
+Metal2.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 171 OF 316  ELAPSED TIME = 1
+
+Layer L222 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal2.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.7 COMPLETED. Number of Results = 0 (0)
+
+L223 = SIZE metal2 BY 0.45 UNDEROVER
+------------------------------------
+L223 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 172 OF 316  ELAPSED TIME = 1
+
+L224 = L223 AND metal2
+----------------------
+L224 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 173 OF 316  ELAPSED TIME = 1
+
+Layer L223 DELETED -- LVHEAP = 1/3/3
+
+L225 = metal2 COINCIDENT EDGE L224
+----------------------------------
+L225 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 174 OF 316  ELAPSED TIME = 1
+
+Layer L224 DELETED -- LVHEAP = 1/3/3
+
+L226 = LENGTH L225 >= 2.7
+-------------------------
+L226 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 175 OF 316  ELAPSED TIME = 1
+
+Layer L225 DELETED -- LVHEAP = 1/3/3
+
+Metal2.8::<1> = EXT L226 < 0.9
+------------------------------
+Metal2.8::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 176 OF 316  ELAPSED TIME = 1
+
+Layer L226 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal2.8::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.8 COMPLETED. Number of Results = 0 (0)
+
+L227 = SIZE metal2 BY 0.75 UNDEROVER
+------------------------------------
+L227 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 177 OF 316  ELAPSED TIME = 1
+
+L228 = L227 AND metal2
+----------------------
+L228 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 178 OF 316  ELAPSED TIME = 1
+
+Layer L227 DELETED -- LVHEAP = 1/3/3
+
+L229 = metal2 COINCIDENT EDGE L228
+----------------------------------
+L229 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 179 OF 316  ELAPSED TIME = 1
+
+Layer metal2 DELETED -- LVHEAP = 1/3/3
+
+Layer L228 DELETED -- LVHEAP = 1/3/3
+
+L230 = LENGTH L229 >= 4
+-----------------------
+L230 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 180 OF 316  ELAPSED TIME = 1
+
+Layer L229 DELETED -- LVHEAP = 1/3/3
+
+Metal2.9::<1> = EXT L230 < 1.5
+------------------------------
+Metal2.9::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 181 OF 316  ELAPSED TIME = 1
+
+Layer L230 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal2.9::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal2.9 COMPLETED. Number of Results = 0 (0)
+
+L311 = SIZE metal3 BY 0.045 UNDEROVER
+-------------------------------------
+L311 (HIER TYP=1 CFG=0 HGC=39 FGC=39 HEC=156 FEC=156 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 182 OF 316  ELAPSED TIME = 1
+
+L312 = L311 AND metal3
+----------------------
+L312 (HIER TYP=1 CFG=1 HGC=39 FGC=39 HEC=156 FEC=156 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 183 OF 316  ELAPSED TIME = 1
+
+Layer L311 DELETED -- LVHEAP = 1/3/3
+
+L313 = metal3 COINCIDENT EDGE L312
+----------------------------------
+L313 (HIER-PMF TYP=2 CFG=1 HGC=156 FGC=156 HEC=156 FEC=156 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 184 OF 316  ELAPSED TIME = 1
+
+Layer L312 DELETED -- LVHEAP = 1/3/3
+
+L314 = LENGTH L313 >= 0.3
+-------------------------
+L314 (HIER-FMF TYP=2 CFG=1 HGC=76 FGC=76 HEC=76 FEC=76 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 185 OF 316  ELAPSED TIME = 1
+
+Layer L313 DELETED -- LVHEAP = 1/3/3
+
+Metal3.5::<1> = EXT L314 < 0.09
+-------------------------------
+Metal3.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 186 OF 316  ELAPSED TIME = 1
+
+Layer L314 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal3.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.5 COMPLETED. Number of Results = 0 (0)
+
+L315 = SIZE metal3 BY 0.135 UNDEROVER
+-------------------------------------
+L315 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 187 OF 316  ELAPSED TIME = 1
+
+L316 = L315 AND metal3
+----------------------
+L316 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 188 OF 316  ELAPSED TIME = 1
+
+Layer L315 DELETED -- LVHEAP = 1/3/3
+
+L317 = metal3 COINCIDENT EDGE L316
+----------------------------------
+L317 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 189 OF 316  ELAPSED TIME = 1
+
+Layer L316 DELETED -- LVHEAP = 1/3/3
+
+L318 = LENGTH L317 >= 0.9
+-------------------------
+L318 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 190 OF 316  ELAPSED TIME = 1
+
+Layer L317 DELETED -- LVHEAP = 1/3/3
+
+Metal3.6::<1> = EXT L318 < 0.27
+-------------------------------
+Metal3.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 191 OF 316  ELAPSED TIME = 1
+
+Layer L318 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal3.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.6 COMPLETED. Number of Results = 0 (0)
+
+L319 = SIZE metal3 BY 0.25 UNDEROVER
+------------------------------------
+L319 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 192 OF 316  ELAPSED TIME = 1
+
+L320 = L319 AND metal3
+----------------------
+L320 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 193 OF 316  ELAPSED TIME = 1
+
+Layer L319 DELETED -- LVHEAP = 1/3/3
+
+L321 = metal3 COINCIDENT EDGE L320
+----------------------------------
+L321 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 194 OF 316  ELAPSED TIME = 1
+
+Layer L320 DELETED -- LVHEAP = 1/3/3
+
+L322 = LENGTH L321 >= 1.8
+-------------------------
+L322 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 195 OF 316  ELAPSED TIME = 1
+
+Layer L321 DELETED -- LVHEAP = 1/3/3
+
+Metal3.7::<1> = EXT L322 < 0.5
+------------------------------
+Metal3.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 196 OF 316  ELAPSED TIME = 1
+
+Layer L322 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal3.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.7 COMPLETED. Number of Results = 0 (0)
+
+L323 = SIZE metal3 BY 0.45 UNDEROVER
+------------------------------------
+L323 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 197 OF 316  ELAPSED TIME = 1
+
+L324 = L323 AND metal3
+----------------------
+L324 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 198 OF 316  ELAPSED TIME = 1
+
+Layer L323 DELETED -- LVHEAP = 1/3/3
+
+L325 = metal3 COINCIDENT EDGE L324
+----------------------------------
+L325 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 199 OF 316  ELAPSED TIME = 1
+
+Layer L324 DELETED -- LVHEAP = 1/3/3
+
+L326 = LENGTH L325 >= 2.7
+-------------------------
+L326 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 200 OF 316  ELAPSED TIME = 1
+
+Layer L325 DELETED -- LVHEAP = 1/3/3
+
+Metal3.8::<1> = EXT L326 < 0.9
+------------------------------
+Metal3.8::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 201 OF 316  ELAPSED TIME = 1
+
+Layer L326 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal3.8::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.8 COMPLETED. Number of Results = 0 (0)
+
+L327 = SIZE metal3 BY 0.75 UNDEROVER
+------------------------------------
+L327 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 202 OF 316  ELAPSED TIME = 1
+
+L328 = L327 AND metal3
+----------------------
+L328 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 203 OF 316  ELAPSED TIME = 1
+
+Layer L327 DELETED -- LVHEAP = 1/3/3
+
+L329 = metal3 COINCIDENT EDGE L328
+----------------------------------
+L329 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 204 OF 316  ELAPSED TIME = 1
+
+Layer metal3 DELETED -- LVHEAP = 1/3/3
+
+Layer L328 DELETED -- LVHEAP = 1/3/3
+
+L330 = LENGTH L329 >= 4
+-----------------------
+L330 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 205 OF 316  ELAPSED TIME = 1
+
+Layer L329 DELETED -- LVHEAP = 1/3/3
+
+Metal3.9::<1> = EXT L330 < 1.5
+------------------------------
+Metal3.9::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 206 OF 316  ELAPSED TIME = 1
+
+Layer L330 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal3.9::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal3.9 COMPLETED. Number of Results = 0 (0)
+
+L415 = SIZE metal4 BY 0.135 UNDEROVER
+-------------------------------------
+L415 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 207 OF 316  ELAPSED TIME = 1
+
+L416 = L415 AND metal4
+----------------------
+L416 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 208 OF 316  ELAPSED TIME = 1
+
+Layer L415 DELETED -- LVHEAP = 1/3/3
+
+L417 = metal4 COINCIDENT EDGE L416
+----------------------------------
+L417 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 209 OF 316  ELAPSED TIME = 1
+
+Layer L416 DELETED -- LVHEAP = 1/3/3
+
+L418 = LENGTH L417 >= 0.9
+-------------------------
+L418 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 210 OF 316  ELAPSED TIME = 1
+
+Layer L417 DELETED -- LVHEAP = 1/3/3
+
+Metal4.5::<1> = EXT L418 < 0.27
+-------------------------------
+Metal4.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 211 OF 316  ELAPSED TIME = 1
+
+Layer L418 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal4.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal4.5 COMPLETED. Number of Results = 0 (0)
+
+L419 = SIZE metal4 BY 0.25 UNDEROVER
+------------------------------------
+L419 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 212 OF 316  ELAPSED TIME = 1
+
+L420 = L419 AND metal4
+----------------------
+L420 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 213 OF 316  ELAPSED TIME = 1
+
+Layer L419 DELETED -- LVHEAP = 1/3/3
+
+L421 = metal4 COINCIDENT EDGE L420
+----------------------------------
+L421 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 214 OF 316  ELAPSED TIME = 1
+
+Layer L420 DELETED -- LVHEAP = 1/3/3
+
+L422 = LENGTH L421 >= 1.8
+-------------------------
+L422 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 215 OF 316  ELAPSED TIME = 1
+
+Layer L421 DELETED -- LVHEAP = 1/3/3
+
+Metal4.6::<1> = EXT L422 < 0.5
+------------------------------
+Metal4.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 216 OF 316  ELAPSED TIME = 1
+
+Layer L422 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal4.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal4.6 COMPLETED. Number of Results = 0 (0)
+
+L423 = SIZE metal4 BY 0.45 UNDEROVER
+------------------------------------
+L423 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 217 OF 316  ELAPSED TIME = 1
+
+L424 = L423 AND metal4
+----------------------
+L424 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 218 OF 316  ELAPSED TIME = 1
+
+Layer L423 DELETED -- LVHEAP = 1/3/3
+
+L425 = metal4 COINCIDENT EDGE L424
+----------------------------------
+L425 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 219 OF 316  ELAPSED TIME = 1
+
+Layer L424 DELETED -- LVHEAP = 1/3/3
+
+L426 = LENGTH L425 >= 2.7
+-------------------------
+L426 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 220 OF 316  ELAPSED TIME = 1
+
+Layer L425 DELETED -- LVHEAP = 1/3/3
+
+Metal4.7::<1> = EXT L426 < 0.9
+------------------------------
+Metal4.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 221 OF 316  ELAPSED TIME = 1
+
+Layer L426 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal4.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal4.7 COMPLETED. Number of Results = 0 (0)
+
+L427 = SIZE metal4 BY 0.75 UNDEROVER
+------------------------------------
+L427 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 222 OF 316  ELAPSED TIME = 1
+
+L428 = L427 AND metal4
+----------------------
+L428 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 223 OF 316  ELAPSED TIME = 1
+
+Layer L427 DELETED -- LVHEAP = 1/3/3
+
+L429 = metal4 COINCIDENT EDGE L428
+----------------------------------
+L429 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 224 OF 316  ELAPSED TIME = 1
+
+Layer metal4 DELETED -- LVHEAP = 1/3/3
+
+Layer L428 DELETED -- LVHEAP = 1/3/3
+
+L430 = LENGTH L429 >= 4
+-----------------------
+L430 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 225 OF 316  ELAPSED TIME = 1
+
+Layer L429 DELETED -- LVHEAP = 1/3/3
+
+Metal4.8::<1> = EXT L430 < 1.5
+------------------------------
+Metal4.8::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 226 OF 316  ELAPSED TIME = 1
+
+Layer L430 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal4.8::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal4.8 COMPLETED. Number of Results = 0 (0)
+
+L515 = SIZE metal5 BY 0.135 UNDEROVER
+-------------------------------------
+L515 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 227 OF 316  ELAPSED TIME = 1
+
+L516 = L515 AND metal5
+----------------------
+L516 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 228 OF 316  ELAPSED TIME = 1
+
+Layer L515 DELETED -- LVHEAP = 1/3/3
+
+L517 = metal5 COINCIDENT EDGE L516
+----------------------------------
+L517 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 229 OF 316  ELAPSED TIME = 1
+
+Layer L516 DELETED -- LVHEAP = 1/3/3
+
+L518 = LENGTH L517 >= 0.9
+-------------------------
+L518 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 230 OF 316  ELAPSED TIME = 1
+
+Layer L517 DELETED -- LVHEAP = 1/3/3
+
+Metal5.5::<1> = EXT L518 < 0.27
+-------------------------------
+Metal5.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 231 OF 316  ELAPSED TIME = 1
+
+Layer L518 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal5.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal5.5 COMPLETED. Number of Results = 0 (0)
+
+L519 = SIZE metal5 BY 0.25 UNDEROVER
+------------------------------------
+L519 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 232 OF 316  ELAPSED TIME = 1
+
+L520 = L519 AND metal5
+----------------------
+L520 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 233 OF 316  ELAPSED TIME = 1
+
+Layer L519 DELETED -- LVHEAP = 1/3/3
+
+L521 = metal5 COINCIDENT EDGE L520
+----------------------------------
+L521 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 234 OF 316  ELAPSED TIME = 1
+
+Layer L520 DELETED -- LVHEAP = 1/3/3
+
+L522 = LENGTH L521 >= 1.8
+-------------------------
+L522 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 235 OF 316  ELAPSED TIME = 1
+
+Layer L521 DELETED -- LVHEAP = 1/3/3
+
+Metal5.6::<1> = EXT L522 < 0.5
+------------------------------
+Metal5.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 236 OF 316  ELAPSED TIME = 1
+
+Layer L522 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal5.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal5.6 COMPLETED. Number of Results = 0 (0)
+
+L523 = SIZE metal5 BY 0.45 UNDEROVER
+------------------------------------
+L523 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 237 OF 316  ELAPSED TIME = 1
+
+L524 = L523 AND metal5
+----------------------
+L524 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 238 OF 316  ELAPSED TIME = 1
+
+Layer L523 DELETED -- LVHEAP = 1/3/3
+
+L525 = metal5 COINCIDENT EDGE L524
+----------------------------------
+L525 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 239 OF 316  ELAPSED TIME = 1
+
+Layer L524 DELETED -- LVHEAP = 1/3/3
+
+L526 = LENGTH L525 >= 2.7
+-------------------------
+L526 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 240 OF 316  ELAPSED TIME = 1
+
+Layer L525 DELETED -- LVHEAP = 1/3/3
+
+Metal5.7::<1> = EXT L526 < 0.9
+------------------------------
+Metal5.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 241 OF 316  ELAPSED TIME = 1
+
+Layer L526 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal5.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal5.7 COMPLETED. Number of Results = 0 (0)
+
+L527 = SIZE metal5 BY 0.75 UNDEROVER
+------------------------------------
+L527 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 242 OF 316  ELAPSED TIME = 1
+
+L528 = L527 AND metal5
+----------------------
+L528 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 243 OF 316  ELAPSED TIME = 1
+
+Layer L527 DELETED -- LVHEAP = 1/3/3
+
+L529 = metal5 COINCIDENT EDGE L528
+----------------------------------
+L529 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 244 OF 316  ELAPSED TIME = 1
+
+Layer metal5 DELETED -- LVHEAP = 1/3/3
+
+Layer L528 DELETED -- LVHEAP = 1/3/3
+
+L530 = LENGTH L529 >= 4
+-----------------------
+L530 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 245 OF 316  ELAPSED TIME = 1
+
+Layer L529 DELETED -- LVHEAP = 1/3/3
+
+Metal5.8::<1> = EXT L530 < 1.5
+------------------------------
+Metal5.8::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 246 OF 316  ELAPSED TIME = 1
+
+Layer L530 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal5.8::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal5.8 COMPLETED. Number of Results = 0 (0)
+
+L615 = SIZE metal6 BY 0.135 UNDEROVER
+-------------------------------------
+L615 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 247 OF 316  ELAPSED TIME = 1
+
+L616 = L615 AND metal6
+----------------------
+L616 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 248 OF 316  ELAPSED TIME = 1
+
+Layer L615 DELETED -- LVHEAP = 1/3/3
+
+L617 = metal6 COINCIDENT EDGE L616
+----------------------------------
+L617 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 249 OF 316  ELAPSED TIME = 1
+
+Layer L616 DELETED -- LVHEAP = 1/3/3
+
+L618 = LENGTH L617 >= 0.9
+-------------------------
+L618 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 250 OF 316  ELAPSED TIME = 1
+
+Layer L617 DELETED -- LVHEAP = 1/3/3
+
+Metal6.5::<1> = EXT L618 < 0.27
+-------------------------------
+Metal6.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 251 OF 316  ELAPSED TIME = 1
+
+Layer L618 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal6.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal6.5 COMPLETED. Number of Results = 0 (0)
+
+L619 = SIZE metal6 BY 0.25 UNDEROVER
+------------------------------------
+L619 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 252 OF 316  ELAPSED TIME = 1
+
+L620 = L619 AND metal6
+----------------------
+L620 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 253 OF 316  ELAPSED TIME = 1
+
+Layer L619 DELETED -- LVHEAP = 1/3/3
+
+L621 = metal6 COINCIDENT EDGE L620
+----------------------------------
+L621 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 254 OF 316  ELAPSED TIME = 1
+
+Layer L620 DELETED -- LVHEAP = 1/3/3
+
+L622 = LENGTH L621 >= 1.8
+-------------------------
+L622 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 255 OF 316  ELAPSED TIME = 1
+
+Layer L621 DELETED -- LVHEAP = 1/3/3
+
+Metal6.6::<1> = EXT L622 < 0.5
+------------------------------
+Metal6.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 256 OF 316  ELAPSED TIME = 1
+
+Layer L622 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal6.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal6.6 COMPLETED. Number of Results = 0 (0)
+
+L623 = SIZE metal6 BY 0.45 UNDEROVER
+------------------------------------
+L623 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 257 OF 316  ELAPSED TIME = 1
+
+L624 = L623 AND metal6
+----------------------
+L624 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 258 OF 316  ELAPSED TIME = 1
+
+Layer L623 DELETED -- LVHEAP = 1/3/3
+
+L625 = metal6 COINCIDENT EDGE L624
+----------------------------------
+L625 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 259 OF 316  ELAPSED TIME = 1
+
+Layer L624 DELETED -- LVHEAP = 1/3/3
+
+L626 = LENGTH L625 >= 2.7
+-------------------------
+L626 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 260 OF 316  ELAPSED TIME = 1
+
+Layer L625 DELETED -- LVHEAP = 1/3/3
+
+Metal6.7::<1> = EXT L626 < 0.9
+------------------------------
+Metal6.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 261 OF 316  ELAPSED TIME = 1
+
+Layer L626 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal6.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal6.7 COMPLETED. Number of Results = 0 (0)
+
+L627 = SIZE metal6 BY 0.75 UNDEROVER
+------------------------------------
+L627 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 262 OF 316  ELAPSED TIME = 1
+
+L628 = L627 AND metal6
+----------------------
+L628 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 263 OF 316  ELAPSED TIME = 1
+
+Layer L627 DELETED -- LVHEAP = 1/3/3
+
+L629 = metal6 COINCIDENT EDGE L628
+----------------------------------
+L629 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 264 OF 316  ELAPSED TIME = 1
+
+Layer metal6 DELETED -- LVHEAP = 1/3/3
+
+Layer L628 DELETED -- LVHEAP = 1/3/3
+
+L630 = LENGTH L629 >= 4
+-----------------------
+L630 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 265 OF 316  ELAPSED TIME = 1
+
+Layer L629 DELETED -- LVHEAP = 1/3/3
+
+Metal6.8::<1> = EXT L630 < 1.5
+------------------------------
+Metal6.8::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 266 OF 316  ELAPSED TIME = 1
+
+Layer L630 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal6.8::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal6.8 COMPLETED. Number of Results = 0 (0)
+
+L719 = SIZE metal7 BY 0.25 UNDEROVER
+------------------------------------
+L719 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 267 OF 316  ELAPSED TIME = 1
+
+L720 = L719 AND metal7
+----------------------
+L720 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 268 OF 316  ELAPSED TIME = 1
+
+Layer L719 DELETED -- LVHEAP = 1/3/3
+
+L721 = metal7 COINCIDENT EDGE L720
+----------------------------------
+L721 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 269 OF 316  ELAPSED TIME = 1
+
+Layer L720 DELETED -- LVHEAP = 1/3/3
+
+L722 = LENGTH L721 >= 1.8
+-------------------------
+L722 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 270 OF 316  ELAPSED TIME = 1
+
+Layer L721 DELETED -- LVHEAP = 1/3/3
+
+Metal7.5::<1> = EXT L722 < 0.5
+------------------------------
+Metal7.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 271 OF 316  ELAPSED TIME = 1
+
+Layer L722 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal7.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal7.5 COMPLETED. Number of Results = 0 (0)
+
+L723 = SIZE metal7 BY 0.45 UNDEROVER
+------------------------------------
+L723 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 272 OF 316  ELAPSED TIME = 1
+
+L724 = L723 AND metal7
+----------------------
+L724 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 273 OF 316  ELAPSED TIME = 1
+
+Layer L723 DELETED -- LVHEAP = 1/3/3
+
+L725 = metal7 COINCIDENT EDGE L724
+----------------------------------
+L725 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 274 OF 316  ELAPSED TIME = 1
+
+Layer L724 DELETED -- LVHEAP = 1/3/3
+
+L726 = LENGTH L725 >= 2.7
+-------------------------
+L726 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 275 OF 316  ELAPSED TIME = 1
+
+Layer L725 DELETED -- LVHEAP = 1/3/3
+
+Metal7.6::<1> = EXT L726 < 0.9
+------------------------------
+Metal7.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 276 OF 316  ELAPSED TIME = 1
+
+Layer L726 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal7.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal7.6 COMPLETED. Number of Results = 0 (0)
+
+L727 = SIZE metal7 BY 0.75 UNDEROVER
+------------------------------------
+L727 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 277 OF 316  ELAPSED TIME = 1
+
+L728 = L727 AND metal7
+----------------------
+L728 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 278 OF 316  ELAPSED TIME = 1
+
+Layer L727 DELETED -- LVHEAP = 1/3/3
+
+L729 = metal7 COINCIDENT EDGE L728
+----------------------------------
+L729 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 279 OF 316  ELAPSED TIME = 1
+
+Layer metal7 DELETED -- LVHEAP = 1/3/3
+
+Layer L728 DELETED -- LVHEAP = 1/3/3
+
+L730 = LENGTH L729 >= 4
+-----------------------
+L730 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 280 OF 316  ELAPSED TIME = 1
+
+Layer L729 DELETED -- LVHEAP = 1/3/3
+
+Metal7.7::<1> = EXT L730 < 1.5
+------------------------------
+Metal7.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 281 OF 316  ELAPSED TIME = 1
+
+Layer L730 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal7.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal7.7 COMPLETED. Number of Results = 0 (0)
+
+L819 = SIZE metal8 BY 0.25 UNDEROVER
+------------------------------------
+L819 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 282 OF 316  ELAPSED TIME = 1
+
+L820 = L819 AND metal8
+----------------------
+L820 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 283 OF 316  ELAPSED TIME = 1
+
+Layer L819 DELETED -- LVHEAP = 1/3/3
+
+L821 = metal8 COINCIDENT EDGE L820
+----------------------------------
+L821 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 284 OF 316  ELAPSED TIME = 1
+
+Layer L820 DELETED -- LVHEAP = 1/3/3
+
+L822 = LENGTH L821 >= 1.8
+-------------------------
+L822 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 285 OF 316  ELAPSED TIME = 1
+
+Layer L821 DELETED -- LVHEAP = 1/3/3
+
+Metal8.5::<1> = EXT L822 < 0.5
+------------------------------
+Metal8.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 286 OF 316  ELAPSED TIME = 1
+
+Layer L822 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal8.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal8.5 COMPLETED. Number of Results = 0 (0)
+
+L823 = SIZE metal8 BY 0.45 UNDEROVER
+------------------------------------
+L823 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 287 OF 316  ELAPSED TIME = 1
+
+L824 = L823 AND metal8
+----------------------
+L824 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 288 OF 316  ELAPSED TIME = 1
+
+Layer L823 DELETED -- LVHEAP = 1/3/3
+
+L825 = metal8 COINCIDENT EDGE L824
+----------------------------------
+L825 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 289 OF 316  ELAPSED TIME = 1
+
+Layer L824 DELETED -- LVHEAP = 1/3/3
+
+L826 = LENGTH L825 >= 2.7
+-------------------------
+L826 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 290 OF 316  ELAPSED TIME = 1
+
+Layer L825 DELETED -- LVHEAP = 1/3/3
+
+Metal8.6::<1> = EXT L826 < 0.9
+------------------------------
+Metal8.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 291 OF 316  ELAPSED TIME = 1
+
+Layer L826 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal8.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal8.6 COMPLETED. Number of Results = 0 (0)
+
+L827 = SIZE metal8 BY 0.75 UNDEROVER
+------------------------------------
+L827 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 292 OF 316  ELAPSED TIME = 1
+
+L828 = L827 AND metal8
+----------------------
+L828 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 293 OF 316  ELAPSED TIME = 1
+
+Layer L827 DELETED -- LVHEAP = 1/3/3
+
+L829 = metal8 COINCIDENT EDGE L828
+----------------------------------
+L829 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 294 OF 316  ELAPSED TIME = 1
+
+Layer metal8 DELETED -- LVHEAP = 1/3/3
+
+Layer L828 DELETED -- LVHEAP = 1/3/3
+
+L830 = LENGTH L829 >= 4
+-----------------------
+L830 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 295 OF 316  ELAPSED TIME = 1
+
+Layer L829 DELETED -- LVHEAP = 1/3/3
+
+Metal8.7::<1> = EXT L830 < 1.5
+------------------------------
+Metal8.7::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 296 OF 316  ELAPSED TIME = 1
+
+Layer L830 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal8.7::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal8.7 COMPLETED. Number of Results = 0 (0)
+
+L923 = SIZE metal9 BY 0.45 UNDEROVER
+------------------------------------
+L923 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 297 OF 316  ELAPSED TIME = 1
+
+L924 = L923 AND metal9
+----------------------
+L924 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 298 OF 316  ELAPSED TIME = 1
+
+Layer L923 DELETED -- LVHEAP = 1/3/3
+
+L925 = metal9 COINCIDENT EDGE L924
+----------------------------------
+L925 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 299 OF 316  ELAPSED TIME = 1
+
+Layer L924 DELETED -- LVHEAP = 1/3/3
+
+L926 = LENGTH L925 >= 2.7
+-------------------------
+L926 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 300 OF 316  ELAPSED TIME = 1
+
+Layer L925 DELETED -- LVHEAP = 1/3/3
+
+Metal9.5::<1> = EXT L926 < 0.9
+------------------------------
+Metal9.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 301 OF 316  ELAPSED TIME = 1
+
+Layer L926 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal9.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal9.5 COMPLETED. Number of Results = 0 (0)
+
+L927 = SIZE metal9 BY 0.75 UNDEROVER
+------------------------------------
+L927 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 302 OF 316  ELAPSED TIME = 1
+
+L928 = L927 AND metal9
+----------------------
+L928 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 303 OF 316  ELAPSED TIME = 1
+
+Layer L927 DELETED -- LVHEAP = 1/3/3
+
+L929 = metal9 COINCIDENT EDGE L928
+----------------------------------
+L929 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 304 OF 316  ELAPSED TIME = 1
+
+Layer metal9 DELETED -- LVHEAP = 1/3/3
+
+Layer L928 DELETED -- LVHEAP = 1/3/3
+
+L930 = LENGTH L929 >= 4
+-----------------------
+L930 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 305 OF 316  ELAPSED TIME = 1
+
+Layer L929 DELETED -- LVHEAP = 1/3/3
+
+Metal9.6::<1> = EXT L930 < 1.5
+------------------------------
+Metal9.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 306 OF 316  ELAPSED TIME = 1
+
+Layer L930 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal9.6::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal9.6 COMPLETED. Number of Results = 0 (0)
+
+L1023 = SIZE metal10 BY 0.45 UNDEROVER
+--------------------------------------
+L1023 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 307 OF 316  ELAPSED TIME = 1
+
+L1024 = L1023 AND metal10
+-------------------------
+L1024 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 308 OF 316  ELAPSED TIME = 1
+
+Layer L1023 DELETED -- LVHEAP = 1/3/3
+
+L1025 = metal10 COINCIDENT EDGE L1024
+-------------------------------------
+L1025 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 309 OF 316  ELAPSED TIME = 1
+
+Layer L1024 DELETED -- LVHEAP = 1/3/3
+
+L1026 = LENGTH L1025 >= 2.7
+---------------------------
+L1026 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 310 OF 316  ELAPSED TIME = 1
+
+Layer L1025 DELETED -- LVHEAP = 1/3/3
+
+Metal10.5::<1> = EXT L1026 < 0.9
+--------------------------------
+Metal10.5::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 311 OF 316  ELAPSED TIME = 1
+
+Layer L1026 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal10.5::<1> DELETED -- LVHEAP = 1/3/3
+
+DRC RuleCheck Metal10.5 COMPLETED. Number of Results = 0 (0)
+
+L1027 = SIZE metal10 BY 0.75 UNDEROVER
+--------------------------------------
+L1027 (HIER TYP=1 CFG=0 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 312 OF 316  ELAPSED TIME = 1
+
+L1028 = L1027 AND metal10
+-------------------------
+L1028 (HIER TYP=1 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 313 OF 316  ELAPSED TIME = 1
+
+Layer L1027 DELETED -- LVHEAP = 1/3/3
+
+L1029 = metal10 COINCIDENT EDGE L1028
+-------------------------------------
+L1029 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 314 OF 316  ELAPSED TIME = 1
+
+Layer metal10 DELETED -- LVHEAP = 1/3/3
+
+Layer L1028 DELETED -- LVHEAP = 1/3/3
+
+L1030 = LENGTH L1029 >= 4
+-------------------------
+L1030 (HIER-PMF TYP=2 CFG=1 HGC=0 FGC=0 HEC=0 FEC=0 VHC=F VPC=F)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 315 OF 316  ELAPSED TIME = 1
+
+Layer L1029 DELETED -- LVHEAP = 1/3/3
+
+Metal10.6::<1> = EXT L1030 < 1.5
+--------------------------------
+Metal10.6::<1> (HIER TYP=3 HGC=0 FGC=0 HEC=0 FEC=0)
+CPU TIME = 0  REAL TIME = 0  LVHEAP = 1/3/3  OPS COMPLETE = 316 OF 316  ELAPSED TIME = 1
+
+Layer L1030 DELETED -- LVHEAP = 1/3/3
+
+Layer Metal10.6::<1> DELETED -- LVHEAP = 1/3/3
+
+WRITE to ASCII DRC Results Database /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results COMPLETED
+
+DRC RuleCheck Metal10.6 COMPLETED. Number of Results = 0 (0)
+
+Cumulative ONE-LAYER BOOLEAN Time: CPU = 0  REAL = 0
+Cumulative TWO-LAYER BOOLEAN Time: CPU = 0  REAL = 0
+Cumulative POLYGON MEASUREMENT Time: CPU = 0  REAL = 0
+Cumulative SIZE Time: CPU = 0  REAL = 0
+Cumulative EDGE TOPOLOGICAL Time: CPU = 0  REAL = 0
+Cumulative EDGE MEASUREMENT Time: CPU = 0  REAL = 0
+Cumulative ONE-LAYER DRC Time: CPU = 0  REAL = 0
+Cumulative TWO-LAYER DRC Time: CPU = 0  REAL = 0
+Cumulative RDB Time: CPU = 0  REAL = 0
+
+--- CALIBRE::DRC-H EXECUTIVE MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0
+--- TOTAL RULECHECKS EXECUTED = 137
+--- TOTAL RESULTS GENERATED = 3 (109)
+--- DRC RESULTS DATABASE FILE = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/signoff/drc/drc_test.results (ASCII)
+
+--- CALIBRE::DRC-H COMPLETED - Wed Dec 26 00:48:08 2018
+--- TOTAL CPU TIME = 0  REAL TIME = 0
+--- PROCESSOR COUNT = 1
+--- SUMMARY REPORT FILE = /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/reports/final/drc_test_summary.rpt
+

@@ -1,0 +1,59 @@
+ 
+****************************************
+Report : clock tree
+Design : transceiver_top
+Version: G-2012.06-ICC-SP2
+Date   : Tue Dec 25 19:05:17 2018
+****************************************
+
+Information: Float pin scale factor for the 'max' operating condition of scenario 'default' is set to 1.000 (CTS-375)
+
+============ Global Skew Report ================
+
+Clock Tree Name                : "clk"
+Clock Period                   : 1.39000        
+Clock Tree root pin            : "clk"
+Number of Levels               : 1
+Number of Sinks                : 47
+Number of CT Buffers           : 0
+Number of CTS added gates      : 0
+Number of Preexisting Gates    : 0
+Number of Preexisting Buf/Inv  : 0
+Total Number of Clock Cells    : 0
+Total Area of CT Buffers       : 0.00000        
+Total Area of CT cells         : 0.00000        
+Max Global Skew                : 0.00183   
+Number of MaxTran Violators    : 0
+Number of MaxCap Violators     : 0
+Number of MaxFanout Violators  : 0
+
+
+Operating Condition               worst
+Clock global Skew                 0.002
+Longest path delay                0.003
+Shortest path delay               0.001
+
+The longest path delay end pin: u_tx_u_tx_ctrl_tx_link_out_reg_5_/CK
+The shortest path delay end pin: u_tx_u_tx_ctrl_tx_link_out_reg_1_/CK
+
+The longest Path:
+Pin           Cap                 Fanout    Trans     Incr      Arri
+--------------------------------------------------------------------------------
+clk           0.000                      1  0.000     0.000     0.000     r
+clk           55.714                    47  0.000     0.000     0.000     r
+u_tx_u_tx_ctrl_tx_link_out_reg_5_/CK
+              55.714                     0  0.003     0.003     0.003     r
+[clock delay]                                                   0.003
+--------------------------------------------------------------------------------
+
+The Shortest Path:
+Pin           Cap                 Fanout    Trans     Incr      Arri
+--------------------------------------------------------------------------------
+clk           0.000                      1  0.000     0.000     0.000     r
+clk           55.714                    47  0.000     0.000     0.000     r
+u_tx_u_tx_ctrl_tx_link_out_reg_1_/CK
+              55.714                     0  0.001     0.001     0.001     r
+[clock delay]                                                   0.001
+--------------------------------------------------------------------------------
+
+1

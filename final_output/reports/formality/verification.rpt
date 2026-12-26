@@ -1,0 +1,30 @@
+Reference design is 'r:/WORK/transceiver_top'
+Implementation design is 'i:/WORK/transceiver_top'
+    
+****************************************************************************************
+
+Status:  Verifying...
+    
+*********************************** Matching Results ***********************************    
+ 76 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+ 4(0) Unmatched reference(implementation) unread points    
+****************************************************************************************
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+----------------------
+ Reference design: r:/WORK/transceiver_top
+ Implementation design: i:/WORK/transceiver_top
+ 76 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      29      47       0      76
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1

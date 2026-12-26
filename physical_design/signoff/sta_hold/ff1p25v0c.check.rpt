@@ -1,0 +1,64 @@
+Information: Checking 'no_input_delay'.
+Information: Checking 'no_driving_cell'.
+Warning: There are 2 ports with parasitics but with no driving cell.
+
+Ports
+------------------------------------------------------------
+clk
+rst_n
+
+Information: Checking 'unconstrained_endpoints'.
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'no_clock'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'generic'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+Information: Checking 'pulse_clock_non_pulse_clock_merge'.
+Information: Checking 'pll_configuration'.
+****************************************
+Report : annotated_parasitics
+	-check
+	-internal_nets
+	-boundary_nets
+Design : transceiver_top
+Version: G-2012.06-SP2
+Date   : Wed Dec 26 14:08:08 2018
+****************************************
+
+                    |         |         |         |   RC    |   Not   |
+Net Type            |  Total  | Lumped  |  RC pi  | network |Annotated|
+--------------------+---------+---------+---------+---------+---------+
+Internal nets       |         |         |         |         |         |
+  - Pin to pin nets |     169 |       0 |       0 |     169 |       0 |
+  - Driverless nets |       4 |       0 |       0 |       0 |       4 |
+  - Loadless nets   |       0 |       0 |       0 |       0 |       0 |
+--------------------+---------+---------+---------+---------+---------+
+Boundary/port nets  |         |         |         |         |         |
+  - Pin to pin nets |      58 |       0 |       0 |      58 |       0 |
+  - Driverless nets |       0 |       0 |       0 |       0 |       0 |
+  - Loadless nets   |       0 |       0 |       0 |       0 |       0 |
+--------------------+---------+---------+---------+---------+---------+
+                    |     231 |       0 |       0 |     227 |       4 |
+
+****************************************
+Report : analysis_coverage
+Design : transceiver_top
+Version: G-2012.06-SP2
+Date   : Wed Dec 26 14:08:08 2018
+****************************************
+
+Type of Check         Total              Met         Violated         Untested
+--------------------------------------------------------------------------------
+setup                    47        47 (100%)         0 (  0%)         0 (  0%)
+hold                     47        47 (100%)         0 (  0%)         0 (  0%)
+recovery                 48         0 (  0%)         0 (  0%)        48 (100%)
+removal                  48         0 (  0%)         0 (  0%)        48 (100%)
+min_pulse_width         142        94 ( 66%)         0 (  0%)        48 ( 34%)
+out_setup                29        29 (100%)         0 (  0%)         0 (  0%)
+out_hold                 29        29 (100%)         0 (  0%)         0 (  0%)
+--------------------------------------------------------------------------------
+All Checks              390       246 ( 63%)         0 (  0%)       144 ( 37%)
+
+1

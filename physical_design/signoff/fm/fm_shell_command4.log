@@ -1,0 +1,129 @@
+#@ # 
+#@ # Running fm_shell Version G-2012.06-SP2 for amd64 -- Aug 23, 2012
+#@ # Date:   Wed Dec 26 16:02:25 2018
+#@ # Run by: ahesham@localhost.localdomain
+#@ 
+
+source /usr/synopsys/Formality/admin/setup/.synopsys_fm.setup
+#@ # -- Starting source /usr/synopsys/Formality/admin/setup/.synopsys_fm.setup
+
+#@ #
+#@ # .synopsys_fm.setup: Initialization File for Formality
+#@ #
+#@ 
+#@ 
+#@ #
+#@ # Enable stack trace output on fatal.  Not available for all architectures.
+#@ #
+#@ if { $sh_arch == "sparc" || $sh_arch == "sparcOS5" ||      $sh_arch == "hp700" || $sh_arch == "hpux10" } {
+#@   set_unix_variable SYNOPSYS_TRACE ""
+#@ }
+#@ 
+#@ #
+#@ # Variable settings
+#@ #
+#@ set sh_new_variable_message true
+#@ 
+#@ #
+#@ # Synopsys strongly recommends that you uncomment the following command
+#@ # in order to set sh_command_abbrev_mode to the value "Command-Line-Only".
+#@ # Command abbreviation is intended as an interactive convenience.  Using
+#@ # abbreviations in scripts can cause commands to fail in subsequent releases.
+#@ # 
+#@ #set sh_command_abbrev_mode "Command-Line-Only"
+#@ 
+#@ #
+#@ # Some useful aliases
+#@ #
+#@ alias list_commands		help
+#@ 
+#@ #
+#@ # The alias of q to quit is commented out.  Remove the comment 
+#@ # character if you want this alias.  Some users find that having 
+#@ # this particular alias causes problems when mixed with page-mode
+#@ # for reports - an accidental repeated 'q' not only cancels the
+#@ # output but exits the tool.
+#@ #
+#@ #alias q quit
+#@ # -- End source /usr/synopsys/Formality/admin/setup/.synopsys_fm.setup
+
+source -echo -verbose run_fm.tcl
+#@ # -- Starting source run_fm.tcl
+
+#@ # =====================================================
+#@ # PacketGuard - Post-PnR Formal Equivalence Checking
+#@ # =====================================================
+#@ 
+#@ set P /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII
+#@ 
+#@ # Reference: Post-synthesis netlist
+#@ set REF $P/synthesis/outputs/fmax/transceiver_top_syn.v
+#@ 
+#@ # Implementation: Post-PnR netlist
+#@ set IMP $P/physical_design/signoff/fm/transceiver_top_pg_hold_fm.v
+#@ 
+#@ # Standard cell library
+#@ set DB $P/physical_design/outputs/libraries/NangateOpenCellLibrary_tt1p1v25c.db
+#@ 
+#@ # Working directory
+#@ set WORK $P/physical_design/signoff/fm
+#@ 
+#@ # =====================================================
+#@ # Read technology library
+#@ # =====================================================
+#@ 
+#@ read_db $DB
+#@ 
+#@ # =====================================================
+#@ # Read reference design
+#@ # =====================================================
+#@ 
+#@ read_verilog -r $REF
+#@ set_top r:/WORK/transceiver_top
+#@ 
+#@ # =====================================================
+#@ # Read implementation design
+#@ # =====================================================
+#@ 
+#@ read_verilog -i $IMP
+#@ set_top i:/WORK/transceiver_top
+#@ 
+#@ # =====================================================
+#@ # Match corresponding points
+#@ # =====================================================
+#@ 
+#@ match
+#@ 
+#@ redirect -file $WORK/unmatched.rpt {
+#@     report_unmatched_points
+#@ }
+#@ 
+#@ # =====================================================
+#@ # Verify equivalence
+#@ # =====================================================
+#@ 
+#@ redirect -file $WORK/verification.rpt {
+#@     verify
+#@ }
+#@ 
+#@ # =====================================================
+#@ # Generate failing points report
+#@ # =====================================================
+#@ 
+#@ redirect -file $WORK/failing.rpt {
+#@     report_failing_points
+#@ }
+#@ 
+#@ # =====================================================
+#@ # Save session
+#@ # =====================================================
+#@ 
+#@ save_session -replace $WORK/packetguard_postpnr
+#@ 
+#@ puts "=========================================="
+#@ puts "PacketGuard Post-PnR Formality Completed"
+#@ puts "Check verification.rpt and failing.rpt"
+#@ puts "=========================================="
+#@ # -- End source run_fm.tcl
+
+exit

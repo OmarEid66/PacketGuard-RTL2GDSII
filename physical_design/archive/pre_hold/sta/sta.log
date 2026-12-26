@@ -1,0 +1,494 @@
+
+                            PrimeTime (R)
+           Version G-2012.06-SP2 for RHEL64 -- Aug 30, 2012
+                Copyright (c) 1988-2012 Synopsys, Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys, Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+set SUB /home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/submission
+/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/submission
+set LIB /home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+foreach {corner rc} {
+    ss0p95v125c max   ss0p95vn40c max   tt1p1v25c max
+    ff1p25v0c   min   ff1p25vn40c min
+} {
+    remove_design -all
+    remove_lib -all
+    set link_path "* $LIB/NangateOpenCellLibrary_$corner.db"
+    read_verilog $SUB/transceiver_top_pg_pnr.v
+    current_design transceiver_top
+    link_design
+    read_sdc $SUB/transceiver_top_pg_pnr.sdc
+    set_propagated_clock [all_clocks]
+    read_parasitics -format spef $SUB/transceiver_top_pg.spef.$rc
+    update_timing
+
+    redirect -file $corner.check.rpt {check_timing -verbose; report_annotated_parasitics -check; report_analysis_coverage}
+    redirect -file $corner.setup.rpt {report_timing -delay_type max -max_paths 20}
+    redirect -file $corner.hold.rpt  {report_timing -delay_type min -max_paths 20}
+    redirect -file $corner.viol.rpt  {report_constraint -all_violators}
+    echo "===== $corner ====="
+    report_global_timing
+}
+Error: Nothing matched for designs: there are none loaded (SEL-005)
+Error: Nothing matched for libraries: there are none loaded (SEL-005)
+Loading verilog file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/submission/transceiver_top_pg_pnr.v'
+Loading db file '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+Linking design transceiver_top...
+Warning: Unable to resolve reference to 'TAP' in 'transceiver_top'. (LNK-005)
+Information: Creating black box for tapfiller!TAP!0/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!1/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!2/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!3/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!4/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!5/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!6/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!7/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!8/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!9/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!10/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!11/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!12/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!13/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!14/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!15/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!16/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!17/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!18/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!19/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!20/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!21/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!22/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!23/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!24/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!25/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!26/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!27/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!28/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!29/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!30/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!31/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!32/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!33/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!34/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!35/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!36/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!37/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!38/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!39/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!40/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!41/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!42/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!43/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!44/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!45/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!46/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!47/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!48/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!49/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!50/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!51/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!52/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!53/TAP... (LNK-043)
+Information: 107 (79.85%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c.....
+Information: total 107 library cells are unused.
+Removed 301 unconnected cells and blackboxes.
+Design 'transceiver_top' was successfully linked.
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Converting clock object 'clk' from ideal to propagated. (UITE-315)
+Information: Log for parasitic commands will be generated in 'parasitics_command.log'. (PARA-107)
+Warning: Some timing arcs have been disabled for breaking timing loops
+	or because of constant propagation. Use the 'report_disable_timing'
+	command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Parasitics on the net "rst_n" have been overridden, because the net is part of an ideal network. (PTE-084)
+===== ss0p95v125c =====
+****************************************
+Report : global_timing
+Design : transceiver_top
+Version: G-2012.06-SP2
+Date   : Wed Dec 26 13:57:43 2018
+****************************************
+
+No setup violations found.
+
+
+No hold violations found.
+
+Removing design 'transceiver_top'...
+Removing library '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db:NangateOpenCellLibrary_ss0p95v125c'...
+Loading verilog file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/submission/transceiver_top_pg_pnr.v'
+Loading db file '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Linking design transceiver_top...
+Warning: Unable to resolve reference to 'TAP' in 'transceiver_top'. (LNK-005)
+Information: Creating black box for tapfiller!TAP!0/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!1/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!2/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!3/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!4/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!5/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!6/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!7/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!8/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!9/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!10/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!11/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!12/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!13/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!14/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!15/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!16/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!17/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!18/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!19/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!20/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!21/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!22/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!23/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!24/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!25/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!26/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!27/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!28/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!29/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!30/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!31/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!32/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!33/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!34/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!35/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!36/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!37/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!38/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!39/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!40/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!41/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!42/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!43/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!44/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!45/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!46/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!47/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!48/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!49/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!50/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!51/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!52/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!53/TAP... (LNK-043)
+Information: 107 (79.85%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c.....
+Information: total 107 library cells are unused.
+Removed 301 unconnected cells and blackboxes.
+Design 'transceiver_top' was successfully linked.
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Converting clock object 'clk' from ideal to propagated. (UITE-315)
+Information: Log for parasitic commands will be generated in 'parasitics_command.log'. (PARA-107)
+Warning: Some timing arcs have been disabled for breaking timing loops
+	or because of constant propagation. Use the 'report_disable_timing'
+	command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Parasitics on the net "rst_n" have been overridden, because the net is part of an ideal network. (PTE-084)
+===== ss0p95vn40c =====
+****************************************
+Report : global_timing
+Design : transceiver_top
+Version: G-2012.06-SP2
+Date   : Wed Dec 26 13:57:43 2018
+****************************************
+
+No setup violations found.
+
+
+No hold violations found.
+
+Removing design 'transceiver_top'...
+Removing library '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db:NangateOpenCellLibrary_ss0p95vn40c'...
+Loading verilog file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/submission/transceiver_top_pg_pnr.v'
+Loading db file '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Linking design transceiver_top...
+Warning: Unable to resolve reference to 'TAP' in 'transceiver_top'. (LNK-005)
+Information: Creating black box for tapfiller!TAP!0/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!1/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!2/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!3/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!4/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!5/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!6/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!7/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!8/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!9/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!10/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!11/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!12/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!13/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!14/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!15/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!16/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!17/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!18/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!19/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!20/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!21/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!22/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!23/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!24/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!25/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!26/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!27/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!28/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!29/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!30/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!31/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!32/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!33/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!34/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!35/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!36/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!37/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!38/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!39/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!40/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!41/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!42/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!43/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!44/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!45/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!46/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!47/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!48/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!49/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!50/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!51/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!52/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!53/TAP... (LNK-043)
+Information: 107 (79.85%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c.....
+Information: total 107 library cells are unused.
+Removed 301 unconnected cells and blackboxes.
+Design 'transceiver_top' was successfully linked.
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Converting clock object 'clk' from ideal to propagated. (UITE-315)
+Information: Log for parasitic commands will be generated in 'parasitics_command.log'. (PARA-107)
+Warning: Some timing arcs have been disabled for breaking timing loops
+	or because of constant propagation. Use the 'report_disable_timing'
+	command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Parasitics on the net "rst_n" have been overridden, because the net is part of an ideal network. (PTE-084)
+===== tt1p1v25c =====
+****************************************
+Report : global_timing
+Design : transceiver_top
+Version: G-2012.06-SP2
+Date   : Wed Dec 26 13:57:45 2018
+****************************************
+
+No setup violations found.
+
+
+No hold violations found.
+
+Removing design 'transceiver_top'...
+Removing library '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db:NangateOpenCellLibrary_tt1p1v25c'...
+Loading verilog file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/submission/transceiver_top_pg_pnr.v'
+Loading db file '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db'
+Linking design transceiver_top...
+Warning: Unable to resolve reference to 'TAP' in 'transceiver_top'. (LNK-005)
+Information: Creating black box for tapfiller!TAP!0/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!1/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!2/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!3/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!4/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!5/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!6/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!7/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!8/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!9/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!10/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!11/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!12/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!13/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!14/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!15/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!16/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!17/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!18/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!19/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!20/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!21/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!22/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!23/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!24/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!25/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!26/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!27/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!28/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!29/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!30/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!31/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!32/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!33/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!34/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!35/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!36/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!37/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!38/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!39/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!40/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!41/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!42/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!43/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!44/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!45/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!46/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!47/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!48/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!49/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!50/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!51/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!52/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!53/TAP... (LNK-043)
+Information: 107 (79.85%) library cells are unused in library NangateOpenCellLibrary_ff1p25v0c.....
+Information: total 107 library cells are unused.
+Removed 301 unconnected cells and blackboxes.
+Design 'transceiver_top' was successfully linked.
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Converting clock object 'clk' from ideal to propagated. (UITE-315)
+Information: Log for parasitic commands will be generated in 'parasitics_command.log'. (PARA-107)
+Warning: Some timing arcs have been disabled for breaking timing loops
+	or because of constant propagation. Use the 'report_disable_timing'
+	command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Parasitics on the net "rst_n" have been overridden, because the net is part of an ideal network. (PTE-084)
+===== ff1p25v0c =====
+****************************************
+Report : global_timing
+Design : transceiver_top
+Version: G-2012.06-SP2
+Date   : Wed Dec 26 13:57:45 2018
+****************************************
+
+No setup violations found.
+
+
+Hold violations
+---------------------------------------------------------
+         Total  reg->reg   in->reg  reg->out   in->out
+---------------------------------------------------------
+WNS      -0.01     -0.01      0.00      0.00      0.00
+TNS      -0.01     -0.01      0.00      0.00      0.00
+NUM          4         4         0         0         0
+---------------------------------------------------------
+
+Removing design 'transceiver_top'...
+Removing library '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db:NangateOpenCellLibrary_ff1p25v0c'...
+Loading verilog file '/home/ahesham/PacketGuard-RTL2GDSII/PacketGuard-RTL2GDSII/physical_design/submission/transceiver_top_pg_pnr.v'
+Loading db file '/home/ahesham/PacketGuard-RTL2GDSII/standard_cell_libraries/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db'
+Linking design transceiver_top...
+Warning: Unable to resolve reference to 'TAP' in 'transceiver_top'. (LNK-005)
+Information: Creating black box for tapfiller!TAP!0/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!1/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!2/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!3/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!4/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!5/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!6/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!7/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!8/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!9/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!10/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!11/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!12/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!13/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!14/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!15/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!16/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!17/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!18/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!19/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!20/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!21/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!22/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!23/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!24/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!25/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!26/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!27/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!28/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!29/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!30/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!31/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!32/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!33/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!34/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!35/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!36/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!37/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!38/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!39/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!40/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!41/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!42/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!43/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!44/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!45/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!46/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!47/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!48/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!49/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!50/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!51/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!52/TAP... (LNK-043)
+Information: Creating black box for tapfiller!TAP!53/TAP... (LNK-043)
+Information: 107 (79.85%) library cells are unused in library NangateOpenCellLibrary_ff1p25vn40c.....
+Information: total 107 library cells are unused.
+Removed 301 unconnected cells and blackboxes.
+Design 'transceiver_top' was successfully linked.
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Converting clock object 'clk' from ideal to propagated. (UITE-315)
+Information: Log for parasitic commands will be generated in 'parasitics_command.log'. (PARA-107)
+Warning: Some timing arcs have been disabled for breaking timing loops
+	or because of constant propagation. Use the 'report_disable_timing'
+	command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Parasitics on the net "rst_n" have been overridden, because the net is part of an ideal network. (PTE-084)
+===== ff1p25vn40c =====
+****************************************
+Report : global_timing
+Design : transceiver_top
+Version: G-2012.06-SP2
+Date   : Wed Dec 26 13:57:46 2018
+****************************************
+
+No setup violations found.
+
+
+Hold violations
+---------------------------------------------------------
+         Total  reg->reg   in->reg  reg->out   in->out
+---------------------------------------------------------
+WNS      -0.01     -0.01      0.00      0.00      0.00
+TNS      -0.15     -0.15      0.00      0.00      0.00
+NUM         14        14         0         0         0
+---------------------------------------------------------
+
+exit
+Information: Defining new variable 'rc'. (CMD-041)
+Information: Defining new variable 'SUB'. (CMD-041)
+Information: Defining new variable 'LIB'. (CMD-041)
+Information: Defining new variable 'corner'. (CMD-041)
+
+Timing updates: 5 (0 implicit, 5 explicit) (0 incremental, 5 full)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 209.67 MB
+CPU usage for this session: 5 seconds 
+Elapsed time for this session: 13 seconds
+Diagnostics summary: 2 errors, 20 warnings, 284 informationals
+
+Thank you for using pt_shell!
